@@ -15,7 +15,7 @@ from shapely.geometry import Point, box, mapping, shape
 from shapely.ops import unary_union
 from shapely.validation import make_valid
 
-from build_data import DATA, INPUT, write
+from build_data import DATA, INPUT, separation, write
 
 EXTENT = (35.45, 32.19, 42.55, 37.48)
 
@@ -196,20 +196,38 @@ def terrain(country):
     return elevations, zoom, x0, y0
 
 
-def enrich_elevations(grid, zoom, x0, y0):
+def enrich_directory(features, grid, zoom, x0, y0):
     directory = json.loads((DATA / "directory.json").read_text(encoding="utf-8"))
-    count = 0
+    sites = [(row["geometry"]["coordinates"], row["properties"]) for row in features]
+    elevation_count = 0
+    site_count = 0
     for record in directory["places"]:
-        if record.get("elevation") is not None or record.get("lat") is None or record.get("lon") is None:
+        lat, lon = record.get("lat"), record.get("lon")
+        if lat is None or lon is None or record["type"] == "context":
             continue
-        x, y = tile_xy(record["lon"], record["lat"], zoom)
-        col, row = int((x - x0) * 256), int((y - y0) * 256)
-        if 0 <= row < grid.shape[0] and 0 <= col < grid.shape[1]:
-            record["elevation"] = round(float(grid[row, col]) / 10) * 10
-            record["elevationModel"] = True
-            count += 1
+        if record.get("elevation") is None:
+            x, y = tile_xy(lon, lat, zoom)
+            col, row = int((x - x0) * 256), int((y - y0) * 256)
+            if 0 <= row < grid.shape[0] and 0 <= col < grid.shape[1]:
+                record["elevation"] = round(float(grid[row, col]) / 10) * 10
+                record["elevationModel"] = True
+                elevation_count += 1
+        neighbours = []
+        for (site_lon, site_lat), site in sites:
+            if abs(lat - site_lat) > .029 or abs(lon - site_lon) > .035:
+                continue
+            distance = separation(lat, lon, site_lat, site_lon)
+            if distance <= 3:
+                neighbours.append({"name":site["name"], "url":site["url"],
+                                   "distanceKm":round(distance, 1)})
+        if neighbours:
+            record["nearbyHeritage"] = sorted(neighbours, key=lambda row: (row["distanceKm"], row["name"]))[:3]
+            site_count += 1
+        else:
+            record.pop("nearbyHeritage", None)
     write("directory.json", directory)
-    print(count, "elevations derived from terrain")
+    print(elevation_count, "elevations derived from terrain")
+    print(site_count, "places with linked heritage sites within 3 km")
 
 
 def main():
@@ -227,7 +245,7 @@ def main():
     features = curated + list(ancient_sites(bounds, shown))
     save_geojson("heritage", features)
     print("heritage", len(features))
-    enrich_elevations(*terrain(bounds))
+    enrich_directory(features, *terrain(bounds))
     print("terrain rendered")
 
 

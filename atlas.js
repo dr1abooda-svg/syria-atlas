@@ -205,6 +205,19 @@ function openDetails(row) {
   if (row.habitation || row.type === 'historical') pane.append(element('p', row.habitation || 'حالة السكن الراهنة قيد التوثيق.'));
   if (row.historicalNote) pane.append(element('p', row.historicalNote));
   if (row.landmarks?.length) pane.append(element('h3', 'المعالم'), element('p', row.landmarks.join('، ')));
+  if (row.nearbyHeritage?.length) {
+    const nearby = element('ul');
+    for (const site of row.nearbyHeritage) {
+      const item = element('li');
+      const link = element('a', site.name);
+      link.href = site.url;
+      const distance = site.distanceKm ? ` · ${number.format(site.distanceKm)} كم تقريبًا` : ' · قرب نقطة المكان';
+      item.append(link, document.createTextNode(distance));
+      nearby.append(item);
+    }
+    pane.append(element('h3', 'مواقع أثرية قريبة'),
+      element('p', 'المسافة خط مستقيم بين النقطتين. يصف الرابط الموقع الأثري ومصدره.'), nearby);
+  }
   pane.append(element('h3', 'المراجع'), sourceList([
     ...(row.type === 'historical' ? [] : ['opensyria']),
     ...(row.sources || []), ...(row.population?.sourceIds || []), ...(row.area?.sourceIds || []),
