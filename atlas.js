@@ -213,6 +213,7 @@ function openDetails(row) {
       const item = element('li');
       const parts = [`ورد باسم «${entry.name}»`, entry.seat ? `مركز قضاء ${entry.district}` : `قضاء ${entry.district}`];
       if (!entry.seat) parts.push(`ناحية ${entry.subdistrict}`);
+      if (entry.governorate) parts.push(`محافظة ${entry.governorate}`);
       if (entry.parent) parts.push(`تابع لـ${entry.parent}`);
       const link = element('a', `ص. ${number.format(entry.page)}`);
       link.href = entry.url;
@@ -224,9 +225,37 @@ function openDetails(row) {
   if (row.events) {
     const events = element('ul');
     for (const event of row.events) {
-      events.append(element('li', event.label + (event.year ? ` (${number.format(event.year)})` : '')));
+      const item = element('li');
+      const source = metadata.sources[event.source];
+      const label = event.label + (event.year ? ` (${number.format(event.year)})` : '');
+      if (source) {
+        const link = element('a', label);
+        link.href = source[1];
+        item.append(link);
+      } else {
+        item.textContent = label;
+      }
+      events.append(item);
     }
     pane.append(element('h3', 'التاريخ الموثّق'), events);
+  }
+  if (row.gazetteerReferences?.length) {
+    const references = element('ul');
+    for (const entry of row.gazetteerReferences) {
+      const item = element('li');
+      const guide = entry.source === 'syriaca' ? 'الدليل السرياني للمواضع' : 'iDAI.gazetteer';
+      const link = element('a', `${entry.title} · ${guide}`);
+      link.href = entry.url;
+      item.append(link);
+      if (entry.attestedName) {
+        item.append(document.createTextNode(` — ورد الاسم «${entry.attestedName}» في معجم البلدان لياقوت الحموي.`));
+      } else if (entry.historicName) {
+        const former = element('bdi', entry.historicName);
+        item.append(document.createTextNode(' — اسم تاريخي في الدليل «'), former, document.createTextNode('».'));
+      }
+      references.append(item);
+    }
+    pane.append(element('h3', 'مراجع الأسماء التاريخية'), references);
   }
   if (row.habitation || row.type === 'historical') pane.append(element('p', row.habitation || 'حالة السكن الراهنة قيد التوثيق.'));
   if (row.historicalNote) pane.append(element('p', row.historicalNote));
@@ -242,7 +271,7 @@ function openDetails(row) {
       nearby.append(item);
     }
     pane.append(element('h3', 'مواقع أثرية قريبة'),
-      element('p', 'المسافة خط مستقيم بين النقطتين. يصف الرابط الموقع الأثري ومصدره.'), nearby);
+      element('p', 'المسافة التقريبية بخط مستقيم إلى النقطة المرجعية للمعلم. يصف الرابط الموقع الأثري ومصدره.'), nearby);
   }
   pane.append(element('h3', 'المراجع'), sourceList([
     ...(row.type === 'historical' ? [] : ['opensyria']),
@@ -334,6 +363,7 @@ function addFeatures(data, key, pane) {
         const popup = element('div', undefined, 'map-card');
         popup.append(link);
         if (p.source) popup.append(element('p', p.source));
+        if (p.referencePoint) popup.append(element('p', 'نقطة مرجعية للموقع الأثري'));
         layer.bindPopup(popup);
       }
     }
@@ -471,6 +501,12 @@ function renderCoverage() {
     `القرى والمواضع التاريخية الموثّقة: ${number.format(metadata.historicalCount)}.`,
     `السجلات التي لم تُثبت لها تسمية عربية في بيانات الإصدار: ${number.format(metadata.missingArabic)}.`
   ];
+  if (metadata.administrativeHistoryCount) {
+    extras.push(`تتضمّن ${number.format(metadata.administrativeHistoryCount)} بطاقة أسماءً وتقسيماتٍ إداريةً من دليل عام ١٩٥٢، مع روابط الصفحات الأصلية.`);
+  }
+  if (metadata.gazetteerLinks) {
+    extras.push(`تتضمّن ${number.format(metadata.gazetteerLinks)} بطاقة روابط مباشرة لسجلاتها في الأدلة التاريخية.`);
+  }
   if (metadata.ochaAudit?.locations) {
     const {matched, source} = metadata.ochaAudit.locations;
     extras.push(`مطابقة دليل أوتشا المنشور عام ٢٠٢٠: ${number.format(matched)} من ${number.format(source)} رمزًا متوفر في الأطلس. تشمل الرموز تجمعات وأحياء، وقد يتداخل جدول الأحياء مع جدول المواقع.`);

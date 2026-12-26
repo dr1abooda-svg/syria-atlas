@@ -16,6 +16,7 @@ from shapely.ops import unary_union
 from shapely.validation import make_valid
 
 from build_data import DATA, INPUT, separation, write
+from historical_sources import add_gazetteer_references, dai_records, dai_site_features, syriac_records
 
 EXTENT = (35.45, 32.19, 42.55, 37.48)
 
@@ -196,7 +197,7 @@ def terrain(country):
     return elevations, zoom, x0, y0
 
 
-def enrich_directory(features, grid, zoom, x0, y0):
+def enrich_directory(features, grid, zoom, x0, y0, *, dai, syriac):
     directory = json.loads((DATA / "directory.json").read_text(encoding="utf-8"))
     sites = [(row["geometry"]["coordinates"], row["properties"]) for row in features]
     elevation_count = 0
@@ -225,9 +226,15 @@ def enrich_directory(features, grid, zoom, x0, y0):
             site_count += 1
         else:
             record.pop("nearbyHeritage", None)
+    reference_count = add_gazetteer_references(directory["places"], dai, syriac, separation)
     write("directory.json", directory)
     print(elevation_count, "elevations derived from terrain")
     print(site_count, "places with linked heritage sites within 3 km")
+    metadata = json.loads((DATA / "metadata.json").read_text(encoding="utf-8"))
+    metadata["gazetteerLinks"] = reference_count
+    metadata["heritageSites"] = len(features)
+    write("metadata.json", metadata)
+    print(reference_count, "places with matched historical gazetteer entries")
 
 
 def main():
@@ -243,9 +250,12 @@ def main():
     curated = list(heritage())
     shown = [row["geometry"]["coordinates"] for row in curated]
     features = curated + list(ancient_sites(bounds, shown))
+    dai = list(dai_records(INPUT / "dainst-syria-public.json", bounds))
+    syriac = list(syriac_records(INPUT / "syriaca-site-records.zip", bounds))
+    features.extend(dai_site_features(dai, features, separation))
     save_geojson("heritage", features)
     print("heritage", len(features))
-    enrich_directory(features, *terrain(bounds))
+    enrich_directory(features, *terrain(bounds), dai=dai, syriac=syriac)
     print("terrain rendered")
 
 

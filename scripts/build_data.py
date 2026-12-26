@@ -33,6 +33,13 @@ LINKS = {
     "marsad": ["المرصد، خريطة الجولان السوري المحتل", "https://golan-marsad.org/wp-content/uploads/Map-arabic-24.1.pdf"],
     "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
     "golan-encyclopedia": ["الموسوعة العربية، الجولان السوري المحتل", "https://arabica.dohainstitute.org/Pages/the-occupied-syrian-golan.aspx"],
+    "golan-settlements": ["الموسوعة العربية، الجولان", "https://arab-ency.com.sy/details/9925"],
+    "fiq-history": ["فيق السورية، مراجع عن البلدة التاريخية", "https://en.wikipedia.org/wiki/Fiq%2C_Syria"],
+    "al-aal-history": ["ميكروسيريا، توثيق صالون الجولان لقرية العال (٢٠١٨)", "https://microsyria.com/2018/02/18/صالون-الجولان-يقوم-بمسير-في-الأراضي-ال/"],
+    "idlib-school-reopening": ["سانا، تأهيل مدرستي القنية واليعقوبية (٢٠٢٦)", "https://sana.sy/governorates/edlib/2585529/"],
+    "idlib-villages-return": ["تلفزيون سوريا، عودة أهالٍ إلى الغسانية وقرى مجاورة (٢٠٢٥)", "https://www.syria.tv/وسط-احتفالات-شعبية-عودة-سكان-قرية-الغسانية-بريف-إدلب-بعد-غياب-13-عاماً"],
+    "idlib-return-damage": ["أسوشيتد برس، عودة أهالٍ إلى معرة النعمان وكفر نبل (٢٠٢٥)", "https://apnews.com/article/96c6a9ac22bf85a553f2d2a0e7690078"],
+    "maarret-damage": ["الشبكة السورية لحقوق الإنسان، توثيق الدمار والنزوح في معرة النعمان (٢٠٢٠)", "https://snhr.org/wp-content/pdf/english/The_destruction_of_the_cities_of_Maarat_al_Numan_and_the_observation_and_displacement_of_residents_is_a_clear_example_of_the_Syrian_regimes_en.pdf#page=11"],
     "jordan-sarhan": ["وزارة الداخلية الأردنية، قرى قضاء سما السرحان", "https://moi.gov.jo/AR/Pages/قضاء_السرحان"],
     "jordan-umm-jimal": ["وزارة الداخلية الأردنية، نظام التقسيمات الإدارية، قضاء أم الجمال", "https://moi.gov.jo/ebv4.0/root_storage/ar/eb_list_page/نظام_التقسيمات_الادارية-0.pdf#page=42"],
     "iraq-faysh-khabur": ["المفوضية العليا المستقلة للانتخابات في العراق، مراكز محافظة دهوك", "https://ihec.iq/13743-2/"],
@@ -51,6 +58,8 @@ LINKS = {
     "unesco-fortresses": ["اليونسكو، قلعة الحصن وقلعة صلاح الدين", "https://whc.unesco.org/en/list/1229/"],
     "unesco-villages": ["اليونسكو، قرى شمال سوريا القديمة", "https://whc.unesco.org/en/list/1348/"],
     "pleiades": ["Pleiades، دليل المواضع القديمة، المساهمون، CC BY 3.0", "https://pleiades.stoa.org/downloads"],
+    "dainst": ["iDAI.gazetteer، المعهد الألماني للآثار، CC BY", "https://gazetteer.dainst.org/"],
+    "syriaca": ["The Syriac Gazetteer، الدليل السرياني للمواضع، Syriaca.org، CC BY", "https://syriaca.org/geo/about.html"],
     "leilan-ar": ["اكتشف سورية، موقع تل ليلان", "https://www.discover-syria.com/bank/1019"],
     "qarqbizeh-ar": ["أرشيف التراث السوري، الكنيسة البيزنطية في قرقبيزه", "https://syrian-heritage.org/ar/بقايا-الكنيسة-البيزنطية-في-قرقبيزه/"],
     "natural-earth": ["Natural Earth، بيانات خرائط مفتوحة للاستخدام العام 1:10m", "https://www.naturalearthdata.com/about/terms-of-use/"],
@@ -463,10 +472,13 @@ def add_administrative_history(rows, pages):
     for page in pages:
         for reference, entry in page["places"].items():
             row = by_reference[reference]
-            row.setdefault("administrativeHistory", []).append({
+            record = {
                 **entry, "year": 1952, "district": page["district"], "subdistrict": page["subdistrict"],
                 "page": page["page"], "url": f"{pdf}#page={page['page'] + 6}",
-            })
+            }
+            if page.get("governorate"):
+                record["governorate"] = page["governorate"]
+            row.setdefault("administrativeHistory", []).append(record)
             if "syria-admin-1952" not in row["sources"]:
                 row["sources"].append("syria-admin-1952")
 
@@ -511,6 +523,7 @@ def main():
                      for row in admin if row["type"] == "governorate"],
         "count": sum(counts.values()),
         "historicalCount": sum(row["type"] == "historical" for row in localities),
+        "administrativeHistoryCount": sum(bool(row.get("administrativeHistory")) for row in localities),
         "missingArabic": sum(not row.get("ar") for row in localities),
         "comparison": comparison,
         "pendingReview": pending_review,
@@ -524,7 +537,7 @@ def main():
             "تشمل مراجعة الحدود مواضع تسندها مراجع مستقلة إلى الأردن والعراق ولبنان. ثُبّت موضعان في اللاذقية بالجمع بين دليل التقسيمات الإدارية السوري لعام ١٩٥٢ وإحداثيات OpenStreetMap.",
             "يتضمّن الدليل الأتارب ودير حافر وخان شيخون، وتبقى طبقات الحدود المؤرّخة ظاهرة بمصدرها. قاعدة الأماكن المشتقة متاحة بموجب ODbL 1.0 مع نسب كل مصدر.",
             "تستند الطبقة التاريخية الأولية إلى تصنيفات GeoNames وإلى حالات ذات مراجع مستقلة. التصنيف الجغرافي لا يثبت سبب الإخلاء أو تاريخ الحدث أو حالة السكن الراهنة.",
-            "تضم طبقة المعالم مواقع من اليونسكو ودليل Pleiades. تشير النقاط إلى المواقع المرجعية للمعالم، وتُفصل هذه الطبقة عن إحصاء القرى والتجمعات.",
+            "تضم طبقة المعالم مواقع من اليونسكو وPleiades وiDAI.gazetteer. تشير النقاط إلى المواقع المرجعية للمعالم، وتُفصل هذه الطبقة عن إحصاء القرى والتجمعات.",
             "أرقام تعداد ٢٠٠٤ تاريخية. طوبقت أسماء التجمعات ضمن نواحيها والأحياء ضمن مدنها. تظهر أرقام السنوات الأخرى بتاريخها ومصدرها.",
         ],
     })
