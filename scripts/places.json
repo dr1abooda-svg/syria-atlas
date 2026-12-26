@@ -19,19 +19,50 @@
   "historicalDuplicates": {
     "sy-quneitra-quneitra-masaada-kufayrah": "historic-geonames-169448"
   },
+  "administrativeHistory": [
+    {
+      "page": 109,
+      "district": "الحفة",
+      "subdistrict": "بيت الشلف",
+      "places": {
+        "C3757": {"name": "المصلا"}
+      }
+    },
+    {
+      "page": 133,
+      "district": "اللاذقية",
+      "subdistrict": "مركز القضاء",
+      "places": {
+        "C3480": {"name": "اللاذقية", "seat": true},
+        "N0329": {"name": "اسقوبين"},
+        "C3474": {"name": "برج القصب"},
+        "N0331": {"name": "بسنادا"},
+        "C3558": {"name": "البصة"},
+        "C3473": {"name": "بكسا"},
+        "C3477": {"name": "جناتا"},
+        "C3560": {"name": "دبا"},
+        "C3478": {"name": "روضو"},
+        "C3470": {"name": "ستمرخو"},
+        "N0332": {"name": "سنجوان"},
+        "C3476": {"name": "الشامية"},
+        "C6348": {"name": "الشلفاطية"},
+        "sy-osm-node-572530503": {"name": "ابن هاني", "parent": "ديمسرخو"},
+        "sy-osm-node-572530308": {"name": "وادي جهنم", "parent": "الشامية"}
+      }
+    }
+  ],
   "enrichment": {
     "sy-osm-node-572530503": {
       "ar": "ابن هانئ",
       "aliases": ["ابن هاني", "إبن هانئ"],
-      "summary": "قرية في ريف اللاذقية الساحلي. يذكرها دليل مديرية الإحصاء عام ١٩٥٢ ضمن المواضع التابعة لديمسخو.",
+      "summary": "قرية في ريف اللاذقية الساحلي.",
       "events": [
         {"label": "أوردت الذاكرة السورية إفادةً من تنسيقية اللاذقية عن تهجير أهالٍ من القرية في ١٨ آب", "year": 2013, "source": "ibn-hani-memory"}
       ],
-      "sources": ["syria-admin-1952", "ibn-hani-memory"]
+      "sources": ["ibn-hani-memory"]
     },
     "sy-osm-node-572530308": {
-      "summary": "موضع في ريف اللاذقية. يذكره دليل مديرية الإحصاء عام ١٩٥٢ ضمن المواضع التابعة للشامية في قضاء اللاذقية.",
-      "sources": ["syria-admin-1952"]
+      "summary": "موضع في ريف اللاذقية."
     },
     "C3571": {
       "aliases": ["عرب الملك", "بلدة الملك", "Arab al-Mulk"],

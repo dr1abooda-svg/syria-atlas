@@ -34,7 +34,7 @@ LINKS = {
     "iraq-faysh-khabur": ["المفوضية العليا المستقلة للانتخابات في العراق، مراكز محافظة دهوك", "https://ihec.iq/13743-2/"],
     "lebanon-kfar-nun": ["نقابة الطوبوغرافيين المجازين في لبنان، المناطق العقارية المعتمدة", "https://ogtl.org.lb/Details/1049/أسماء-المناطق-العقارية-المعتمدة"],
     "lebanon-morh": ["Falling Rain، مرح الوعرة في البقاع", "https://fallingrain.com/world/LE/08/Morh_el_Ouaarat.html"],
-    "syria-admin-1952": ["مديرية الإحصاء السورية، التقسيمات الإدارية في الجمهورية السورية (١٩٥٢)، ص ١٣٣", "https://mc.dlib.nyu.edu/files/books/aub_aco004070/aub_aco004070_lo.pdf#page=139"],
+    "syria-admin-1952": ["مديرية الإحصاء السورية، التقسيمات الإدارية في الجمهورية السورية (١٩٥٢)", "https://sites.dlib.nyu.edu/viewer/api/embed/aub_aco004070"],
     "ibn-hani-memory": ["الذاكرة السورية، أحداث ١٨ آب ٢٠١٣ في ريف اللاذقية", "https://syrianmemory.org/daily-events/event/6314dc91678e1e0001044b18"],
     "arab-al-mulk-sana": ["سانا، زراعة القمح في سهل جبلة (٢٠٢٦)", "https://sana.sy/economy/syrian-economy/2498954/"],
     "paltos-study": ["Karen Radner وAlexander Vacek، دراسة عن الساحل السوري القديم (٢٠٢٣)", "https://epub.ub.uni-muenchen.de/96053/7/96053.pdf#page=27"],
@@ -441,6 +441,20 @@ def audit_ocha_codes(localities):
     return audit
 
 
+def add_administrative_history(rows, pages):
+    by_reference = {row.get("code") or row["id"]: row for row in rows}
+    pdf = "https://mc.dlib.nyu.edu/files/books/aub_aco004070/aub_aco004070_lo.pdf"
+    for page in pages:
+        for reference, entry in page["places"].items():
+            row = by_reference[reference]
+            row.setdefault("administrativeHistory", []).append({
+                **entry, "year": 1952, "district": page["district"], "subdistrict": page["subdistrict"],
+                "page": page["page"], "url": f"{pdf}#page={page['page'] + 6}",
+            })
+            if "syria-admin-1952" not in row["sources"]:
+                row["sources"].append("syria-admin-1952")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("boundaries", type=Path)
@@ -454,6 +468,7 @@ def main():
     comparison, pending_review, snapshots = integrate_jihat(admin, localities, args.boundaries,
                                                             editorial["mappedReview"])
     add_editorial_details(localities, editorial["enrichment"])
+    add_administrative_history(localities, editorial["administrativeHistory"])
     boundaries(args.boundaries, admin)
     historical_geonames(admin, localities, editorial["historical"])
     add_editorial_details(editorial["historical"], editorial["enrichment"])

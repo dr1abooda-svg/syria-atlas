@@ -197,6 +197,20 @@ function openDetails(row) {
   }
   pane.append(facts);
   if (row.summary) pane.append(element('h3', 'نبذة'), element('p', row.summary));
+  if (row.administrativeHistory?.length) {
+    const history = element('ul');
+    for (const entry of row.administrativeHistory) {
+      const item = element('li');
+      const parts = [`ورد باسم «${entry.name}»`, entry.seat ? `مركز قضاء ${entry.district}` : `قضاء ${entry.district}`];
+      if (!entry.seat) parts.push(`ناحية ${entry.subdistrict}`);
+      if (entry.parent) parts.push(`تابع لـ${entry.parent}`);
+      const link = element('a', `ص. ${number.format(entry.page)}`);
+      link.href = entry.url;
+      item.append(document.createTextNode(`${parts.join('، ')} (${number.format(entry.year)}). `), link);
+      history.append(item);
+    }
+    pane.append(element('h3', 'التبعية الإدارية تاريخيًا'), history);
+  }
   if (row.events) {
     const events = element('ul');
     for (const event of row.events) {
