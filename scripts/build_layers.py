@@ -1,0 +1,144 @@
+"""Build regional display layers from public Natural Earth, GeoNames and Mapzen data."""
+from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
+import json
+import math
+import urllib.request
+import zipfile
+
+from PIL import Image
+import numpy as np
+import shapefile
+from shapely.geometry import box, mapping, shape
+from shapely.ops import unary_union
+from shapely.validation import make_valid
+
+from build_data import DATA, INPUT, write
+
+EXTENT = (35.45, 32.19, 42.55, 37.48)
+
+
+def feature(geometry, properties):
+    return {"type": "Feature", "properties": properties, "geometry": geometry}
+
+
+def save_geojson(name, features):
+    write(name + ".json", {"type": "FeatureCollection", "features": features})
+
+
+def heritage():
+    sites = [
+        ("دمشق القديمة", 20, (33,30,39), (36,18,35)),
+        ("حلب القديمة", 21, (36,11,57), (37,9,46)),
+        ("موقع تدمر الأثري", 23, (34,33,15), (38,16,0)),
+    ]
+    for title, index, lat, lon in sites:
+        decimal = lambda parts: round(parts[0] + parts[1] / 60 + parts[2] / 3600, 6)
+        yield feature({"type":"Point", "coordinates":[decimal(lon), decimal(lat)]},
+                      {"name":title, "url":f"https://whc.unesco.org/en/list/{index}/"})
+
+
+def natural_earth(name, bounds):
+    with zipfile.ZipFile(INPUT / (name + ".zip")) as archive:
+        base = next(item[:-4] for item in archive.namelist() if item.endswith(".shp"))
+        with shapefile.Reader(
+            shp=archive.open(base + ".shp"), shx=archive.open(base + ".shx"),
+            dbf=archive.open(base + ".dbf"), encodingErrors="replace"
+        ) as source:
+            features = []
+            for record in source.iterShapeRecords(bbox=bounds.bounds):
+                geometry = make_valid(shape(record.shape.__geo_interface__)).intersection(bounds)
+                if geometry.is_empty:
+                    continue
+                geometry = geometry.simplify(.0009, preserve_topology=True)
+                attrs = {key.lower(): value for key, value in record.record.as_dict().items()}
+                label = attrs.get("name_ar") or attrs.get("name") or attrs.get("label")
+                features.append(feature(mapping(geometry), {"name": label} if label else {}))
+            return features
+
+
+def mountains(bounds):
+    regions = [("SY", "geonames.zip"), ("IL", "geonames-il.zip")]
+    for country, filename in regions:
+        path = INPUT / filename
+        if not path.exists():
+            continue
+        with zipfile.ZipFile(path) as archive, archive.open(country + ".txt") as source:
+            for line in source:
+                row = line.decode("utf-8").rstrip("\r\n").split("\t")
+                if row[7] not in ("MT", "PK", "MTS", "HLL", "HLLS"):
+                    continue
+                lon, lat = float(row[5]), float(row[4])
+                point = {"type": "Point", "coordinates": [lon, lat]}
+                if not bounds.covers(shape(point)):
+                    continue
+                title = next((entry for entry in row[3].split(",") if any("ا" <= char <= "ي" for char in entry)), row[1])
+                yield feature(point, {"name": title, "url": f"https://www.geonames.org/{row[0]}/"})
+
+
+def tile_xy(lon, lat, zoom):
+    side = 2 ** zoom
+    return ((lon + 180) / 360 * side, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * side)
+
+
+def tile_position(x, y, zoom):
+    side = 2 ** zoom
+    return (math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / side)))), x / side * 360 - 180)
+
+
+def tile(point, zoom):
+    x, y = point
+    destination = INPUT / f"terrain-{zoom}-{x}-{y}.png"
+    if not destination.exists():
+        url = f"https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{zoom}/{x}/{y}.png"
+        with urllib.request.urlopen(url, timeout=30) as response:
+            payload = response.read()
+        with Image.open(BytesIO(payload)) as image:
+            image.verify()
+        destination.write_bytes(payload)
+    with Image.open(destination) as image:
+        rgb = np.array(image.convert("RGB"), dtype=np.float32)
+    return point, rgb[..., 0] * 256 + rgb[..., 1] + rgb[..., 2] / 256 - 32768
+
+
+def terrain():
+    zoom = 8
+    west, south, east, north = EXTENT
+    x0, y0 = (math.floor(n) for n in tile_xy(west, north, zoom))
+    x1, y1 = (math.ceil(n) for n in tile_xy(east, south, zoom))
+    elevations = np.zeros(((y1 - y0) * 256, (x1 - x0) * 256), dtype=np.float32)
+    keys = [(x, y) for y in range(y0, y1) for x in range(x0, x1)]
+    with ThreadPoolExecutor(max_workers=7) as pool:
+        for (x, y), values in pool.map(lambda point: tile(point, zoom), keys):
+            left, top = (x - x0) * 256, (y - y0) * 256
+            elevations[top:top+256, left:left+256] = values
+    slope_y, slope_x = np.gradient(elevations / 525)
+    shade = np.clip((.66 - .38 * slope_y + .46 * slope_x) / np.sqrt(1 + slope_y**2 + slope_x**2), .10, .98)
+    alt = np.clip(elevations / 2500, 0, 1)
+    rgb = np.empty((*elevations.shape, 3), np.uint8)
+    for channel, rock, lo in [(0, 44, 245), (1, 52, 239), (2, 40, 216)]:
+        rgb[..., channel] = np.clip(lo - rock * alt + (shade - .66) * 110, 0, 255).astype(np.uint8)
+    rgb[elevations <= 0] = (219, 235, 236)
+    Image.fromarray(rgb).save(DATA / "terrain.png", optimize=True)
+    ne_lat, west = tile_position(x0, y0, zoom)
+    sw_lat, east = tile_position(x1, y1, zoom)
+    write("terrain.json", {"bounds": [[sw_lat, west], [ne_lat, east]]})
+
+
+def main():
+    data = json.loads((DATA / "adm0.json").read_text(encoding="utf-8"))
+    bounds = unary_union([make_valid(shape(row["geometry"])) for row in data["features"]])
+    for name in ("roads", "lakes", "rivers"):
+        features = natural_earth(name, bounds)
+        save_geojson(name, features)
+        print(name, len(features))
+    peaks = list(mountains(bounds))
+    save_geojson("mountains", peaks)
+    print("mountains", len(peaks))
+    save_geojson("heritage", list(heritage()))
+    terrain()
+    print("terrain rendered")
+
+
+if __name__ == "__main__":
+    main()

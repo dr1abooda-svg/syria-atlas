@@ -1,0 +1,32 @@
+{
+  "enrichment": {
+    "C1001": {
+      "summary": "عاصمة سوريا. ازدهرت الحِرَف في دمشق خلال العصور الوسطى، ويعود بناء الجامع الأموي في المدينة القديمة إلى القرن الثامن الميلادي.",
+      "landmarks": ["الجامع الأموي", "مدينة دمشق القديمة"],
+      "sources": ["hdx-syr-populated-places", "unesco-damascus"]
+    },
+    "C1007": {
+      "summary": "تقع حلب عند ملتقى طرق تجارة قديمة. تشكّل القلعة والخانات والأسواق والمدارس أجزاءً من النسيج العمراني للمدينة القديمة.",
+      "landmarks": ["قلعة حلب", "أسواق حلب القديمة"],
+      "sources": ["hdx-syr-populated-places", "unesco-aleppo"]
+    },
+    "C2889": {
+      "summary": "تقع تدمر في واحة باطن البادية السورية. تشهد عمارة موقعها الأثري على امتزاج التقاليد المحلية بتأثيرات فارسية ويونانية ورومانية.",
+      "aliases": ["تدمر الأثرية", "Palmyra"],
+      "landmarks": ["موقع تدمر الأثري"],
+      "sources": ["hdx-syr-populated-places", "unesco-palmyra"]
+    }
+  },
+  "historical": [
+    {
+      "id": "historical-suhaita",
+      "ar": "سحيتا",
+      "en": "Suhaita",
+      "type": "historical",
+      "g": "sy-quneitra",
+      "summary": "قرية سورية في الجولان. هُجّر سكانها إلى مسعدة سنة ١٩٧١، ثم دُمّرت القرية بحسب توثيق المرصد.",
+      "events": [{"label": "التهجير إلى مسعدة", "year": 1971, "source": "marsad-suhaita"}, {"label": "دمار القرية بعد التهجير", "source": "marsad-suhaita"}],
+      "sources": ["marsad-suhaita", "marsad"]
+    }
+  ]
+}

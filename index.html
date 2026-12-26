@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="أطلس تفاعلي لسوريا. تصفّح المحافظات والمناطق والنواحي والمدن والقرى، واستكشف جغرافية كل مكان وتاريخه ومصادره.">
+  <meta property="og:title" content="أطلس سوريا">
+  <meta property="og:description" content="خريطة سوريا ودليل مدنها وقراها">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://dr1abooda-svg.github.io/syria-atlas/">
+  <meta name="theme-color" content="#112d3b">
+  <title>أطلس سوريا | خريطة المحافظات ودليل المدن والقرى</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="atlas.css">
+  <script src="vendor/leaflet.js" defer></script>
+  <script src="atlas.js" type="module"></script>
+  <script src="analytics.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#directory">انتقل إلى دليل الأماكن</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✧</span> أرشيف سوريا</a>
+      <nav aria-label="التنقل"><a href="#atlas">الخريطة</a><a href="#directory">دليل الأماكن</a><a href="#sources">المصادر</a></nav>
+    </div>
+  </header>
+  <main>
+    <section id="atlas" class="hero">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <h1>أطلس سوريا</h1>
+          <p>استكشف سوريا من حدود المحافظة إلى موقع القرية. ابحث عن مكان لتقرأ عن جغرافيته وتاريخه وتتبّع مصادره.</p>
+          <form class="search" id="search" role="search" aria-label="البحث في الأطلس">
+            <label for="query" class="sr">اسم المكان</label>
+            <input id="query" type="search" placeholder="ابحث عن مدينة أو قرية…" autocomplete="off">
+            <button>بحث</button>
+          </form>
+          <dl class="facts"><div><dt>العاصمة</dt><dd>دمشق</dd></div><div><dt>المحافظات</dt><dd id="gov-count">١٤</dd></div><div><dt>مواضع موثّقة في الدليل</dt><dd id="place-count">…</dd></div></dl>
+          <div class="country-note">المساحة <a href="https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=245">١٨٥٬١٨٠ كم²</a> · السكان <a href="https://data.worldbank.org/indicator/SP.POP.TOTL?locations=SY">٢٥٫٧ مليونًا (تقدير ٢٠٢٥)</a></div>
+        </div>
+        <div class="map-shell">
+          <div class="map-header"><h2>خريطة سوريا</h2><button id="fit" type="button" disabled>عرض سوريا</button></div>
+          <div class="map-stage">
+            <div id="map" role="region" aria-label="خريطة سوريا التفاعلية" aria-describedby="map-note"></div>
+            <aside id="map-selection" aria-label="المكان المحدّد" hidden></aside>
+          </div>
+          <div class="map-footer">
+            <details id="layer-controls"><summary>طبقات الخريطة</summary><div id="layers"></div></details>
+            <small id="map-note">الحدود المعروضة مؤرّخة. <a href="#sources">مصادر الخريطة</a></small>
+          </div>
+          <p id="layer-status" role="status" class="layer-status" hidden></p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap directory" id="directory" aria-labelledby="directory-title">
+      <div class="section-title"><div><h2 id="directory-title">دليل الأماكن</h2><p>تصفّح المحافظات والمناطق والنواحي، أو ابحث باسم المكان.</p></div><a href="#atlas">إلى الخريطة ↑</a></div>
+      <div class="directory-layout">
+        <div>
+          <div class="filters" aria-label="تصفية الدليل">
+            <label>المحافظة<select id="governorate"><option value="">الكل</option></select></label>
+            <label>المنطقة<select id="district" disabled><option value="">الكل</option></select></label>
+            <label>الناحية<select id="subdistrict" disabled><option value="">الكل</option></select></label>
+            <label>فئة السجل<select id="category"><option value="">الكل</option><option value="historical">قرى تاريخية</option><option value="city">مدن</option><option value="town">بلدات</option><option value="village">قرى مصنّفة</option></select></label>
+          </div>
+          <p id="results-status" role="status">جارٍ تحميل الدليل…</p>
+          <ul id="results" class="results" aria-label="نتائج الدليل"></ul>
+          <div class="pagination" id="pagination" hidden><button type="button" id="previous">السابق</button><span id="page-number"></span><button type="button" id="next">التالي</button></div>
+        </div>
+        <aside id="directory-summary" class="directory-summary"><h3>عن الدليل</h3><p>تتضمن البطاقات التبعية الإدارية والإحداثيات. تُعرض الأسماء التاريخية والإحصاءات المؤرّخة والمعالم حيث تتوافر لها مراجع.</p><a href="#sources">اطّلع على التغطية والمنهجية</a></aside>
+      </div>
+    </section>
+    <section class="wrap sources" id="sources">
+      <div class="section-title"><div><h2>المصادر والتغطية</h2><p>تاريخ كل إحصاء وطبقة جزء من قراءة الخريطة.</p></div></div>
+      <div id="coverage"></div>
+      <details><summary>المراجع وتراخيص البيانات</summary><ul id="source-list"></ul></details>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>أطلس سوريا · أرشيف سوريا</span><button type="button" id="privacy-open">خصوصية الزيارات</button></div></footer>
+  <dialog id="place-dialog" aria-labelledby="place-title"><div class="dialog-inner"><button type="button" id="place-close">العودة إلى الخريطة</button><article id="place-details"></article></div></dialog>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog-inner">
+      <h2 id="privacy-title">خصوصية الزيارات</h2>
+      <p>يمكنك السماح بقياس الزيارات الإجمالية أو رفضه. يمكنك تغيير اختيارك هنا في أي وقت.</p>
+      <p id="analytics-state"></p>
+      <div class="dialog-actions"><button id="privacy-allow" type="button">السماح بالقياس</button><button id="privacy-deny" type="button">رفض القياس أو إيقافه</button><button id="privacy-close" type="button">إغلاق</button></div>
+    </div>
+  </dialog>
+  <noscript><p class="wrap">فعّل جافاسكربت لاستعمال الخريطة التفاعلية والبحث في الدليل.</p></noscript>
+</body>
+</html>

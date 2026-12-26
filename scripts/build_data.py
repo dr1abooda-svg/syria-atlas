@@ -1,0 +1,332 @@
+"""Build the static atlas data from dated inputs. See README for sources."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import shutil
+import tarfile
+import unicodedata
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+INPUT = ROOT / ".inputs"
+DATA = ROOT / "data"
+
+LINKS = {
+    "opensyria": ["OpenSyria، إصدار 0.1.5 (تموز ٢٠٢٦)، CC BY 4.0", "https://opensyria.org/datasets/geography"],
+    "boundaries": ["OCHA / HDX، الحدود الإدارية، تاريخ سريان ملف العرض ١٧ كانون الأول ٢٠٢٠", "https://data.humdata.org/dataset/cod-ab-syr"],
+    "hdx-syr-populated-places": ["OCHA / HDX، دليل التجمعات السكانية", "https://data.humdata.org/dataset/syrian-arab-republic-pop-places"],
+    "geonames-sy": ["GeoNames، دليل الأسماء الجغرافية، CC BY 4.0", "https://www.geonames.org/export/"],
+    "wikidata": ["Wikidata، بيانات CC0", "https://www.wikidata.org/wiki/Wikidata:Licensing"],
+    "geoboundaries-syr": ["geoBoundaries، الحدود الإدارية", "https://www.geoboundaries.org/"],
+    "uscb-syria-population": ["البيانات الإدارية والسكانية المؤرخة، HDX", "https://data.humdata.org/dataset/syria-subnational-boundaries-and-tabular-data"],
+    "jihat": ["جهات سورية، دليل مقارن للأسماء والتبعية", "https://jihat.org/settlements"],
+    "odbl": ["مساهمو OpenStreetMap، رخصة قاعدة البيانات المفتوحة ODbL 1.0", "https://www.openstreetmap.org/copyright"],
+    "geofabrik": ["Geofabrik، ملفات سوريا والمنطقة المجاورة للطرق والمياه", "https://download.geofabrik.de/asia/syria/index.html"],
+    "aleppo-admin": ["محافظة حلب، المناطق الإدارية", "https://news.aleppo.gov.sy/regions/"],
+    "marsad": ["المرصد، خريطة الجولان السوري المحتل", "https://golan-marsad.org/wp-content/uploads/Map-arabic-24.1.pdf"],
+    "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
+    "unesco": ["اليونسكو، قائمة التراث العالمي في سوريا", "https://whc.unesco.org/en/statesparties/sy"],
+    "unesco-damascus": ["اليونسكو، مدينة دمشق القديمة", "https://whc.unesco.org/en/list/20/"],
+    "unesco-aleppo": ["اليونسكو، مدينة حلب القديمة", "https://whc.unesco.org/en/list/21/"],
+    "unesco-palmyra": ["اليونسكو، موقع تدمر", "https://whc.unesco.org/en/list/23/"],
+    "natural-earth": ["Natural Earth، بيانات خرائط مفتوحة للاستخدام العام 1:10m", "https://www.naturalearthdata.com/about/terms-of-use/"],
+    "terrain": ["Mapzen / AWS، نموذج الارتفاعات", "https://registry.opendata.aws/terrain-tiles/"],
+    "world-bank": ["البنك الدولي، بيانات سوريا", "https://data.worldbank.org/country/syrian-arab-republic"],
+}
+
+
+def read(name):
+    return json.loads((INPUT / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def write(name, records):
+    (DATA / name).write_text(
+        json.dumps(records, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
+    )
+
+
+def convert(record, kind=None):
+    coordinates = record.get("centroid") or {}
+    place = {
+        "id": record["id"],
+        "ar": record["name"].get("ar"),
+        "en": record["name"].get("en"),
+        "type": kind or record.get("kind", "locality"),
+        "g": record.get("governorateId"),
+        "d": record.get("districtId"),
+        "n": record.get("subdistrictId"),
+        "code": record.get("externalIds", {}).get("ochaPcode"),
+        "lat": coordinates.get("latitude"),
+        "lon": coordinates.get("longitude"),
+        "aliases": list(dict.fromkeys(entry["value"] for entry in record.get("aliases", []))),
+        "sources": record.get("sourceIds", []),
+        "population": record.get("population"),
+        "area": record.get("area"),
+    }
+    return {key: value for key, value in place.items() if value is not None and value != []}
+
+
+def clean(value):
+    value = unicodedata.normalize("NFKD", value or "")
+    return "".join(char for char in value.casefold() if char.isalnum()).replace("ى", "ي").replace("ة", "ه")
+
+
+def integrate_jihat(admin, localities):
+    with zipfile.ZipFile(INPUT / "jihat.zip") as archive:
+        path = next(name for name in archive.namelist() if name.endswith(".json"))
+        source = json.loads(archive.read(path))
+    codes = {row["code"]: row for row in admin if row.get("code")}
+    pending = ("خان شيخون", "دير حافر", "الأتارب")
+    district_by_label = {}
+    for row in source["admin_units"]["districts"]:
+        label = row["admin2Name_ar"]
+        code = row["admin2Pcode"]
+        if code in codes:
+            district_by_label[row["admin1Pcode"], label] = codes[code]
+        elif label in pending:
+            entry = {
+                "id": "district-" + clean(row["admin2Name_en"]), "ar": label,
+                "en": row["admin2Name_en"], "type": "district",
+                "g": codes[row["admin1Pcode"]]["id"], "sources": ["jihat"]
+            }
+            if label in pending[1:]:
+                entry["sources"].append("aleppo-admin")
+            admin.append(entry)
+            district_by_label[row["admin1Pcode"], label] = entry
+
+    revised_nahiyas = {}
+    for item in source["admin_units"]["subdistricts"]:
+        if item["admin2Name_ar"] not in pending:
+            continue
+        gcode = item["admin1Pcode"]
+        district = district_by_label[gcode, item["admin2Name_ar"]]
+        label = item["admin3Name_ar"]
+        code = item["admin3Pcode"]
+        if "غير محسومة" in label:
+            continue
+        if code in codes:
+            converted = codes[code]
+            converted["d"] = district["id"]
+            converted["sources"] = list(dict.fromkeys([*converted.get("sources", []), "jihat"]))
+        else:
+            converted = {"id": "subdistrict-" + clean(item["admin3Name_en"]), "ar": label,
+                         "en": item["admin3Name_en"], "type": "subdistrict",
+                         "g": district["g"], "d": district["id"], "sources": ["jihat"]}
+            admin.append(converted)
+        revised_nahiyas[district["id"], label] = converted
+        if "مركز" in label and "lat" in converted:
+            district.update(lat=converted["lat"], lon=converted["lon"])
+
+    by_code = {row["code"]: row for row in localities if row.get("code")}
+    existing_by_name = {}
+    for row in localities:
+        for label in (row.get("ar"), row.get("en")):
+            if label:
+                existing_by_name.setdefault((row.get("g"), clean(label)), []).append(row)
+    verified = Counter()
+    for item in source["settlements"]:
+        code = item.get("location_pcode")
+        governorate = codes.get(item["governorate_pcode"])
+        if not governorate:
+            verified["skipped_governorate"] += 1
+            continue
+        district = district_by_label.get((item["governorate_pcode"], item["district_ar"]))
+        district = district or codes.get(item["district_pcode"])
+        nahiya = revised_nahiyas.get((district["id"], item["subdistrict_ar"])) if district else None
+        if not nahiya and "غير محسومة" not in item["subdistrict_ar"]:
+            nahiya = codes.get(item["subdistrict_pcode"])
+        if nahiya and district and nahiya.get("d") != district["id"]:
+            nahiya = None
+        record = by_code.get(code)
+        if not record:
+            candidates = existing_by_name.get((governorate["id"], clean(item.get("name_ar"))), [])
+            candidates += existing_by_name.get((governorate["id"], clean(item.get("name_en"))), [])
+            if any(candidate.get("lat") is not None and candidate.get("lon") is not None
+                   and abs(candidate["lat"] - item["latitude"]) < .008
+                   and abs(candidate["lon"] - item["longitude"]) < .008 for candidate in candidates):
+                verified["candidate_duplicate"] += 1
+                continue
+            if item["status"] != "confirmed_ocha":
+                verified["awaits_review"] += 1
+                continue
+            record = {"id": item["id"].lower(), "g": governorate["id"], "lat": item["latitude"],
+                      "lon": item["longitude"], "sources": ["hdx-syr-populated-places"]}
+            if code:
+                record["code"] = code
+            localities.append(record)
+            verified["added"] += 1
+        else:
+            verified["matched"] += 1
+        if district:
+            record["d"] = district["id"]
+        if nahiya:
+            record["n"] = nahiya["id"]
+        elif district and item["district_ar"] in pending:
+            record.pop("n", None)
+        record["ar"] = item["name_ar"]
+        if item.get("name_en"):
+            record.setdefault("en", item["name_en"])
+        aliases = [*record.get("aliases", []), *item.get("alternate_names_ar", []),
+                   *item.get("alternate_names_en", [])]
+        record["aliases"] = list(dict.fromkeys(label for label in aliases if label))
+        record["type"] = item["type"] if item["type"] != "community" else record.get("type", "locality")
+        if item.get("population") and item.get("population_year") and item.get("population_source"):
+            record["population"] = {"value": item["population"], "year": item["population_year"],
+                                    "sourceIds": ["jihat"], "note": item["population_source"]}
+        if item.get("elevation_m") is not None:
+            record["elevation"] = item["elevation_m"]
+        record["sources"] = list(dict.fromkeys([*record.get("sources", []), "jihat"]))
+    return verified
+
+
+def update_vendor():
+    (ROOT / "vendor").mkdir(exist_ok=True)
+    with tarfile.open(INPUT / "leaflet.tgz") as archive:
+        for name in ["LICENSE", "dist/leaflet.js", "dist/leaflet.css",
+                     "dist/images/layers.png", "dist/images/layers-2x.png",
+                     "dist/images/marker-icon.png", "dist/images/marker-icon-2x.png",
+                     "dist/images/marker-shadow.png"]:
+            destination = ROOT / "vendor" / name.removeprefix("dist/")
+            destination.parent.mkdir(exist_ok=True)
+            with archive.extractfile("package/" + name) as source, destination.open("wb") as output:
+                shutil.copyfileobj(source, output)
+
+
+def simplify_geometry(geometry, tolerance):
+    try:
+        from shapely.geometry import shape, mapping
+    except ImportError:
+        return geometry
+    reduced = shape(geometry).simplify(tolerance, preserve_topology=True)
+    return mapping(reduced)
+
+
+def boundaries(path, admin):
+    by_code = {row.get("code"): row["id"] for row in admin}
+    with zipfile.ZipFile(path) as archive:
+        for level in range(4):
+            layer = json.loads(archive.read(f"syr_admin{level}.geojson"))
+            for feature in layer["features"]:
+                values = feature["properties"]
+                field = f"adm{level}"
+                feature["properties"] = {
+                    "name": values.get(field + "_name1") or values.get(field + "_name"),
+                    "id": by_code.get(values.get(field + "_srcid")),
+                    "valid": values.get("valid_from"),
+                }
+                feature["geometry"] = simplify_geometry(feature["geometry"], [0.003, 0.002, 0.0013, 0.001][level])
+            write(f"adm{level}.json", layer)
+
+
+def historical_geonames(admin, localities, curated):
+    from shapely.geometry import Point, shape
+    from shapely.strtree import STRtree
+    from shapely.validation import make_valid
+
+    boundary = json.loads((DATA / "adm1.json").read_text(encoding="utf-8"))
+    features = [row for row in boundary["features"] if row["properties"].get("id")]
+    tree = STRtree([make_valid(shape(row["geometry"])) for row in features])
+    unit_ids = {row["id"] for row in admin}
+    catalogue = {}
+    for row in localities + curated:
+        for label in [row.get("ar"), row.get("en")]:
+            if label:
+                catalogue.setdefault(clean(label), []).append(row)
+    status = {
+        "PPLH": "موضع تاريخي في دليل الأسماء",
+        "PPLQ": "موضع مصنّف مهجورًا في دليل الأسماء",
+        "PPLW": "موضع مصنّف مدمّرًا في دليل الأسماء",
+    }
+    seen = set()
+    for country, filename in [("SY", "geonames.zip"), ("IL", "geonames-il.zip")]:
+        with zipfile.ZipFile(INPUT / filename) as archive, archive.open(country + ".txt") as source:
+            for line in source:
+                fields = line.decode("utf-8").rstrip().split("\t")
+                code = fields[7]
+                if code not in status or fields[0] in seen:
+                    continue
+                lat, lon = float(fields[4]), float(fields[5])
+                candidates = tree.query(Point(lon, lat), predicate="within")
+                if not len(candidates):
+                    continue
+                gov = features[int(candidates[0])]["properties"]["id"]
+                if gov not in unit_ids:
+                    continue
+                labels = [word for word in fields[3].split(",") if word and not any("א" <= c <= "ת" for c in word)]
+                ar = next((word for word in labels if any("ا" <= c <= "ي" for c in word)), None)
+                matched = []
+                for label in [fields[1], ar]:
+                    matched.extend(catalogue.get(clean(label), []))
+                existing = next((row for row in matched if row.get("g") == gov and (
+                    (row in curated and "lat" not in row) or (
+                        row.get("lat") is not None and row.get("lon") is not None and
+                        abs(row["lat"] - lat) < .005 and abs(row["lon"] - lon) < .005
+                    )
+                )), None)
+                seen.add(fields[0])
+                url = "https://www.geonames.org/" + fields[0] + "/"
+                if existing:
+                    if existing["type"] == "historical" and "lat" not in existing:
+                        existing.update(lat=lat, lon=lon, referenceUrl=url)
+                        existing.setdefault("sources", []).append("geonames-sy")
+                    elif existing["type"] != "historical":
+                        existing["historicalNote"] = status[code] + " بحسب GeoNames. تُراجع الحالة الراهنة عند توفر مصدر أحدث."
+                        existing["referenceUrl"] = url
+                    continue
+                description = {
+                    "id": "historic-geonames-" + fields[0], "type": "historical",
+                    "ar": ar, "en": fields[1], "aliases": labels[:14], "lat": lat, "lon": lon,
+                    "g": gov, "summary": status[code] + " (GeoNames).",
+                    "referenceUrl": url, "sources": ["geonames-sy"],
+                }
+                curated.append(description)
+                for label in (ar, fields[1]):
+                    if label:
+                        catalogue.setdefault(clean(label), []).append(description)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("boundaries", type=Path)
+    args = parser.parse_args()
+    DATA.mkdir(exist_ok=True)
+    admin = []
+    for name in ("governorate", "district", "subdistrict"):
+        admin.extend(convert(row, name) for row in read(name + "s"))
+    localities = [convert(row) for row in read("localities")]
+    comparison = integrate_jihat(admin, localities)
+    editorial = json.loads((ROOT / "scripts" / "places.json").read_text(encoding="utf-8"))
+    for row in localities:
+        row.update(editorial["enrichment"].get(row.get("code"), {}))
+    boundaries(args.boundaries, admin)
+    historical_geonames(admin, localities, editorial["historical"])
+    localities.extend(editorial["historical"])
+    all_rows = admin + localities
+    all_keys = {row["id"] for row in all_rows}
+    assert len(all_keys) == len(all_rows)
+    assert all(row.get(parent) in all_keys for row in localities
+               for parent in ("g", "d", "n") if row.get(parent))
+    counts = Counter(row.get("g") for row in localities if row["type"] != "historical")
+    write("directory.json", {"units": admin, "places": localities})
+    write("metadata.json", {
+        "sources": LINKS,
+        "coverage": [{"name": row["ar"], "count": counts[row["id"]]}
+                     for row in admin if row["type"] == "governorate"],
+        "count": sum(counts.values()),
+        "historicalCount": sum(row["type"] == "historical" for row in localities),
+        "missingArabic": sum(not row.get("ar") for row in localities),
+        "comparison": comparison,
+        "notes": [
+            "قورنت رموز الدليل الجغرافي OpenSyria 0.1.5 مع دليل جهات سورية (٢٢ كانون الأول ٢٠٢٦). تختلف فئات السجلات بين مدينة أو بلدة أو حيّ أو موضع عام، وقد تتضمن مواضع غير مأهولة حاليًا.",
+            "يتضمّن الدليل الأتارب ودير حافر وخان شيخون، وتبقى طبقات الحدود المؤرّخة ظاهرة بمصدرها. قاعدة الأماكن المشتقة متاحة بموجب ODbL 1.0 مع نسب كل مصدر.",
+            "تستند الطبقة التاريخية الأولية إلى تصنيفات GeoNames وإلى حالات ذات مراجع مستقلة. التصنيف الجغرافي لا يثبت سبب الإخلاء أو تاريخ الحدث أو حالة السكن الراهنة.",
+        ],
+    })
+    update_vendor()
+    print(f"Directory: {len(admin)} units, {len(localities)} places")
+    print(dict(comparison))
+
+
+if __name__ == "__main__":
+    main()
