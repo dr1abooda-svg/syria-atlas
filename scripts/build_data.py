@@ -10,6 +10,8 @@ import tarfile
 import unicodedata
 import zipfile
 
+from match_census import CENSUS_SOURCE, matching_counts, ocha_rows
+
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / ".inputs"
 DATA = ROOT / "data"
@@ -22,6 +24,8 @@ LINKS = {
     "wikidata": ["Wikidata، بيانات CC0", "https://www.wikidata.org/wiki/Wikidata:Licensing"],
     "geoboundaries-syr": ["geoBoundaries، الحدود الإدارية", "https://www.geoboundaries.org/"],
     "uscb-syria-population": ["البيانات الإدارية والسكانية المؤرخة، HDX", "https://data.humdata.org/dataset/syria-subnational-boundaries-and-tabular-data"],
+    CENSUS_SOURCE: ["المكتب المركزي للإحصاء السوري، تعداد السكان والمساكن ٢٠٠٤، جداول نشرها تيم بيسبياتوف", "https://pop-stat.mashke.org/syria-census-2004.htm"],
+    "syria-census-2004-ariha": ["المكتب المركزي للإحصاء السوري، الجدول الأصلي لناحية مركز أريحا، تعداد ٢٠٠٤", "https://web.archive.org/web/20130206104040id_/http://www.cbssyr.org/new%20web%20site/General_census/census_2004/NH/TAB07-24-2004.htm"],
     "jihat": ["جهات سورية، دليل مقارن للأسماء والتبعية", "https://jihat.org/settlements"],
     "odbl": ["مساهمو OpenStreetMap، رخصة قاعدة البيانات المفتوحة ODbL 1.0", "https://www.openstreetmap.org/copyright"],
     "geofabrik": ["Geofabrik، ملفات سوريا والمنطقة المجاورة للطرق والمياه", "https://download.geofabrik.de/asia/syria/index.html"],
@@ -420,24 +424,36 @@ def add_editorial_details(rows, enrichment):
                 row[key] = value
 
 
-def audit_ocha_codes(localities):
-    from openpyxl import load_workbook
-
-    workbook = load_workbook(INPUT / "ocha-settlements.xlsx", read_only=True, data_only=True)
+def audit_ocha_codes(localities, locations, neighbourhoods):
     published = {row["code"] for row in localities if row.get("code")}
     audit = {}
-    try:
-        for sheet, column, field in [
-            ("Location", "Location_Pcode", "locations"),
-            ("city_neighbourhoods", "Neighbourhood_Pcode", "neighbourhoods"),
-        ]:
-            rows = iter(workbook[sheet].values)
-            index = next(rows).index(column)
-            codes = {row[index] for row in rows if row[index]}
-            missing = sorted(codes - published)
-            audit[field] = {"source": len(codes), "matched": len(codes) - len(missing), "missing": missing}
-    finally:
-        workbook.close()
+    for rows, column, field in [
+        (locations, "Location_Pcode", "locations"),
+        (neighbourhoods, "Neighbourhood_Pcode", "neighbourhoods"),
+    ]:
+        codes = {row[column] for row in rows if row[column]}
+        missing = sorted(codes - published)
+        audit[field] = {"source": len(codes), "matched": len(codes) - len(missing), "missing": missing}
+    return audit
+
+
+def add_census_counts(units, rows, locations, neighbourhoods):
+    matched, audit, _ = matching_counts(INPUT / "population-statistics-census-2004.htm",
+                                        locations, neighbourhoods, units, rows)
+    replaced = 0
+    for row in rows:
+        place = matched.get(row.get("code"))
+        if place is None:
+            continue
+        previous = row.get("population")
+        if not previous or previous["year"] == 2004:
+            if previous and previous["value"] != place.population:
+                replaced += 1
+            row["population"] = {"value": place.population, "year": 2004,
+                                 "sourceIds": list(dict.fromkeys([place.source, CENSUS_SOURCE]))}
+        else:
+            row["census2004"] = place.population
+    audit["updatedFigures"] = replaced
     return audit
 
 
@@ -485,7 +501,9 @@ def main():
                for parent in ("g", "d", "n") if row.get(parent))
     counts = Counter(row.get("g") for row in localities if row["type"] not in {"historical", "context"})
     map_counts = Counter(row["g"] for row in localities if row.get("mapSource"))
-    ocha = audit_ocha_codes(localities)
+    locations, neighbourhoods = ocha_rows(INPUT / "ocha-settlements.xlsx")
+    ocha = audit_ocha_codes(localities, locations, neighbourhoods)
+    census_audit = add_census_counts(admin, localities, locations, neighbourhoods)
     write("directory.json", {"units": admin, "places": localities})
     write("metadata.json", {
         "sources": LINKS,
@@ -499,6 +517,7 @@ def main():
         "reviewSources": sorted(set(editorial["mappedReview"]["outside"].values())),
         "mapSnapshots": snapshots,
         "ochaAudit": ocha,
+        "censusAudit": census_audit,
         "notes": [
             "قورنت رموز الدليل الجغرافي OpenSyria 0.1.5 مع دليل جهات سورية (٢٢ كانون الأول ٢٠٢٦). تختلف فئات السجلات بين مدينة أو بلدة أو حيّ أو موضع عام، وقد تتضمن مواضع غير مأهولة حاليًا.",
             "بعض الأماكن موثّقة على OpenStreetMap. أُدرجت بعد مطابقة الاسم والإحداثيات والمحافظة وفحص التكرار. تظهر في بطاقاتها جهة التوثيق ورابط السجل الخرائطي.",
@@ -506,11 +525,13 @@ def main():
             "يتضمّن الدليل الأتارب ودير حافر وخان شيخون، وتبقى طبقات الحدود المؤرّخة ظاهرة بمصدرها. قاعدة الأماكن المشتقة متاحة بموجب ODbL 1.0 مع نسب كل مصدر.",
             "تستند الطبقة التاريخية الأولية إلى تصنيفات GeoNames وإلى حالات ذات مراجع مستقلة. التصنيف الجغرافي لا يثبت سبب الإخلاء أو تاريخ الحدث أو حالة السكن الراهنة.",
             "تضم طبقة المعالم مواقع من اليونسكو ودليل Pleiades. تشير النقاط إلى المواقع المرجعية للمعالم، وتُفصل هذه الطبقة عن إحصاء القرى والتجمعات.",
+            "أرقام تعداد ٢٠٠٤ تاريخية. طوبقت أسماء التجمعات ضمن نواحيها والأحياء ضمن مدنها. تظهر أرقام السنوات الأخرى بتاريخها ومصدرها.",
         ],
     })
     update_vendor()
     print(f"Directory: {len(admin)} units, {len(localities)} places")
     print(dict(comparison))
+    print("2004 census:", census_audit)
 
 
 if __name__ == "__main__":

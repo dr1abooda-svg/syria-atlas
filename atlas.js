@@ -7,6 +7,7 @@ const kind = {
   historical: 'موضع تاريخي', neighbourhood: 'حيّ', hamlet: 'تجمّع صغير', context: 'مرجع مكاني'
 };
 const pageSize = 12;
+const censusSource = 'syria-census-2004';
 const state = {page: 0, selected: null, matches: [], query: ''};
 let map, units, places, byId, metadata, markers, fitBounds, selectedPin;
 const layerPromises = new Map();
@@ -135,6 +136,9 @@ function summaryCard(row) {
   card.append(element('h3', name(row)));
   const path = hierarchy(row).join(' / ');
   if (path) card.append(element('p', path));
+  if (row.population && !['governorate', 'district', 'subdistrict'].includes(row.type)) {
+    card.append(element('p', `${number.format(row.population.value)} نسمة (${number.format(row.population.year)})`));
+  }
   if (row.summary) card.append(element('p', row.summary));
   const more = element('button', 'عرض التفاصيل الكاملة');
   more.type = 'button';
@@ -178,12 +182,18 @@ function openDetails(row) {
   }
   const facts = element('dl', undefined, 'place-facts');
   const coordinateDigits = row.approximateCoordinates ? 3 : 5;
+  const population = row.population;
+  const censusOnly = population?.sourceIds?.includes(censusSource);
+  const datedPopulation = population
+    ? `${number.format(population.value)} (${number.format(population.year)})${population.note ? '، ' + population.note : ''}`
+    : 'لا يتوفر إحصاء مؤرّخ في الدليل';
   const description = [
     ['المحافظة', name(byId.get(row.g))], ['المنطقة', name(byId.get(row.d))],
     ['الناحية', name(byId.get(row.n))],
     [row.approximateCoordinates ? 'الإحداثيات التقريبية' : 'الإحداثيات',
       hasPoint(row) ? `${row.lat.toFixed(coordinateDigits)} شمالًا، ${row.lon.toFixed(coordinateDigits)} شرقًا` : 'قيد التوثيق'],
-    ['عدد السكان', row.population ? `${number.format(row.population.value)} (${number.format(row.population.year)})${row.population.note ? '، ' + row.population.note : ''}` : 'لا يتوفر إحصاء مؤرّخ في الدليل'],
+    [censusOnly ? 'السكان في تعداد ٢٠٠٤' : 'عدد السكان', censusOnly ? number.format(population.value) : datedPopulation],
+    ['السكان في تعداد ٢٠٠٤', Number.isInteger(row.census2004) ? number.format(row.census2004) : ''],
     ['المساحة', row.area?.value ? `${number.format(row.area.value)} كم²` : ''],
     ['الارتفاع التقريبي', Number.isFinite(row.elevation) ? `${number.format(row.elevation)} م${row.elevationModel ? '، تقدير نموذج التضاريس' : ''}` : ''],
     ['أسماء أخرى', (row.aliases || []).slice(0, 8).join('، ')],
@@ -237,6 +247,7 @@ function openDetails(row) {
   pane.append(element('h3', 'المراجع'), sourceList([
     ...(row.type === 'historical' ? [] : ['opensyria']),
     ...(row.sources || []), ...(row.population?.sourceIds || []), ...(row.area?.sourceIds || []),
+    ...(Number.isInteger(row.census2004) ? [censusSource] : []),
     ...(row.elevationModel ? ['terrain'] : [])
   ]));
   if (row.referenceUrl) {
@@ -463,6 +474,10 @@ function renderCoverage() {
   if (metadata.ochaAudit?.locations) {
     const {matched, source} = metadata.ochaAudit.locations;
     extras.push(`مطابقة دليل أوتشا المنشور عام ٢٠٢٠: ${number.format(matched)} من ${number.format(source)} رمزًا متوفر في الأطلس. تشمل الرموز تجمعات وأحياء، وقد يتداخل جدول الأحياء مع جدول المواقع.`);
+  }
+  if (metadata.censusAudit) {
+    const {localities, neighbourhoods, unmatched} = metadata.censusAudit;
+    extras.push(`طوبقت أرقام تعداد ٢٠٠٤ مع ${number.format(localities)} من سجلات المدن والبلدات والقرى والمواضع، و${number.format(neighbourhoods)} من سجلات الأحياء. بقي ${number.format(unmatched)} صفًا من جداول التعداد دون مطابقة فريدة.`);
   }
   if (metadata.comparison?.awaits_review) extras.push(`سجلات المقارنة التي بقيت للمراجعة قبل إدراجها: ${number.format(metadata.comparison.awaits_review)}.`);
   if (metadata.comparison?.outside_confirmed && metadata.reviewSources?.length) {
