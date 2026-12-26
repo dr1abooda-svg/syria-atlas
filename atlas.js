@@ -215,6 +215,12 @@ function openDetails(row) {
     reference.href = row.referenceUrl;
     pane.append(reference);
   }
+  if (row.mapSource) {
+    pane.append(element('p', 'التصنيف من سجل خرائطي مفتوح، ولم يُطابق في دليل التجمعات السكانية.'));
+    const reference = element('a', 'عرض السجل في OpenStreetMap');
+    reference.href = row.mapSource;
+    pane.append(reference);
+  }
   get('place-close').textContent = map && hasPoint(row) ? 'العودة إلى الخريطة' : 'إغلاق البطاقة';
   if (!dialog.open) dialog.showModal();
 }
@@ -285,7 +291,10 @@ function addFeatures(data, key, pane) {
       else if (p.url) {
         const link = element('a', p.name || 'المصدر');
         link.href = p.url;
-        layer.bindPopup(link);
+        const popup = element('div', undefined, 'map-card');
+        popup.append(link);
+        if (p.source) popup.append(element('p', p.source));
+        layer.bindPopup(popup);
       }
     }
   });
@@ -404,7 +413,7 @@ function renderCoverage() {
   get('place-count').textContent = number.format(metadata.count);
   const table = element('table', undefined, 'coverage-table');
   const head = table.createTHead().insertRow();
-  for (const label of ['المحافظة', 'السجلات الجغرافية في الدليل']) {
+  for (const label of ['المحافظة', 'السجلات الجغرافية', 'منها سجلات خرائطية']) {
     const header = element('th', label);
     header.scope = 'col';
     head.append(header);
@@ -414,15 +423,39 @@ function renderCoverage() {
     const tr = body.insertRow();
     tr.insertCell().textContent = row.name;
     tr.insertCell().textContent = number.format(row.count);
+    tr.insertCell().textContent = number.format(row.mapped ?? 0);
   }
   const stats = element('details');
   stats.append(element('summary', 'عرض التغطية حسب المحافظة'), table);
   const extras = [
-    `القرى التاريخية الموثّقة في الإصدار الحالي: ${number.format(metadata.historicalCount)}.`,
+    `القرى والمواضع التاريخية الموثّقة: ${number.format(metadata.historicalCount)}.`,
     `السجلات التي لم تُثبت لها تسمية عربية في بيانات الإصدار: ${number.format(metadata.missingArabic)}.`
   ];
+  if (metadata.ochaAudit?.locations) {
+    const {matched, source} = metadata.ochaAudit.locations;
+    extras.push(`مطابقة دليل أوتشا المنشور عام ٢٠٢٠: ${number.format(matched)} من ${number.format(source)} رمزًا متوفر في الأطلس. تشمل الرموز تجمعات وأحياء، وقد يتداخل جدول الأحياء مع جدول المواقع.`);
+  }
   if (metadata.comparison?.awaits_review) extras.push(`سجلات المقارنة التي بقيت للمراجعة قبل إدراجها: ${number.format(metadata.comparison.awaits_review)}.`);
-  section.replaceChildren(...extras.concat(metadata.notes).map(line => element('p', line)), stats);
+  if (metadata.pendingReview) {
+    const breakdown = {
+      near_existing: 'قريبة من سجل قائم وتحتاج إلى التمييز عنه',
+      border_mismatch: 'تحتاج إلى تثبيت التبعية الإدارية',
+      historic_conflict: 'تحتاج إلى التحقق من وصفها التاريخي',
+      source_disagreement: 'تحتاج إلى مطابقة اسمها أو إحداثياتها أو تصنيفها'
+    };
+    const details = element('details');
+    const list = element('ul');
+    for (const [key, label] of Object.entries(breakdown)) {
+      if (metadata.pendingReview[key]) {
+        list.append(element('li', `${number.format(metadata.pendingReview[key])} ${label}.`));
+      }
+    }
+    if (list.children.length) {
+      details.append(element('summary', 'حالات تنتظر المراجعة'), list);
+      extras.push(details);
+    }
+  }
+  section.replaceChildren(...extras.concat(metadata.notes).map(entry => typeof entry === 'string' ? element('p', entry) : entry), stats);
   get('source-list').replaceWith(sourceList(Object.keys(metadata.sources)));
 }
 

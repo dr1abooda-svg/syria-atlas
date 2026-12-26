@@ -1,6 +1,8 @@
 """Build regional display layers from public Natural Earth, GeoNames and Mapzen data."""
 from concurrent.futures import ThreadPoolExecutor
+import csv
 from io import BytesIO
+from io import TextIOWrapper
 import json
 import math
 import urllib.request
@@ -9,7 +11,7 @@ import zipfile
 from PIL import Image, ImageDraw
 import numpy as np
 import shapefile
-from shapely.geometry import box, mapping, shape
+from shapely.geometry import Point, box, mapping, shape
 from shapely.ops import unary_union
 from shapely.validation import make_valid
 
@@ -52,6 +54,46 @@ def heritage():
     for title, lat, lon in parks:
         yield feature({"type":"Point", "coordinates":[lon, lat]},
                       {"name":title, "url":"https://whc.unesco.org/document/217814"})
+
+
+def ancient_sites(bounds, shown):
+    accepted = {"archaeological-site", "settlement", "tell", "fort", "fort-2", "castle", "ruin"}
+    excluded = {"settlement-modern", "region", "label", "findspot", "people"}
+    arabic_names = {
+        "668335": "أفاميا", "655074659": "أمّ المرا", "193113381": "بورمارينا",
+        "10236664": "تل المريبط", "893990": "دورا أوروبوس", "869702586": "إيبلا",
+        "223856813": "تل ليلان",
+    }
+    with zipfile.ZipFile(INPUT / "pleiades-gis.zip") as archive:
+        def records(file):
+            member = next(name for name in archive.namelist() if name.endswith("/" + file + ".csv"))
+            with TextIOWrapper(archive.open(member), encoding="utf-8-sig") as stream:
+                yield from csv.DictReader(stream)
+
+        types = {}
+        for row in records("places_place_types"):
+            types.setdefault(row["place_id"], set()).add(row["place_type"])
+        translated = {}
+        for row in records("names"):
+            if (row["language_tag"].split("-")[0] == "ar" and row["association_certainty"] == "certain"
+                    and row["attested_form"] and any("\u0621" <= letter <= "\u064a" for letter in row["attested_form"])):
+                translated.setdefault(row["place_id"], row["attested_form"])
+        for row in records("places"):
+            identifier = row["id"]
+            categories = types.get(identifier, set())
+            if not categories & accepted or categories & excluded or row["location_precision"] != "precise":
+                continue
+            if not row["representative_longitude"] or not row["representative_latitude"]:
+                continue
+            lon, lat = float(row["representative_longitude"]), float(row["representative_latitude"])
+            if not bounds.covers(Point(lon, lat)):
+                continue
+            if any(abs(lon - x) < .003 and abs(lat - y) < .003 for x, y in shown):
+                continue
+            title = arabic_names.get(identifier) or translated.get(identifier) or row["title"]
+            yield feature({"type":"Point", "coordinates":[round(lon, 6), round(lat, 6)]},
+                          {"name":title, "url": f"https://pleiades.stoa.org/places/{identifier}",
+                           "source":"Pleiades · CC BY 3.0"})
 
 
 def natural_earth(name, bounds):
@@ -180,7 +222,11 @@ def main():
     peaks = list(mountains(bounds))
     save_geojson("mountains", peaks)
     print("mountains", len(peaks))
-    save_geojson("heritage", list(heritage()))
+    curated = list(heritage())
+    shown = [row["geometry"]["coordinates"] for row in curated]
+    features = curated + list(ancient_sites(bounds, shown))
+    save_geojson("heritage", features)
+    print("heritage", len(features))
     enrich_elevations(*terrain(bounds))
     print("terrain rendered")
 

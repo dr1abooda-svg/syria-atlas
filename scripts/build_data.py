@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+import math
 from pathlib import Path
 import shutil
 import tarfile
@@ -35,6 +36,9 @@ LINKS = {
     "unesco-bosra": ["اليونسكو، بصرى القديمة", "https://whc.unesco.org/en/list/22/"],
     "unesco-fortresses": ["اليونسكو، قلعة الحصن وقلعة صلاح الدين", "https://whc.unesco.org/en/list/1229/"],
     "unesco-villages": ["اليونسكو، قرى شمال سوريا القديمة", "https://whc.unesco.org/en/list/1348/"],
+    "pleiades": ["Pleiades، دليل المواضع القديمة، المساهمون، CC BY 3.0", "https://pleiades.stoa.org/downloads"],
+    "leilan-ar": ["اكتشف سورية، موقع تل ليلان", "https://www.discover-syria.com/bank/1019"],
+    "qarqbizeh-ar": ["أرشيف التراث السوري، الكنيسة البيزنطية في قرقبيزه", "https://syrian-heritage.org/ar/بقايا-الكنيسة-البيزنطية-في-قرقبيزه/"],
     "natural-earth": ["Natural Earth، بيانات خرائط مفتوحة للاستخدام العام 1:10m", "https://www.naturalearthdata.com/about/terms-of-use/"],
     "terrain": ["Mapzen / AWS، نموذج الارتفاعات", "https://registry.opendata.aws/terrain-tiles/"],
     "world-bank": ["البنك الدولي، بيانات سوريا", "https://data.worldbank.org/country/syrian-arab-republic"],
@@ -77,7 +81,67 @@ def clean(value):
     return "".join(char for char in value.casefold() if char.isalnum()).replace("ى", "ي").replace("ة", "ه")
 
 
-def integrate_jihat(admin, localities):
+def separation(lat1, lon1, lat2, lon2):
+    north = (lat1 - lat2) * 111.2
+    east = (lon1 - lon2) * 111.2 * math.cos(math.radians((lat1 + lat2) / 2))
+    return math.hypot(north, east)
+
+
+def candidate_names(record):
+    return {name for label in [record.get("ar"), record.get("en"), *record.get("aliases", [])]
+            if (name := clean(label))}
+
+
+def candidate_review(item, objects, by_governorate, inside_governorate):
+    lat, lon = item["latitude"], item["longitude"]
+    gcode = item["governorate_pcode"]
+    labels = candidate_names({"ar": item.get("name_ar"), "en": item.get("name_en"),
+                              "aliases": item.get("alternate_names_ar", []) + item.get("alternate_names_en", [])})
+    near_existing = False
+    for other in by_governorate:
+        if other.get("lat") is None or other.get("lon") is None:
+            continue
+        if abs(other["lat"] - lat) > .018 or abs(other["lon"] - lon) > .018:
+            continue
+        distance = separation(other["lat"], other["lon"], lat, lon)
+        if distance < .9 and labels.intersection(candidate_names(other)):
+            return "candidate_duplicate", None
+        if distance < .22:
+            near_existing = True
+    if near_existing:
+        return "near_existing", None
+    source_ids = [r["source_id"] for r in item["sources"] if r["source"] == "OpenStreetMap (HOT/HDX)"]
+    for key in source_ids:
+        obj = objects.get(key)
+        if not obj or obj.get("abandoned") or obj["place"] not in {"city", "town", "village"}:
+            continue
+        name = clean(item.get("name_ar"))
+        if not name or name not in {clean(obj["ar"]), clean(obj["name"])}:
+            continue
+        obj_lat, obj_lon = obj["coordinates"]
+        if separation(obj_lat, obj_lon, lat, lon) > .65:
+            continue
+        if not inside_governorate(gcode, obj_lat, obj_lon):
+            return "border_mismatch", None
+        if item.get("geonames_feature_code") in {"PPLQ", "PPLH", "PPLW"}:
+            return "historic_conflict", None
+        return "mapped_added", (key, obj)
+    return "source_disagreement", None
+
+
+def integrate_jihat(admin, localities, boundary_path):
+    from shapely.geometry import Point, shape
+    from shapely.validation import make_valid
+
+    with zipfile.ZipFile(boundary_path) as archive:
+        layer = json.loads(archive.read("syr_admin1.geojson"))["features"]
+    provinces = {row["properties"]["adm1_srcid"]: make_valid(shape(row["geometry"])) for row in layer}
+
+    def inside_governorate(code, lat, lon):
+        province = provinces.get(code)
+        return province is not None and province.covers(Point(lon, lat))
+
+    evidence = read("osm-place-evidence")
     with zipfile.ZipFile(INPUT / "jihat.zip") as archive:
         path = next(name for name in archive.namelist() if name.endswith(".json"))
         source = json.loads(archive.read(path))
@@ -125,12 +189,19 @@ def integrate_jihat(admin, localities):
 
     by_code = {row["code"]: row for row in localities if row.get("code")}
     existing_by_name = {}
+    by_governorate = {}
+
+    def index(row):
+        by_governorate.setdefault(row.get("g"), []).append(row)
+        for label in {clean(row.get("ar")), clean(row.get("en"))} - {""}:
+            existing_by_name.setdefault((row.get("g"), label), []).append(row)
+
     for row in localities:
-        for label in (row.get("ar"), row.get("en")):
-            if label:
-                existing_by_name.setdefault((row.get("g"), clean(label)), []).append(row)
+        index(row)
     verified = Counter()
-    for item in source["settlements"]:
+    pending_review = Counter()
+    records = sorted(source["settlements"], key=lambda row: row["status"] != "confirmed_ocha")
+    for item in records:
         code = item.get("location_pcode")
         governorate = codes.get(item["governorate_pcode"])
         if not governorate:
@@ -144,23 +215,39 @@ def integrate_jihat(admin, localities):
         if nahiya and district and nahiya.get("d") != district["id"]:
             nahiya = None
         record = by_code.get(code)
+        route = None
         if not record:
-            candidates = existing_by_name.get((governorate["id"], clean(item.get("name_ar"))), [])
-            candidates += existing_by_name.get((governorate["id"], clean(item.get("name_en"))), [])
+            candidates = [
+                *existing_by_name.get((governorate["id"], clean(item.get("name_ar"))), []),
+                *existing_by_name.get((governorate["id"], clean(item.get("name_en"))), []),
+            ]
             if any(candidate.get("lat") is not None and candidate.get("lon") is not None
                    and abs(candidate["lat"] - item["latitude"]) < .008
                    and abs(candidate["lon"] - item["longitude"]) < .008 for candidate in candidates):
                 verified["candidate_duplicate"] += 1
                 continue
             if item["status"] != "confirmed_ocha":
-                verified["awaits_review"] += 1
-                continue
+                status, route = candidate_review(item, evidence["places"],
+                                                  by_governorate.get(governorate["id"], []),
+                                                  inside_governorate)
+                if status == "candidate_duplicate":
+                    verified[status] += 1
+                    continue
+                if not route:
+                    pending_review[status] += 1
+                    verified["awaits_review"] += 1
+                    continue
             record = {"id": item["id"].lower(), "g": governorate["id"], "lat": item["latitude"],
-                      "lon": item["longitude"], "sources": ["hdx-syr-populated-places"]}
+                      "lon": item["longitude"], "sources": ["geofabrik", "odbl"] if route else ["hdx-syr-populated-places"]}
+            if route:
+                record["lat"], record["lon"] = route[1]["coordinates"]
+                record["mapSource"] = "https://www.openstreetmap.org/" + route[0]
+                verified["mapped_added"] += 1
+            else:
+                verified["added"] += 1
             if code:
                 record["code"] = code
             localities.append(record)
-            verified["added"] += 1
         else:
             verified["matched"] += 1
         if district:
@@ -175,14 +262,16 @@ def integrate_jihat(admin, localities):
         aliases = [*record.get("aliases", []), *item.get("alternate_names_ar", []),
                    *item.get("alternate_names_en", [])]
         record["aliases"] = list(dict.fromkeys(label for label in aliases if label))
-        record["type"] = item["type"] if item["type"] != "community" else record.get("type", "locality")
+        record["type"] = route[1]["place"] if route else item["type"] if item["type"] != "community" else record.get("type", "locality")
         if item.get("population") and item.get("population_year") and item.get("population_source"):
             record["population"] = {"value": item["population"], "year": item["population_year"],
                                     "sourceIds": ["jihat"], "note": item["population_source"]}
         if item.get("elevation_m") is not None:
             record["elevation"] = item["elevation_m"]
         record["sources"] = list(dict.fromkeys([*record.get("sources", []), "jihat"]))
-    return verified
+        if code not in by_code:
+            index(record)
+    return verified, pending_review, evidence["snapshots"]
 
 
 def update_vendor():
@@ -291,6 +380,37 @@ def historical_geonames(admin, localities, curated):
                         catalogue.setdefault(clean(label), []).append(description)
 
 
+def add_editorial_details(rows, enrichment):
+    for row in rows:
+        additions = enrichment.get(row.get("code")) or enrichment.get(row["id"], {})
+        for key, value in additions.items():
+            if key in {"sources", "aliases"}:
+                row[key] = list(dict.fromkeys([*row.get(key, []), *value]))
+            else:
+                row[key] = value
+
+
+def audit_ocha_codes(localities):
+    from openpyxl import load_workbook
+
+    workbook = load_workbook(INPUT / "ocha-settlements.xlsx", read_only=True, data_only=True)
+    published = {row["code"] for row in localities if row.get("code")}
+    audit = {}
+    try:
+        for sheet, column, field in [
+            ("Location", "Location_Pcode", "locations"),
+            ("city_neighbourhoods", "Neighbourhood_Pcode", "neighbourhoods"),
+        ]:
+            rows = iter(workbook[sheet].values)
+            index = next(rows).index(column)
+            codes = {row[index] for row in rows if row[index]}
+            missing = sorted(codes - published)
+            audit[field] = {"source": len(codes), "matched": len(codes) - len(missing), "missing": missing}
+    finally:
+        workbook.close()
+    return audit
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("boundaries", type=Path)
@@ -300,17 +420,12 @@ def main():
     for name in ("governorate", "district", "subdistrict"):
         admin.extend(convert(row, name) for row in read(name + "s"))
     localities = [convert(row) for row in read("localities")]
-    comparison = integrate_jihat(admin, localities)
+    comparison, pending_review, snapshots = integrate_jihat(admin, localities, args.boundaries)
     editorial = json.loads((ROOT / "scripts" / "places.json").read_text(encoding="utf-8"))
-    for row in localities:
-        additions = editorial["enrichment"].get(row.get("code")) or editorial["enrichment"].get(row["id"], {})
-        for key, value in additions.items():
-            if key in {"sources", "aliases"}:
-                row[key] = list(dict.fromkeys([*row.get(key, []), *value]))
-            else:
-                row[key] = value
+    add_editorial_details(localities, editorial["enrichment"])
     boundaries(args.boundaries, admin)
     historical_geonames(admin, localities, editorial["historical"])
+    add_editorial_details(editorial["historical"], editorial["enrichment"])
     localities.extend(editorial["historical"])
     all_rows = admin + localities
     all_keys = {row["id"] for row in all_rows}
@@ -318,19 +433,26 @@ def main():
     assert all(row.get(parent) in all_keys for row in localities
                for parent in ("g", "d", "n") if row.get(parent))
     counts = Counter(row.get("g") for row in localities if row["type"] not in {"historical", "context"})
+    map_counts = Counter(row["g"] for row in localities if row.get("mapSource"))
+    ocha = audit_ocha_codes(localities)
     write("directory.json", {"units": admin, "places": localities})
     write("metadata.json", {
         "sources": LINKS,
-        "coverage": [{"name": row["ar"], "count": counts[row["id"]]}
+        "coverage": [{"name": row["ar"], "count": counts[row["id"]], "mapped": map_counts[row["id"]]}
                      for row in admin if row["type"] == "governorate"],
         "count": sum(counts.values()),
         "historicalCount": sum(row["type"] == "historical" for row in localities),
         "missingArabic": sum(not row.get("ar") for row in localities),
         "comparison": comparison,
+        "pendingReview": pending_review,
+        "mapSnapshots": snapshots,
+        "ochaAudit": ocha,
         "notes": [
             "قورنت رموز الدليل الجغرافي OpenSyria 0.1.5 مع دليل جهات سورية (٢٢ كانون الأول ٢٠٢٦). تختلف فئات السجلات بين مدينة أو بلدة أو حيّ أو موضع عام، وقد تتضمن مواضع غير مأهولة حاليًا.",
+            "بعض الأماكن موثّقة على OpenStreetMap. أُدرجت بعد مطابقة الاسم والإحداثيات والمحافظة وفحص التكرار. تظهر في بطاقاتها جهة التوثيق ورابط السجل الخرائطي.",
             "يتضمّن الدليل الأتارب ودير حافر وخان شيخون، وتبقى طبقات الحدود المؤرّخة ظاهرة بمصدرها. قاعدة الأماكن المشتقة متاحة بموجب ODbL 1.0 مع نسب كل مصدر.",
             "تستند الطبقة التاريخية الأولية إلى تصنيفات GeoNames وإلى حالات ذات مراجع مستقلة. التصنيف الجغرافي لا يثبت سبب الإخلاء أو تاريخ الحدث أو حالة السكن الراهنة.",
+            "تضم طبقة المعالم مواقع من اليونسكو ودليل Pleiades. تشير النقاط إلى المواقع المرجعية للمعالم، وتُفصل هذه الطبقة عن إحصاء القرى والتجمعات.",
         ],
     })
     update_vendor()
