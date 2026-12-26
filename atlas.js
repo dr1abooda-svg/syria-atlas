@@ -252,7 +252,7 @@ const layers = [
   ['subdistricts', 'النواحي', 'adm3', false, 'subdistricts'],
   ['places', 'المدن والقرى', null, true],
   ['historical', 'القرى التاريخية', null, false],
-  ['terrain', 'التضاريس', null, false, 'terrain'],
+  ['terrain', 'التضاريس', null, true, 'terrain'],
   ['mountains', 'الجبال والقمم', 'mountains', false, 'physical'],
   ['rivers', 'الأنهار', 'rivers', false, 'physical'],
   ['lakes', 'البحيرات', 'lakes', false, 'physical'],
@@ -359,7 +359,7 @@ async function syncOsm(key) {
 async function startMap() {
   if (!globalThis.L) throw new Error('Leaflet unavailable');
   const country = await json('data/adm0.json');
-  map = L.map('map', {minZoom:5, maxZoom:14, scrollWheelZoom:false, zoomControl:false, attributionControl:false, preferCanvas:true});
+  map = L.map('map', {minZoom:5, maxZoom:14, zoomSnap:.25, scrollWheelZoom:false, zoomControl:false, attributionControl:false, preferCanvas:true});
   L.control.zoom({position:'topleft', zoomInTitle:'تكبير', zoomOutTitle:'تصغير'}).addTo(map);
   L.control.attribution({prefix:false, position:'bottomright'}).addTo(map)
     .addAttribution('<a href="#sources">بيانات الخريطة ومصادرها</a>');

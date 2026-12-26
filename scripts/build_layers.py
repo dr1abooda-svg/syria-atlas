@@ -6,7 +6,7 @@ import math
 import urllib.request
 import zipfile
 
-from PIL import Image
+from PIL import Image, ImageDraw
 import numpy as np
 import shapefile
 from shapely.geometry import box, mapping, shape
@@ -31,6 +31,9 @@ def heritage():
         ("دمشق القديمة", 20, (33,30,39), (36,18,35)),
         ("حلب القديمة", 21, (36,11,57), (37,9,46)),
         ("موقع تدمر الأثري", 23, (34,33,15), (38,16,0)),
+        ("بصرى القديمة", 22, (32,31,26.34), (36,28,29.51)),
+        ("قلعة الحصن", 1229, (34,45,24), (36,17,40)),
+        ("قلعة صلاح الدين", 1229, (35,35,44), (36,3,25)),
     ]
     for title, index, lat, lon in sites:
         decimal = lambda parts: round(parts[0] + parts[1] / 60 + parts[2] / 3600, 6)
@@ -101,7 +104,7 @@ def tile(point, zoom):
     return point, rgb[..., 0] * 256 + rgb[..., 1] + rgb[..., 2] / 256 - 32768
 
 
-def terrain():
+def terrain(country):
     zoom = 8
     west, south, east, north = EXTENT
     x0, y0 = (math.floor(n) for n in tile_xy(west, north, zoom))
@@ -118,8 +121,20 @@ def terrain():
     rgb = np.empty((*elevations.shape, 3), np.uint8)
     for channel, rock, lo in [(0, 44, 245), (1, 52, 239), (2, 40, 216)]:
         rgb[..., channel] = np.clip(lo - rock * alt + (shade - .66) * 110, 0, 255).astype(np.uint8)
-    rgb[elevations <= 0] = (219, 235, 236)
-    Image.fromarray(rgb).save(DATA / "terrain.png", optimize=True)
+    relief = Image.fromarray(rgb).convert("RGBA")
+    mask = Image.new("L", relief.size)
+    draw = ImageDraw.Draw(mask)
+
+    def pixels(ring):
+        return [((x - x0) * 256, (y - y0) * 256)
+                for x, y in (tile_xy(lon, lat, zoom) for lon, lat in ring.coords)]
+
+    for polygon in country.geoms if country.geom_type == "MultiPolygon" else [country]:
+        draw.polygon(pixels(polygon.exterior), fill=255)
+        for ring in polygon.interiors:
+            draw.polygon(pixels(ring), fill=0)
+    relief.putalpha(mask)
+    relief.save(DATA / "terrain.png", optimize=True)
     ne_lat, west = tile_position(x0, y0, zoom)
     sw_lat, east = tile_position(x1, y1, zoom)
     write("terrain.json", {"bounds": [[sw_lat, west], [ne_lat, east]]})
@@ -136,7 +151,7 @@ def main():
     save_geojson("mountains", peaks)
     print("mountains", len(peaks))
     save_geojson("heritage", list(heritage()))
-    terrain()
+    terrain(bounds)
     print("terrain rendered")
 
 
