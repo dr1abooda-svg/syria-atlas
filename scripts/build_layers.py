@@ -39,6 +39,19 @@ def heritage():
         decimal = lambda parts: round(parts[0] + parts[1] / 60 + parts[2] / 3600, 6)
         yield feature({"type":"Point", "coordinates":[decimal(lon), decimal(lat)]},
                       {"name":title, "url":f"https://whc.unesco.org/en/list/{index}/"})
+    parks = [
+        ("جبل سمعان، قلعة سمعان", 36.334, 36.844),
+        ("جبل سمعان، كفر نابو", 36.360, 36.908),
+        ("جبل سمعان، سنخار", 36.298, 36.908),
+        ("جبل الزاوية، بعودا", 35.670, 36.569),
+        ("جبل الزاوية، رويحة", 35.738, 36.695),
+        ("جبل الأعلى، قلب لوزة", 36.169, 36.581),
+        ("جبل باريشا، ديرونة", 36.211, 36.660),
+        ("الجبل الوسطاني، كفر عقارب", 36.034, 36.441),
+    ]
+    for title, lat, lon in parks:
+        yield feature({"type":"Point", "coordinates":[lon, lat]},
+                      {"name":title, "url":"https://whc.unesco.org/document/217814"})
 
 
 def natural_earth(name, bounds):

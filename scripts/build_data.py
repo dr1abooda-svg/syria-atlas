@@ -26,10 +26,15 @@ LINKS = {
     "aleppo-admin": ["محافظة حلب، المناطق الإدارية", "https://news.aleppo.gov.sy/regions/"],
     "marsad": ["المرصد، خريطة الجولان السوري المحتل", "https://golan-marsad.org/wp-content/uploads/Map-arabic-24.1.pdf"],
     "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
+    "golan-encyclopedia": ["الموسوعة العربية، الجولان السوري المحتل", "https://arabica.dohainstitute.org/Pages/the-occupied-syrian-golan.aspx"],
+    "halluz-sana": ["سانا، زيارة أهالي حللوز لقريتهم بعد النزوح", "https://sana.sy/locals/2402590/"],
     "unesco": ["اليونسكو، قائمة التراث العالمي في سوريا", "https://whc.unesco.org/en/statesparties/sy"],
     "unesco-damascus": ["اليونسكو، مدينة دمشق القديمة", "https://whc.unesco.org/en/list/20/"],
     "unesco-aleppo": ["اليونسكو، مدينة حلب القديمة", "https://whc.unesco.org/en/list/21/"],
     "unesco-palmyra": ["اليونسكو، موقع تدمر", "https://whc.unesco.org/en/list/23/"],
+    "unesco-bosra": ["اليونسكو، بصرى القديمة", "https://whc.unesco.org/en/list/22/"],
+    "unesco-fortresses": ["اليونسكو، قلعة الحصن وقلعة صلاح الدين", "https://whc.unesco.org/en/list/1229/"],
+    "unesco-villages": ["اليونسكو، قرى شمال سوريا القديمة", "https://whc.unesco.org/en/list/1348/"],
     "natural-earth": ["Natural Earth، بيانات خرائط مفتوحة للاستخدام العام 1:10m", "https://www.naturalearthdata.com/about/terms-of-use/"],
     "terrain": ["Mapzen / AWS، نموذج الارتفاعات", "https://registry.opendata.aws/terrain-tiles/"],
     "world-bank": ["البنك الدولي، بيانات سوريا", "https://data.worldbank.org/country/syrian-arab-republic"],
@@ -244,7 +249,7 @@ def historical_geonames(admin, localities, curated):
             for line in source:
                 fields = line.decode("utf-8").rstrip().split("\t")
                 code = fields[7]
-                if code not in status or fields[0] in seen:
+                if code not in status or fields[0] in seen or fields[0] in {"12047680", "12148761"}:
                     continue
                 lat, lon = float(fields[4]), float(fields[5])
                 candidates = tree.query(Point(lon, lat), predicate="within")
@@ -298,7 +303,12 @@ def main():
     comparison = integrate_jihat(admin, localities)
     editorial = json.loads((ROOT / "scripts" / "places.json").read_text(encoding="utf-8"))
     for row in localities:
-        row.update(editorial["enrichment"].get(row.get("code"), {}))
+        additions = editorial["enrichment"].get(row.get("code")) or editorial["enrichment"].get(row["id"], {})
+        for key, value in additions.items():
+            if key in {"sources", "aliases"}:
+                row[key] = list(dict.fromkeys([*row.get(key, []), *value]))
+            else:
+                row[key] = value
     boundaries(args.boundaries, admin)
     historical_geonames(admin, localities, editorial["historical"])
     localities.extend(editorial["historical"])
@@ -307,7 +317,7 @@ def main():
     assert len(all_keys) == len(all_rows)
     assert all(row.get(parent) in all_keys for row in localities
                for parent in ("g", "d", "n") if row.get(parent))
-    counts = Counter(row.get("g") for row in localities if row["type"] != "historical")
+    counts = Counter(row.get("g") for row in localities if row["type"] not in {"historical", "context"})
     write("directory.json", {"units": admin, "places": localities})
     write("metadata.json", {
         "sources": LINKS,

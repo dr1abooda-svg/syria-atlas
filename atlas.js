@@ -4,7 +4,7 @@ const sortArabic = new Intl.Collator('ar');
 const kind = {
   governorate: 'محافظة', district: 'منطقة', subdistrict: 'ناحية',
   city: 'مدينة', town: 'بلدة', village: 'قرية', locality: 'موضع',
-  historical: 'موضع تاريخي', neighbourhood: 'حيّ', hamlet: 'تجمّع صغير'
+  historical: 'موضع تاريخي', neighbourhood: 'حيّ', hamlet: 'تجمّع صغير', context: 'مرجع مكاني'
 };
 const pageSize = 12;
 const state = {page: 0, selected: null, matches: [], query: ''};
@@ -202,7 +202,7 @@ function openDetails(row) {
     }
     pane.append(element('h3', 'التاريخ الموثّق'), events);
   }
-  if (row.type === 'historical') pane.append(element('p', row.habitation || 'حالة السكن الراهنة قيد التوثيق.'));
+  if (row.habitation || row.type === 'historical') pane.append(element('p', row.habitation || 'حالة السكن الراهنة قيد التوثيق.'));
   if (row.historicalNote) pane.append(element('p', row.historicalNote));
   if (row.landmarks?.length) pane.append(element('h3', 'المعالم'), element('p', row.landmarks.join('، ')));
   pane.append(element('h3', 'المراجع'), sourceList([
@@ -232,6 +232,7 @@ function renderPlaces() {
     if (drawn >= 800) break;
     if (!hasPoint(row) || !geographicBounds.contains([row.lat, row.lon])) continue;
     const historic = row.type === 'historical';
+    if (row.type === 'context') continue;
     if ((historic && !showHistory) || (!historic && !showCurrent)) continue;
     if (!historic && !constrained && zoom < 10 && !['city', 'town'].includes(row.type)) continue;
     if (!historic && !constrained && zoom < 8 && row.type !== 'city') continue;
