@@ -138,6 +138,23 @@ def terrain(country):
     ne_lat, west = tile_position(x0, y0, zoom)
     sw_lat, east = tile_position(x1, y1, zoom)
     write("terrain.json", {"bounds": [[sw_lat, west], [ne_lat, east]]})
+    return elevations, zoom, x0, y0
+
+
+def enrich_elevations(grid, zoom, x0, y0):
+    directory = json.loads((DATA / "directory.json").read_text(encoding="utf-8"))
+    count = 0
+    for record in directory["places"]:
+        if record.get("elevation") is not None or record.get("lat") is None or record.get("lon") is None:
+            continue
+        x, y = tile_xy(record["lon"], record["lat"], zoom)
+        col, row = int((x - x0) * 256), int((y - y0) * 256)
+        if 0 <= row < grid.shape[0] and 0 <= col < grid.shape[1]:
+            record["elevation"] = round(float(grid[row, col]) / 10) * 10
+            record["elevationModel"] = True
+            count += 1
+    write("directory.json", directory)
+    print(count, "elevations derived from terrain")
 
 
 def main():
@@ -151,7 +168,7 @@ def main():
     save_geojson("mountains", peaks)
     print("mountains", len(peaks))
     save_geojson("heritage", list(heritage()))
-    terrain(bounds)
+    enrich_elevations(*terrain(bounds))
     print("terrain rendered")
 
 

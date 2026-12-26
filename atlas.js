@@ -4,7 +4,7 @@ const sortArabic = new Intl.Collator('ar');
 const kind = {
   governorate: 'محافظة', district: 'منطقة', subdistrict: 'ناحية',
   city: 'مدينة', town: 'بلدة', village: 'قرية', locality: 'موضع',
-  historical: 'قرية تاريخية', neighbourhood: 'حيّ', hamlet: 'تجمّع صغير'
+  historical: 'موضع تاريخي', neighbourhood: 'حيّ', hamlet: 'تجمّع صغير'
 };
 const pageSize = 12;
 const state = {page: 0, selected: null, matches: [], query: ''};
@@ -183,7 +183,7 @@ function openDetails(row) {
     ['الإحداثيات', hasPoint(row) ? `${row.lat.toFixed(5)} شمالًا، ${row.lon.toFixed(5)} شرقًا` : 'قيد التوثيق'],
     ['عدد السكان', row.population ? `${number.format(row.population.value)} (${number.format(row.population.year)})${row.population.note ? '، ' + row.population.note : ''}` : 'لا يتوفر إحصاء مؤرّخ في الدليل'],
     ['المساحة', row.area?.value ? `${number.format(row.area.value)} كم²` : ''],
-    ['الارتفاع التقريبي', Number.isFinite(row.elevation) ? `${number.format(row.elevation)} م` : ''],
+    ['الارتفاع التقريبي', Number.isFinite(row.elevation) ? `${number.format(row.elevation)} م${row.elevationModel ? '، تقدير نموذج التضاريس' : ''}` : ''],
     ['أسماء أخرى', (row.aliases || []).slice(0, 8).join('، ')],
     ['الرمز المرجعي', row.code || '']
   ];
@@ -207,7 +207,8 @@ function openDetails(row) {
   if (row.landmarks?.length) pane.append(element('h3', 'المعالم'), element('p', row.landmarks.join('، ')));
   pane.append(element('h3', 'المراجع'), sourceList([
     ...(row.type === 'historical' ? [] : ['opensyria']),
-    ...(row.sources || []), ...(row.population?.sourceIds || []), ...(row.area?.sourceIds || [])
+    ...(row.sources || []), ...(row.population?.sourceIds || []), ...(row.area?.sourceIds || []),
+    ...(row.elevationModel ? ['terrain'] : [])
   ]));
   if (row.referenceUrl) {
     const reference = element('a', 'سجل الموضع في GeoNames');
