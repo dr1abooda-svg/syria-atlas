@@ -177,10 +177,12 @@ function openDetails(row) {
     pane.append(latin);
   }
   const facts = element('dl', undefined, 'place-facts');
+  const coordinateDigits = row.approximateCoordinates ? 3 : 5;
   const description = [
     ['المحافظة', name(byId.get(row.g))], ['المنطقة', name(byId.get(row.d))],
     ['الناحية', name(byId.get(row.n))],
-    ['الإحداثيات', hasPoint(row) ? `${row.lat.toFixed(5)} شمالًا، ${row.lon.toFixed(5)} شرقًا` : 'قيد التوثيق'],
+    [row.approximateCoordinates ? 'الإحداثيات التقريبية' : 'الإحداثيات',
+      hasPoint(row) ? `${row.lat.toFixed(coordinateDigits)} شمالًا، ${row.lon.toFixed(coordinateDigits)} شرقًا` : 'قيد التوثيق'],
     ['عدد السكان', row.population ? `${number.format(row.population.value)} (${number.format(row.population.year)})${row.population.note ? '، ' + row.population.note : ''}` : 'لا يتوفر إحصاء مؤرّخ في الدليل'],
     ['المساحة', row.area?.value ? `${number.format(row.area.value)} كم²` : ''],
     ['الارتفاع التقريبي', Number.isFinite(row.elevation) ? `${number.format(row.elevation)} م${row.elevationModel ? '، تقدير نموذج التضاريس' : ''}` : ''],
@@ -449,6 +451,12 @@ function renderCoverage() {
     extras.push(`مطابقة دليل أوتشا المنشور عام ٢٠٢٠: ${number.format(matched)} من ${number.format(source)} رمزًا متوفر في الأطلس. تشمل الرموز تجمعات وأحياء، وقد يتداخل جدول الأحياء مع جدول المواقع.`);
   }
   if (metadata.comparison?.awaits_review) extras.push(`سجلات المقارنة التي بقيت للمراجعة قبل إدراجها: ${number.format(metadata.comparison.awaits_review)}.`);
+  if (metadata.comparison?.outside_confirmed && metadata.reviewSources?.length) {
+    const reviewed = element('details');
+    reviewed.append(element('summary', `مراجع التحقق من ${number.format(metadata.comparison.outside_confirmed)} مواضع خارج سوريا`),
+      sourceList(metadata.reviewSources));
+    extras.push(reviewed);
+  }
   if (metadata.pendingReview) {
     const breakdown = {
       near_existing: 'قريبة من سجل قائم وتحتاج إلى التمييز عنه',

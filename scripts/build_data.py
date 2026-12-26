@@ -30,6 +30,14 @@ LINKS = {
     "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
     "golan-encyclopedia": ["الموسوعة العربية، الجولان السوري المحتل", "https://arabica.dohainstitute.org/Pages/the-occupied-syrian-golan.aspx"],
     "jordan-sarhan": ["وزارة الداخلية الأردنية، قرى قضاء سما السرحان", "https://moi.gov.jo/AR/Pages/قضاء_السرحان"],
+    "jordan-umm-jimal": ["وزارة الداخلية الأردنية، نظام التقسيمات الإدارية، قضاء أم الجمال", "https://moi.gov.jo/ebv4.0/root_storage/ar/eb_list_page/نظام_التقسيمات_الادارية-0.pdf#page=42"],
+    "iraq-faysh-khabur": ["المفوضية العليا المستقلة للانتخابات في العراق، مراكز محافظة دهوك", "https://ihec.iq/13743-2/"],
+    "lebanon-kfar-nun": ["نقابة الطوبوغرافيين المجازين في لبنان، المناطق العقارية المعتمدة", "https://ogtl.org.lb/Details/1049/أسماء-المناطق-العقارية-المعتمدة"],
+    "lebanon-morh": ["Falling Rain، مرح الوعرة في البقاع", "https://fallingrain.com/world/LE/08/Morh_el_Ouaarat.html"],
+    "syria-admin-1952": ["مديرية الإحصاء السورية، التقسيمات الإدارية في الجمهورية السورية (١٩٥٢)، ص ١٣٣", "https://mc.dlib.nyu.edu/files/books/aub_aco004070/aub_aco004070_lo.pdf#page=139"],
+    "ibn-hani-memory": ["الذاكرة السورية، أحداث ١٨ آب ٢٠١٣ في ريف اللاذقية", "https://syrianmemory.org/daily-events/event/6314dc91678e1e0001044b18"],
+    "arab-al-mulk-sana": ["سانا، زراعة القمح في سهل جبلة (٢٠٢٦)", "https://sana.sy/economy/syrian-economy/2498954/"],
+    "paltos-study": ["Karen Radner وAlexander Vacek، دراسة عن الساحل السوري القديم (٢٠٢٣)", "https://epub.ub.uni-muenchen.de/96053/7/96053.pdf#page=27"],
     "halluz-sana": ["سانا، زيارة أهالي حللوز لقريتهم بعد النزوح", "https://sana.sy/locals/2402590/"],
     "unesco": ["اليونسكو، قائمة التراث العالمي في سوريا", "https://whc.unesco.org/en/statesparties/sy"],
     "unesco-damascus": ["اليونسكو، مدينة دمشق القديمة", "https://whc.unesco.org/en/list/20/"],
@@ -96,7 +104,7 @@ def candidate_names(record):
             if (name := clean(variant))}
 
 
-def candidate_review(item, objects, by_governorate, actual_governorate):
+def candidate_review(item, objects, by_governorate, actual_governorate, coastal_records):
     lat, lon = item["latitude"], item["longitude"]
     gcode = item["governorate_pcode"]
     labels = candidate_names({"ar": item.get("name_ar"), "en": item.get("name_en"),
@@ -129,15 +137,18 @@ def candidate_review(item, objects, by_governorate, actual_governorate):
         obj_lat, obj_lon = obj["coordinates"]
         if separation(obj_lat, obj_lon, lat, lon) > .65:
             continue
-        if actual_governorate(obj_lat, obj_lon) != gcode:
-            return "border_mismatch", None
         if item.get("geonames_feature_code") in {"PPLQ", "PPLH", "PPLW"}:
             return "historic_conflict", None
+        mapped_governorate = actual_governorate(obj_lat, obj_lon)
+        if mapped_governorate is None and coastal_records.get(item["id"]) == key and gcode == "SY06":
+            return "mapped_coastal", (key, obj)
+        if mapped_governorate != gcode:
+            return "border_mismatch", None
         return "mapped_added", (key, obj)
     return "source_disagreement", None
 
 
-def integrate_jihat(admin, localities, boundary_path):
+def integrate_jihat(admin, localities, boundary_path, reviews):
     from shapely.geometry import Point, shape
     from shapely.validation import make_valid
 
@@ -200,7 +211,6 @@ def integrate_jihat(admin, localities, boundary_path):
     existing_by_name = {}
     by_governorate = {}
     governorate_codes = {row["id"]: row["code"] for row in admin if row["type"] == "governorate"}
-    excluded = {"SY-OSM-way-143615493", "SY-OSM-way-755192936"}
 
     def index(row):
         by_governorate.setdefault(governorate_codes.get(row.get("g")), []).append(row)
@@ -238,10 +248,15 @@ def integrate_jihat(admin, localities, boundary_path):
                 verified["candidate_duplicate"] += 1
                 continue
             if item["status"] != "confirmed_ocha":
-                if item["id"] in excluded:
+                if item["id"] in reviews["outside"]:
                     verified["outside_confirmed"] += 1
                     continue
-                status, route = candidate_review(item, evidence["places"], by_governorate, actual_governorate)
+                if item["id"] in reviews["existing"]:
+                    assert reviews["existing"][item["id"]] in by_code
+                    verified["candidate_duplicate"] += 1
+                    continue
+                status, route = candidate_review(item, evidence["places"], by_governorate,
+                                                 actual_governorate, reviews["coastal"])
                 if status == "candidate_duplicate":
                     verified[status] += 1
                     continue
@@ -255,6 +270,9 @@ def integrate_jihat(admin, localities, boundary_path):
                 record["lat"], record["lon"] = route[1]["coordinates"]
                 record["mapSource"] = "https://www.openstreetmap.org/" + route[0]
                 verified["mapped_added"] += 1
+                if status == "mapped_coastal":
+                    record["approximateCoordinates"] = True
+                    verified[status] += 1
             else:
                 verified["added"] += 1
             if code:
@@ -432,12 +450,18 @@ def main():
     for name in ("governorate", "district", "subdistrict"):
         admin.extend(convert(row, name) for row in read(name + "s"))
     localities = [convert(row) for row in read("localities")]
-    comparison, pending_review, snapshots = integrate_jihat(admin, localities, args.boundaries)
     editorial = json.loads((ROOT / "scripts" / "places.json").read_text(encoding="utf-8"))
+    comparison, pending_review, snapshots = integrate_jihat(admin, localities, args.boundaries,
+                                                            editorial["mappedReview"])
     add_editorial_details(localities, editorial["enrichment"])
     boundaries(args.boundaries, admin)
     historical_geonames(admin, localities, editorial["historical"])
     add_editorial_details(editorial["historical"], editorial["enrichment"])
+    historical_ids = {row["id"] for row in editorial["historical"]}
+    for redundant, historical in editorial["historicalDuplicates"].items():
+        record = next(row for row in localities if row["id"] == redundant)
+        assert not record.get("code") and historical in historical_ids
+        localities.remove(record)
     localities.extend(editorial["historical"])
     all_rows = admin + localities
     all_keys = {row["id"] for row in all_rows}
@@ -457,12 +481,13 @@ def main():
         "missingArabic": sum(not row.get("ar") for row in localities),
         "comparison": comparison,
         "pendingReview": pending_review,
+        "reviewSources": sorted(set(editorial["mappedReview"]["outside"].values())),
         "mapSnapshots": snapshots,
         "ochaAudit": ocha,
         "notes": [
             "قورنت رموز الدليل الجغرافي OpenSyria 0.1.5 مع دليل جهات سورية (٢٢ كانون الأول ٢٠٢٦). تختلف فئات السجلات بين مدينة أو بلدة أو حيّ أو موضع عام، وقد تتضمن مواضع غير مأهولة حاليًا.",
             "بعض الأماكن موثّقة على OpenStreetMap. أُدرجت بعد مطابقة الاسم والإحداثيات والمحافظة وفحص التكرار. تظهر في بطاقاتها جهة التوثيق ورابط السجل الخرائطي.",
-            "تبيّن أن بعض الأسماء المكرّرة تأتي من محافظة مختلفة في سجل المقارنة. استُبعد أيضًا موضعان تنسبهما وزارة الداخلية الأردنية إلى قضاء سما السرحان.",
+            "تشمل مراجعة الحدود مواضع تسندها مراجع مستقلة إلى الأردن والعراق ولبنان. ثُبّت موضعان في اللاذقية بالجمع بين دليل التقسيمات الإدارية السوري لعام ١٩٥٢ وإحداثيات OpenStreetMap.",
             "يتضمّن الدليل الأتارب ودير حافر وخان شيخون، وتبقى طبقات الحدود المؤرّخة ظاهرة بمصدرها. قاعدة الأماكن المشتقة متاحة بموجب ODbL 1.0 مع نسب كل مصدر.",
             "تستند الطبقة التاريخية الأولية إلى تصنيفات GeoNames وإلى حالات ذات مراجع مستقلة. التصنيف الجغرافي لا يثبت سبب الإخلاء أو تاريخ الحدث أو حالة السكن الراهنة.",
             "تضم طبقة المعالم مواقع من اليونسكو ودليل Pleiades. تشير النقاط إلى المواقع المرجعية للمعالم، وتُفصل هذه الطبقة عن إحصاء القرى والتجمعات.",

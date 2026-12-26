@@ -1,5 +1,70 @@
 {
+  "mappedReview": {
+    "outside": {
+      "SY-OSM-way-143615493": "jordan-sarhan",
+      "SY-OSM-way-755192936": "jordan-sarhan",
+      "SY-OSM-node-10049987925": "jordan-umm-jimal",
+      "SY-OSM-node-9232503111": "iraq-faysh-khabur",
+      "SY-OSM-node-6256676506": "lebanon-kfar-nun",
+      "SY-OSM-node-6505733731": "lebanon-morh"
+    },
+    "existing": {
+      "SY-OSM-node-12348880042": "C3571"
+    },
+    "coastal": {
+      "SY-OSM-node-572530503": "node/572530503",
+      "SY-OSM-node-572530308": "node/572530308"
+    }
+  },
+  "historicalDuplicates": {
+    "sy-quneitra-quneitra-masaada-kufayrah": "historic-geonames-169448"
+  },
   "enrichment": {
+    "sy-osm-node-572530503": {
+      "ar": "ابن هانئ",
+      "aliases": ["ابن هاني", "إبن هانئ"],
+      "summary": "قرية في ريف اللاذقية الساحلي. يذكرها دليل مديرية الإحصاء عام ١٩٥٢ ضمن المواضع التابعة لديمسخو.",
+      "events": [
+        {"label": "أوردت الذاكرة السورية إفادةً من تنسيقية اللاذقية عن تهجير أهالٍ من القرية في ١٨ آب", "year": 2013, "source": "ibn-hani-memory"}
+      ],
+      "sources": ["syria-admin-1952", "ibn-hani-memory"]
+    },
+    "sy-osm-node-572530308": {
+      "summary": "موضع في ريف اللاذقية. يذكره دليل مديرية الإحصاء عام ١٩٥٢ ضمن المواضع التابعة للشامية في قضاء اللاذقية.",
+      "sources": ["syria-admin-1952"]
+    },
+    "C3571": {
+      "aliases": ["عرب الملك", "بلدة الملك", "Arab al-Mulk"],
+      "summary": "تجمّع ساحلي عند مصب نهر السن بين جبلة وبانياس. تربط دراسات أثرية بقايا بلدة الملك القريبة بمرفأ بالتوس القديم، ويذكر تقرير سانا الزراعة المعاصرة في عرب الملك ضمن سهل جبلة.",
+      "historicalNote": "التبعية المعروضة لسجل عرب الملك جركس مأخوذة من دليل أوتشا. وترد عرب الملك في مصادر أخرى ضمن سياق سهل جبلة.",
+      "sources": ["arab-al-mulk-sana", "paltos-study"]
+    },
+    "historic-geonames-162724": {
+      "ar": "عيون حديد",
+      "aliases": ["عيون الحديد", "عين حديد"],
+      "sources": ["marsad"]
+    },
+    "historic-geonames-163391": {
+      "ar": "التنورية",
+      "aliases": ["تنورية"],
+      "sources": ["marsad"]
+    },
+    "historic-geonames-165783": {
+      "ar": "القراعنة",
+      "sources": ["marsad"]
+    },
+    "historic-geonames-168147": {
+      "ar": "خربة الدجاجنة",
+      "sources": ["marsad"]
+    },
+    "historic-geonames-169448": {
+      "aliases": ["كفيرة", "الكفيرة", "حسينية الشيخ علي", "Kufayrah"],
+      "sources": ["marsad"]
+    },
+    "historic-geonames-172938": {
+      "ar": "الرزانية",
+      "sources": ["marsad"]
+    },
     "C1001": {
       "summary": "عاصمة سوريا. ازدهرت الحِرَف في دمشق خلال العصور الوسطى، ويعود بناء الجامع الأموي في المدينة القديمة إلى القرن الثامن الميلادي.",
       "landmarks": ["الجامع الأموي", "مدينة دمشق القديمة"],

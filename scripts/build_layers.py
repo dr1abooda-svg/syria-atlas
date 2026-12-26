@@ -205,7 +205,7 @@ def enrich_directory(features, grid, zoom, x0, y0):
         lat, lon = record.get("lat"), record.get("lon")
         if lat is None or lon is None or record["type"] == "context":
             continue
-        if record.get("elevation") is None:
+        if record.get("elevation") is None and not record.get("approximateCoordinates"):
             x, y = tile_xy(lon, lat, zoom)
             col, row = int((x - x0) * 256), int((y - y0) * 256)
             if 0 <= row < grid.shape[0] and 0 <= col < grid.shape[1]:
