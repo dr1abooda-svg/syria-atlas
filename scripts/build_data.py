@@ -4,6 +4,7 @@ from collections import Counter
 import json
 import math
 from pathlib import Path
+import re
 import shutil
 import tarfile
 import unicodedata
@@ -28,6 +29,7 @@ LINKS = {
     "marsad": ["المرصد، خريطة الجولان السوري المحتل", "https://golan-marsad.org/wp-content/uploads/Map-arabic-24.1.pdf"],
     "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
     "golan-encyclopedia": ["الموسوعة العربية، الجولان السوري المحتل", "https://arabica.dohainstitute.org/Pages/the-occupied-syrian-golan.aspx"],
+    "jordan-sarhan": ["وزارة الداخلية الأردنية، قرى قضاء سما السرحان", "https://moi.gov.jo/AR/Pages/قضاء_السرحان"],
     "halluz-sana": ["سانا، زيارة أهالي حللوز لقريتهم بعد النزوح", "https://sana.sy/locals/2402590/"],
     "unesco": ["اليونسكو، قائمة التراث العالمي في سوريا", "https://whc.unesco.org/en/statesparties/sy"],
     "unesco-damascus": ["اليونسكو، مدينة دمشق القديمة", "https://whc.unesco.org/en/list/20/"],
@@ -88,17 +90,23 @@ def separation(lat1, lon1, lat2, lon2):
 
 
 def candidate_names(record):
-    return {name for label in [record.get("ar"), record.get("en"), *record.get("aliases", [])]
-            if (name := clean(label))}
+    labels = [record.get("ar"), record.get("en"), *record.get("aliases", [])]
+    return {name for label in labels if label
+            for variant in [label, *re.split(r"_|\s+[-–]\s+", label)]
+            if (name := clean(variant))}
 
 
-def candidate_review(item, objects, by_governorate, inside_governorate):
+def candidate_review(item, objects, by_governorate, actual_governorate):
     lat, lon = item["latitude"], item["longitude"]
     gcode = item["governorate_pcode"]
     labels = candidate_names({"ar": item.get("name_ar"), "en": item.get("name_en"),
                               "aliases": item.get("alternate_names_ar", []) + item.get("alternate_names_en", [])})
     near_existing = False
-    for other in by_governorate:
+    point_g = actual_governorate(lat, lon)
+    local_records = by_governorate.get(gcode, [])
+    if point_g and point_g != gcode:
+        local_records = [*local_records, *by_governorate.get(point_g, [])]
+    for other in local_records:
         if other.get("lat") is None or other.get("lon") is None:
             continue
         if abs(other["lat"] - lat) > .018 or abs(other["lon"] - lon) > .018:
@@ -121,7 +129,7 @@ def candidate_review(item, objects, by_governorate, inside_governorate):
         obj_lat, obj_lon = obj["coordinates"]
         if separation(obj_lat, obj_lon, lat, lon) > .65:
             continue
-        if not inside_governorate(gcode, obj_lat, obj_lon):
+        if actual_governorate(obj_lat, obj_lon) != gcode:
             return "border_mismatch", None
         if item.get("geonames_feature_code") in {"PPLQ", "PPLH", "PPLW"}:
             return "historic_conflict", None
@@ -137,9 +145,10 @@ def integrate_jihat(admin, localities, boundary_path):
         layer = json.loads(archive.read("syr_admin1.geojson"))["features"]
     provinces = {row["properties"]["adm1_srcid"]: make_valid(shape(row["geometry"])) for row in layer}
 
-    def inside_governorate(code, lat, lon):
-        province = provinces.get(code)
-        return province is not None and province.covers(Point(lon, lat))
+    def actual_governorate(lat, lon):
+        point = Point(lon, lat)
+        matches = [code for code, area in provinces.items() if area.covers(point)]
+        return matches[0] if len(matches) == 1 else None
 
     evidence = read("osm-place-evidence")
     with zipfile.ZipFile(INPUT / "jihat.zip") as archive:
@@ -190,9 +199,11 @@ def integrate_jihat(admin, localities, boundary_path):
     by_code = {row["code"]: row for row in localities if row.get("code")}
     existing_by_name = {}
     by_governorate = {}
+    governorate_codes = {row["id"]: row["code"] for row in admin if row["type"] == "governorate"}
+    excluded = {"SY-OSM-way-143615493", "SY-OSM-way-755192936"}
 
     def index(row):
-        by_governorate.setdefault(row.get("g"), []).append(row)
+        by_governorate.setdefault(governorate_codes.get(row.get("g")), []).append(row)
         for label in {clean(row.get("ar")), clean(row.get("en"))} - {""}:
             existing_by_name.setdefault((row.get("g"), label), []).append(row)
 
@@ -227,9 +238,10 @@ def integrate_jihat(admin, localities, boundary_path):
                 verified["candidate_duplicate"] += 1
                 continue
             if item["status"] != "confirmed_ocha":
-                status, route = candidate_review(item, evidence["places"],
-                                                  by_governorate.get(governorate["id"], []),
-                                                  inside_governorate)
+                if item["id"] in excluded:
+                    verified["outside_confirmed"] += 1
+                    continue
+                status, route = candidate_review(item, evidence["places"], by_governorate, actual_governorate)
                 if status == "candidate_duplicate":
                     verified[status] += 1
                     continue
@@ -450,6 +462,7 @@ def main():
         "notes": [
             "قورنت رموز الدليل الجغرافي OpenSyria 0.1.5 مع دليل جهات سورية (٢٢ كانون الأول ٢٠٢٦). تختلف فئات السجلات بين مدينة أو بلدة أو حيّ أو موضع عام، وقد تتضمن مواضع غير مأهولة حاليًا.",
             "بعض الأماكن موثّقة على OpenStreetMap. أُدرجت بعد مطابقة الاسم والإحداثيات والمحافظة وفحص التكرار. تظهر في بطاقاتها جهة التوثيق ورابط السجل الخرائطي.",
+            "تبيّن أن بعض الأسماء المكرّرة تأتي من محافظة مختلفة في سجل المقارنة. استُبعد أيضًا موضعان تنسبهما وزارة الداخلية الأردنية إلى قضاء سما السرحان.",
             "يتضمّن الدليل الأتارب ودير حافر وخان شيخون، وتبقى طبقات الحدود المؤرّخة ظاهرة بمصدرها. قاعدة الأماكن المشتقة متاحة بموجب ODbL 1.0 مع نسب كل مصدر.",
             "تستند الطبقة التاريخية الأولية إلى تصنيفات GeoNames وإلى حالات ذات مراجع مستقلة. التصنيف الجغرافي لا يثبت سبب الإخلاء أو تاريخ الحدث أو حالة السكن الراهنة.",
             "تضم طبقة المعالم مواقع من اليونسكو ودليل Pleiades. تشير النقاط إلى المواقع المرجعية للمعالم، وتُفصل هذه الطبقة عن إحصاء القرى والتجمعات.",
