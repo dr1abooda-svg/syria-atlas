@@ -230,7 +230,9 @@ function openDetails(row) {
     for (const event of row.events) {
       const item = element('li');
       const source = metadata.sources[event.source];
-      const label = event.label + (event.year ? ` (${number.format(event.year)})` : '');
+      const year = event.year ? ` (${number.format(event.year)})` : '';
+      const page = event.documentPage ? ` · صفحة الملف ${number.format(event.documentPage)}` : '';
+      const label = `${event.label}${year}${page}`;
       if (event.url || source) {
         const link = element('a', label);
         link.href = event.url || source[1];
@@ -527,6 +529,9 @@ function renderCoverage() {
   }
   if (metadata.gazetteer1945Count) {
     extras.push(`وُثّق ورود ${number.format(metadata.gazetteer1945Count)} موضعًا في دليل أسماء أماكن سوريا لعام ١٩٤٥، بعد مطابقة الاسم والموقع.`);
+  }
+  if (metadata.syriacNameReferenceCount) {
+    extras.push(`تحيل ${number.format(metadata.syriacNameReferenceCount)} بطاقة إلى مدخلها في كتاب الأصول السريانية في أسماء المدن والقرى السورية، طبعة ٢٠٠٠.`);
   }
   if (metadata.displacementStudyCount) {
     extras.push(`تحيل ${number.format(metadata.displacementStudyCount)} بطاقة إلى دراسة ميدانية عن النزوح واللجوء بين ٢٠١١ و٢٠٢٣، بعد مطابقة اسم المكان وناحيته.`);

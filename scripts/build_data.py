@@ -35,6 +35,7 @@ LINKS = {
     "marsad-communities-en": ["المرصد ونزيه بريك، كتيّب توثيق التجمعات المدمّرة في الجولان", "https://golan-marsad.org/wp-content/uploads/2025/09/map-book-ENG-25092025.pdf"],
     "marsad-communities-ar": ["المرصد ونزيه بريك، التجمعات السكنية التي هُدمت في الجولان، النسخة العربية", "https://golan-marsad.org/wp-content/uploads/2021/12/map-book-2.pdf"],
     "syria-gazetteer-1945": ["دليل أسماء أماكن سوريا المأهولة، مصلحة الخرائط الفرنسية في المشرق، ١٩٤٥", "https://tpsalomonreinach.mom.fr/files/original/7fe0d2f82ee6a43ce8fff0d629c7b7b731203242.pdf"],
+    "ayyub-syriac-names": ["برصوم يوسف أيوب، الأصول السريانية في أسماء المدن والقرى السورية، طبعة ٢٠٠٠", "https://www.syriac-eschool.com/wp-content/uploads/2022/03/4-3.pdf"],
     "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
     "golan-encyclopedia": ["الموسوعة العربية، الجولان السوري المحتل", "https://arabica.dohainstitute.org/Pages/the-occupied-syrian-golan.aspx"],
     "golan-settlements": ["الموسوعة العربية، الجولان", "https://arab-ency.com.sy/details/9925"],
@@ -132,6 +133,26 @@ LINKS = {
     "ras-al-ayn-encyclopedia": ["الموسوعة العربية، رأس العين", "https://arab-ency.com.sy/details/10535"],
     "baniyas-archaeology": ["موسوعة الآثار في سورية، بانياس الساحل", "https://mail.arab-ency.com.sy/archeology/details/166254"],
     "safita-castle-study": ["مجلة علوم الأرض لأكاديمية العلوم الفرنسية، دراسة برج صافيتا", "https://comptes-rendus.academie-sciences.fr/geoscience/articles/10.1016/j.crte.2015.06.011/"],
+    "barad-archaeology": ["موسوعة الآثار في سورية، براد", "https://arab-ency.com.sy/archeology/details/166269"],
+    "dana-archaeology": ["موسوعة الآثار في سورية، آثار الدانا وسهلها", "https://mail.arab-ency.com.sy/archeology/details/167022"],
+    "tell-halaf-berlin": ["متحف الشرق الأدنى في برلين، مشروع تل حلف", "https://www.smb.museum/en/museums-institutions/vorderasiatisches-museum/collection-research/research/tell-halaf/"],
+    "tell-halaf-tuebingen": ["جامعة توبنغن، حفريات تل حلف قرب رأس العين", "https://uni-tuebingen.de/en/110021"],
+    "marqab-encyclopedia": ["الموسوعة العربية، قلعة المرقب", "https://arab-ency.com.sy/details/161587"],
+    "marqab-archaeological-location": ["دليل الآثار الزلزالية في حوض البحر الميت، موضع قلعة المرقب", "https://deadseaquake.info/EarthquakeCatalogOfTheDeadSea/Sites/Archaeo/alMarqabCitadel.html"],
+    "shaghur-bakas-hpi": ["مبادرة حماية التراث، تقرير موقع قلعة الشغور وبكاس", "https://hpi.tda-sy.org/en/content/614/625/site-monitor-reports/site-monitoring-report-the-castle-of-al-shugoor-%E2%80%93-bakas"],
+    "shaghur-bakas-location": ["دليل سوريا المصوّر، إحداثيات موقع قلعة الشغور", "https://syriaphotoguide.com/qalaat-al-shaghur-قلعة-الشغور/"],
+    "ariha-city-encyclopedia": ["الموسوعة العربية، أريحا في محافظة إدلب", "https://arab-ency.com.sy/details/1145"],
+    "termanin-encyclopedia": ["الموسوعة العربية، ترمانين وديرها القديم", "https://arab-ency.com.sy/details/15040"],
+    "azaz-archaeology": ["موسوعة الآثار في سورية، أعزاز (خزازو)", "https://arab-ency.com.sy/archeology/overview/166532"],
+    "zabadani-encyclopedia": ["الموسوعة العربية، الزبداني", "https://arab-ency.com.sy/details/16265"],
+    "barda-fijeh-encyclopedia": ["الموسوعة العربية، نبع عين الفيجة وقناته القديمة", "https://arab-ency.com.sy/details/161299"],
+    "jubbaadin-language": ["غطاس عيد، النظام الصوتي لآرامية معلولا، المقدمة (٢٠٢٤)", "https://www.degruyterbrill.com/document/doi/10.1515/9783111447124-001/pdf?licenseType=open-access#page=1"],
+    "sarkha-return": ["سوريا ٢٤، بخعة (الصرخة) والعودة بعد النزوح، ١٩ آب ٢٠٢٥", "https://www.sy-24.com/159396/"],
+    "sarkha-damage": ["عنب بلدي، الدمار يمنع سوريين من العودة إلى منازلهم", "https://www.enabbaladi.net/730206/"],
+    "jisr-archaeology": ["موسوعة الآثار في سورية، جسر الشغور", "https://arab-ency.com.sy/archeology/details/166700"],
+    "harim-archaeology": ["موسوعة الآثار في سورية، قلعة حارم", "https://arab-ency.com.sy/archeology/details/166785"],
+    "marmarita-sana": ["سانا، مرمريتا في وادي النصارى بريف حمص", "https://sana.sy/en/economic/2352271/"],
+    "kafr-nouran-return": ["فوكس حلب، عودة أهالٍ إلى كفر نوران في عام ٢٠٢٠", "https://focusaleppo.com/2020/11/04/قرية-كفرنوران-عودة-للسكان-وغياب-للخدم/"],
     "ebla-sapienza": ["جامعة سابينزا في روما، البعثة الأثرية الإيطالية في إبلا", "https://dipantichita.web.uniroma1.it/en/italian-archaeological-mission-syria-ebla-syria"],
     "ebla-unimi": ["جامعة ميلانو، موقع إبلا في تل مرديخ", "https://orienteantico.unimi.it/en/ebla-landscape/ebla-mardikh/"],
     "emar-fu-berlin": ["جامعة برلين الحرة، البعثة الأثرية في إيمار", "https://www.geschkult.fu-berlin.de/en/e/altorient/forschungsprojekte/forschung/abgeschlossen_Emar/index.html"],
@@ -617,15 +638,14 @@ def add_golan_documentation(rows, entries):
                                  "note": entry.get("populationNote", "تقدير كتيّب المرصد")}
 
 
-def add_gazetteer_attestations(rows, pages):
-    by_code = {row["code"]: row for row in rows if row.get("code")}
-    source = "syria-gazetteer-1945"
-    for code, page in pages.items():
-        row = by_code[code]
-        row.setdefault("events", []).append({
-            "label": "ورد الموضع في دليل أسماء أماكن سوريا", "year": 1945,
-            "source": source, "url": f"{LINKS[source][1]}#page={page}",
-        })
+def add_gazetteer_attestations(rows, pages_by_place, source, label, year):
+    by_reference = {row.get("code") or row["id"]: row for row in rows}
+    for reference, pages in pages_by_place.items():
+        row = by_reference[reference]
+        row.setdefault("events", []).extend({
+            "label": label, "year": year, "source": source, "documentPage": page,
+            "url": f"{LINKS[source][1]}#page={page}",
+        } for page in pages)
         row["sources"] = list(dict.fromkeys([*row.get("sources", []), source]))
 
 
@@ -694,7 +714,11 @@ def main():
         localities.remove(record)
     localities.extend(editorial["historical"])
     add_golan_documentation(localities, editorial["golanDocumentation"])
-    add_gazetteer_attestations(localities, editorial["gazetteer1945"])
+    add_gazetteer_attestations(localities, {code: [page] for code, page in editorial["gazetteer1945"].items()},
+                              "syria-gazetteer-1945", "ورد الموضع في دليل أسماء أماكن سوريا", 1945)
+    syriac_name_references = json.loads((ROOT / "scripts" / "syriac-name-references.json").read_text(encoding="utf-8"))
+    add_gazetteer_attestations(localities, syriac_name_references, "ayyub-syriac-names",
+                              "ورد اسم الموضع في كتاب برصوم أيوب", 2000)
     displacement_references = json.loads((ROOT / "scripts" / "displacement-references.json").read_text(encoding="utf-8"))
     displacement_count = add_displacement_references(localities, displacement_references)
     all_rows = admin + localities
@@ -725,6 +749,7 @@ def main():
         "administrativeHistoryCount": sum(bool(row.get("administrativeHistory")) for row in localities),
         "golanDocumentationCount": len(editorial["golanDocumentation"]),
         "gazetteer1945Count": len(editorial["gazetteer1945"]),
+        "syriacNameReferenceCount": len(syriac_name_references),
         "displacementStudyCount": displacement_count,
         "afrinReferenceCount": afrin_reference_count,
         "afrinAddedCount": len(afrin_references["settlements"]),
