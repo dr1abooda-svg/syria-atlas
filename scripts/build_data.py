@@ -177,6 +177,17 @@ LINKS = {
     "chagar-bazar-cdli": ["مبادرة المكتبة الرقمية للنصوص المسمارية، شاغر بازار وأشناكم", "https://cdli.earth/proveniences/136"],
     "tell-mohammed-diyab": ["المركز الوطني الفرنسي للبحث العلمي، بعثة تل محمد دياب الأثرية", "https://proclac.cnrs.fr/projets/projets-mesopo/tmd/"],
     "tell-mohammed-diyab-location": ["مبادرة التراث السوري لدى ASOR، وصف تل محمد دياب وإحداثياته", "https://www.asor.org/wp-content/uploads/2019/09/ASOR_CHI_Weekly_Report_09r.pdf#page=51"],
+    "khabur-1941": ["القرار رقم ١٢ لعام ١٩٤١ بإنشاء ناحية الخابور، أوراق عصبة الأمم المنشورة لدى الذاكرة الكردية", "https://kurdishmemory.org/nass/97-alashuriyun-ala-alkhabour/"],
+    "khabur-settlement-1938": ["عصبة الأمم، توثيق استقرار اللاجئين الآشوريين على الخابور، المكتبة الوطنية الاسكتلندية", "https://deriv.nls.uk/dcn23/1946/0365/194603659.23.pdf#page=93"],
+    "khabur-villages-map": ["أوتمار أورينغ، خريطة قرى الخابور نقلًا عن برنامج CAPNI، مؤسسة كونراد أديناور", "https://www.kas.de/documents/252038/4521287/The%2BSituation%2Band%2BProspects%2Bof%2BChristians%2Bin%2BNorth%2Band%2BNorth-East%2BSyria.pdf/b2a2e1b4-2427-10d4-a9a2-d0eb2bd578e9?version=1.0#page=31"],
+    "khabur-damage-survey": ["أوتمار أورينغ، توثيق أضرار القرى والكنائس على الخابور، مؤسسة كونراد أديناور", "https://www.kas.de/documents/252038/4521287/The%2BSituation%2Band%2BProspects%2Bof%2BChristians%2Bin%2BNorth%2Band%2BNorth-East%2BSyria.pdf/b2a2e1b4-2427-10d4-a9a2-d0eb2bd578e9?version=1.0#page=32"],
+    "khabur-iwpr-2015": ["معهد صحافة الحرب والسلام، شهادات من قرى الخابور في شباط ٢٠١٥", "https://www.ecoi.net/en/document/1054217.html"],
+    "khabur-ap-2025": ["أسوشيتد برس، شهادات من تل طال وتل نصري بعد عشر سنوات من أحداث الخابور", "https://apnews.com/article/83185a04f26a5b939609a55985a2ed3f"],
+    "khabur-qawmi-villages": ["إسحق قومي، القرى المسيحية في الجزيرة السورية، قسم قرى الخابور", "https://www.ahewar.org/debat/show.art.asp?aid=693588"],
+    "khabur-tell-tamer-gazetteer": ["اكتشف سورية، بلدة تل تمر وقائمة القرى والمزارع التابعة لناحيتها", "https://www.discover-syria.com/bank/4663"],
+    "khabur-shamiyah-gazetteer": ["اكتشف سورية، تل شامية في ناحية تل تمر", "https://www.discover-syria.com/bank/4754"],
+    "khabur-wardiyat-monastery": ["نورث برس، دير السيدة العذراء قرب تل ورديات وإيواء الأسر النازحة", "https://npasyria.com/en/55925/"],
+    "khabur-fire-2019": ["تلفزيون الخبر، توثيق أضرار الحريق في قرى الخابور في حزيران ٢٠١٩", "https://alkhabar-sy.com/archives/57776"],
     "ambashi-encyclopedia": ["موسوعة الآثار في سورية، خربة الأمباشي", "https://arab-ency.com.sy/archeology/details/166183"],
     "ambashi-administration": ["اكتشف سورية، التبعية الإدارية لخربة الأمباشي", "https://www.discover-syria.com/bank/3329"],
     "upper-jazira-history": ["المركز الكردي للدراسات، التحولات الحدودية ونشأة مدن الجزيرة العليا في عشرينيات القرن العشرين", "https://nlka.net/eng/the-blurred-syrian-turkish-borders-in-upper-jazira-1920-1929/"],
@@ -1000,7 +1011,9 @@ def add_reviewed_settlements(rows, admin, boundary_path, entries):
         if lat is not None and not areas[area["code"]].covers(Point(lon, lat)):
             raise ValueError(f"Reviewed settlement is outside the assigned subdistrict: {entry['id']}")
         assert set(entry["sources"]) <= LINKS.keys(), entry["id"]
-        rows.append({**entry, "g": area["g"], "d": area["d"]})
+        record = {**entry, "g": area["g"], "d": area["d"]}
+        record.pop("censusName", None)
+        rows.append(record)
 
 
 def main():
@@ -1069,6 +1082,8 @@ def main():
     ocha = audit_ocha_codes(localities, locations, neighbourhoods)
     supplemental_census = {ref.lower(): entry["censusName"] for ref, entry in mapped_review.get("distinct", {}).items()
                            if entry.get("censusName")}
+    supplemental_census.update({entry["id"]: entry["censusName"] for entry in editorial["reviewedSettlements"]
+                                if entry.get("censusName")})
     census_audit = add_census_counts(admin, localities, locations, neighbourhoods, editorial["censusReviewedNames"],
                                     supplemental_census)
     administrative_references = json.loads((ROOT / "scripts" / "administrative-references-1952.json").read_text(encoding="utf-8"))

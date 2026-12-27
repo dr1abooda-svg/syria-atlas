@@ -79,6 +79,16 @@
     }
   },
   "positionReview": {
+    "C4419": {
+      "coordinates": [36.584981, 40.4157735], "source": "odbl",
+      "url": "https://www.openstreetmap.org/node/3459262481",
+      "label": "نقطة تل فويضات شامية بعد مطابقة اسمها في الخريطة وصفّها في تعداد ٢٠٠٤"
+    },
+    "C8633": {
+      "coordinates": [36.5936844, 40.4212359], "source": "odbl",
+      "url": "https://www.openstreetmap.org/node/3459261976",
+      "label": "نقطة تل فويضات جزيرة بعد المطابقة مع اسم تل فويضات جزيرة وصفّها المستقل في تعداد ٢٠٠٤"
+    },
     "C5903": {
       "coordinates": [36.5451059, 38.7672406], "source": "odbl",
       "url": "https://www.openstreetmap.org/node/12348880259",
@@ -102,6 +112,57 @@
   },
   "reviewedSettlements": [
     {
+      "id": "sy-khabur-tell-bureij", "ar": "تل بريج", "en": "Tell Bureij",
+      "n": "sy-al-hasakah-al-hasakah-tal-tamer", "type": "village",
+      "lat": 36.5700784, "lon": 40.5441187, "mapSource": "https://www.openstreetmap.org/node/3459317572",
+      "aliases": ["البريج", "جال", "Tell Barij", "Tel Brej", "ܓܐܠ"], "censusName": "تل بريج",
+      "summary": "تقع تل بريج، المعروفة أيضًا بجال، على الجانب الجنوبي للخابور قرب تل عربوش وتل هرمز. وردت باسم البريج في قرار ناحية الخابور لعام ١٩٤١، وأفرد لها تعداد السكان لعام ٢٠٠٤ صفًا ضمن قرى تل تمر.",
+      "events": [{"label": "أدرج قرار إنشاء ناحية الخابور قرية البريج ضمنها", "date": "1941-01-18", "source": "khabur-1941"}],
+      "sources": ["odbl", "khabur-1941", "khabur-qawmi-villages", "khabur-tell-tamer-gazetteer"]
+    },
+    {
+      "id": "sy-khabur-tell-rumman-tahtani", "ar": "تل رمان تحتاني", "en": "Tell Rumman Tahtani",
+      "n": "sy-al-hasakah-al-hasakah-tal-tamer", "type": "village",
+      "lat": 36.5750368, "lon": 40.4854649, "mapSource": "https://www.openstreetmap.org/node/5239851324",
+      "aliases": ["تل رمان التحتاني", "Til Rumana jêrîn", "مزرا", "مزرناية"],
+      "summary": "تقع تل رمان تحتاني شرق تل رمان فوقاني في ريف تل تمر. أفرد قرار ناحية الخابور لعام ١٩٤١ مدخلًا لكل قرية منهما، ويذكر إسحق قومي اسم مزرناية للتجمع التحتاني. تدعم الخريطة الموضع باسم تِل رومانا جيرين، أي تل رمان السفلي.",
+      "relatedPlaces": [{"id": "sy-al-hasakah-al-hasakah-tal-tamer-tal-rumman", "label": "تل رمان فوقاني إلى الغرب"}],
+      "events": [
+        {"label": "ورد تل رمان تحتاني مدخلًا مستقلًا عن تل رمان فوقاني", "date": "1941-01-18", "source": "khabur-1941"},
+        {"label": "ذُكرت القرية ضمن التجمعات التي وصل إليها الحريق في حزيران ٢٠١٩", "year": 2019, "source": "khabur-fire-2019"}
+      ],
+      "sources": ["odbl", "khabur-1941", "khabur-villages-map", "khabur-qawmi-villages", "khabur-fire-2019"]
+    },
+    {
+      "id": "sy-khabur-tell-umm-warhaf", "ar": "تل أم ورهف", "en": "Tell Umm Warhaf",
+      "n": "sy-al-hasakah-al-hasakah-tal-tamer", "type": "village",
+      "lat": 36.6629397, "lon": 40.2878713, "mapSource": "https://www.openstreetmap.org/node/572574338",
+      "aliases": ["أم وغفة", "أم واقفة", "Um Waqfa"],
+      "summary": "قرية ملاصقة لتل طويل في أقصى القسم الغربي من تجمعات وادي الخابور قرب تل تمر. ترد في قائمة الناحية باسم أم وغفة، وتسجّلها خريطة OpenStreetMap باسم تل أم ورهف قرب التجمع المسمّى تل طويل.",
+      "events": [{"label": "أُدرجت أم وغفة بوصفها تجمعًا مجاورًا لتل طويل في خريطة قرى الخابور", "source": "khabur-villages-map"}],
+      "sources": ["odbl", "khabur-villages-map", "khabur-qawmi-villages", "khabur-tell-tamer-gazetteer"]
+    },
+    {
+      "id": "sy-khabur-tell-wardiyat", "ar": "تل ورديات", "en": "Tell Wardiyat",
+      "n": "sy-al-hasakah-al-hasakah-tal-tamer", "type": "village",
+      "aliases": ["تل الورديات", "تل ورديات الخابور", "Tel Wardet"],
+      "summary": "قرية من قرى الخابور قرب تل شامية وتل سكرة. يقع قربها دير السيدة العذراء للسريان الأرثوذكس الذي افتُتح عام ٢٠٠٠، ووثّقت نورث برس أنه آوى أسرًا نزحت من قرى الخابور عام ٢٠١٥.",
+      "historicalNote": "تُراجع إحداثيات القرية بسبب التقارب بين النقطة المنشورة لها ونقطة تحمل اسم تل سكرة في خريطة أخرى.",
+      "events": [
+        {"label": "أدرج قرار إنشاء ناحية الخابور تل ورديات ضمن قراها", "date": "1941-01-18", "source": "khabur-1941"},
+        {"label": "افتتاح دير السيدة العذراء قرب تل ورديات", "date": "2000-02-15", "source": "khabur-wardiyat-monastery"}
+      ],
+      "sources": ["khabur-1941", "khabur-villages-map", "khabur-wardiyat-monastery"]
+    },
+    {
+      "id": "sy-khabur-tell-ahmar", "ar": "تل أحمر - تل تمر", "en": "Tell Ahmar (Tell Tamer)",
+      "n": "sy-al-hasakah-al-hasakah-tal-tamer", "type": "locality",
+      "aliases": ["تل أحمر الخابور"],
+      "summary": "موضع من تجمعات الخابور قرب بلدة تل تمر. تذكره قائمة الناحية مزرعةً تابعة لبلدة تل تمر، وتورده خريطة القرى الآشورية باسم تل أحمر.",
+      "events": [{"label": "ورد تل أحمر ضمن خريطة قرى الخابور", "source": "khabur-villages-map"}],
+      "sources": ["khabur-villages-map", "khabur-tell-tamer-gazetteer"]
+    },
+    {
       "id": "sy-hama-al-suqaylabiyah-shat-ha-an-nabboua", "ar": "النبوعة - شطحة", "en": "An Nabboua",
       "n": "sy-hama-al-suqaylabiyah-shat-ha", "type": "locality", "aliases": ["النبوعة"],
       "sources": ["national-gazetteer-5", "nabboua-baladiya"],
@@ -114,6 +175,8 @@
     "historic-geonames-165897": "historical-qawas-flooded"
   },
   "settlementLinks": [
+    ["historical-khabur-shamran-fawqani", "C4430", ["تل شمران في الدليل الحديث", "تل شمران الفوقاني في قرار ١٩٤١"]],
+    ["historical-khabur-shamran-tahtani", "C4430", ["تل شمران في الدليل الحديث", "تل شمران التحتاني في قرار ١٩٤١"]],
     ["historical-tell-mozan", "C6789", ["قرية تل موزان المجاورة", "تل موزان الأثري"]],
     ["historical-tell-arbid", "C4695", ["قرية تل عربيد المجاورة", "تل عربيد الأثري"]],
     ["historic-geonames-8449936", "C4796", ["قرية ليلان كبير المجاورة", "تل ليلان الأثري"]],
@@ -151,6 +214,9 @@
     ["historical-androna", "C7892", ["القرية المجاورة", "الموقع الأثري"]]
   ],
   "censusReviewedNames": {
+    "C6780": "تل طال",
+    "C6461": "تل رحيل جزيرة",
+    "C8633": "تل فويضات جزيرة",
     "N0141": "السريان", "N0155": "اقيول", "N0159": "قارلق", "N0180": "صاجليخان", "N0442": "المينا",
     "C3952": "كفريا معرتمصرين", "C6252": "اشهيب الشمالي", "C6567": "حوايس بن هديب",
     "C7435": "العاصي", "C7599": "تل جميلو", "C7667": "عنيق الهوا", "C7709": "خزنة جديدة",
@@ -337,6 +403,192 @@
     }
   ],
   "enrichment": {
+    "C4421": {
+      "aliases": ["تل طويل الخابور","بني رومتا"],
+      "summary": "تقع تل طويل قرب الطرف الغربي من قرى الخابور في ناحية تل تمر. توردها خريطة قرى الخابور إلى الغرب من أم الكيف وتل كيفجي، ويذكر إسحق قومي اسم بني رومتا المتداول بين الأهالي.",
+      "events": [{"label":"ورد تلّ طويل في قرار إنشاء ناحية الخابور تحت اسم Tell-Taouil","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C4398": {
+      "aliases": ["أم كيف","تيمر"],
+      "summary": "تقع أم الكيف شمال غربي بلدة تل تمر ضمن تجمعات الخابور. يرد لها اسم أم كيف في قائمتي القرى التاريخية والحديثة، ويسجّل إسحق قومي اسم تيمر المتداول محليًا.",
+      "events": [{"label":"ورد أم الكيف في قرار إنشاء ناحية الخابور تحت اسم Tell-Om Keff","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C4412": {
+      "aliases": ["تل كفجي","تل كيبجي","ليون"],
+      "summary": "يقع تل كيفجي شمال غربي تل تمر بين أم الكيف وتل جمعة. يذكر إسحق قومي اسم ليوناية ضمن الأسماء المتداولة في قرى الخابور، وترد القرية في بعض الخرائط باسم تل كيبجي.",
+      "events": [{"label":"ورد تل كيفجي في قرار إنشاء ناحية الخابور تحت اسم Tell-Kefdji","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C4431": {
+      "aliases": ["تلت جمعة","هلمون"],
+      "summary": "تقع تل جمعة غربي تل تمر على الخابور. يذكر إسحق قومي استخدام ناعورة لرفع مياه النهر، ويسجّلها الدليل الإداري لعام ١٩٥٢ ضمن ناحية الخابور.",
+      "events": [{"label":"ورد تل جمعة في قرار إنشاء ناحية الخابور تحت اسم Tell-Djémaa","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C4409": {
+      "aliases": ["تَلّ تَمْر","Til Temir","ܬܠ ܬܡܪ"],
+      "summary": "تقع بلدة تل تمر على الخابور الأعلى بين رأس العين والحسكة. استقرّت أسر آشورية على هذا الجزء من الوادي في ثلاثينيات القرن العشرين بعد نزوحها من العراق. اختيرت البلدة مركزًا لناحية الخابور عند إنشائها عام ١٩٤١.",
+      "events": [{"label":"ورد تل تمر في قرار إنشاء ناحية الخابور تحت اسم Tell-Tamer","date":"1941-01-18","source":"khabur-1941"},{"label":"توثيق استقرار الأسر الآشورية النازحة في الخابور الأعلى","source":"khabur-settlement-1938"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-settlement-1938"]
+    },
+    "C4393": {
+      "aliases": ["تل ناصري","تل نصرى"],
+      "summary": "تقع تل نصري جنوب غربي بلدة تل تمر. من معالمها كنيسة السيدة العذراء التي تضرّرت عام ٢٠١٥. في عام ٢٠٢٥ وثّقت أسوشيتد برس بقاء أجزاء من الكنيسة وإقامة نازحين من مناطق أخرى في القرية بعد مغادرة معظم السكان المسيحيين.",
+      "events": [{"label":"ورد تل نصري في قرار إنشاء ناحية الخابور تحت اسم Tell-Nasri","date":"1941-01-18","source":"khabur-1941"},{"label":"شهادات من قرى الخابور بعد عشرة أعوام على أحداث ٢٠١٥","source":"khabur-ap-2025","year":2025},{"label":"تقرير أضرار المباني والكنائس في قرى الخابور","source":"khabur-damage-survey","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-ap-2025","khabur-damage-survey"]
+    },
+    "C4430": {
+      "aliases": ["تل شميران","تل شاميران"],
+      "summary": "يقع تل شمران في ريف تل تمر إلى الغرب من تل نصري. أفرد قرار عام ١٩٤١ مدخلين باسم شمران الفوقاني والتحتاني، ويورد دليل ١٩٥٢ القرية باسم تل شمران. وثّق تقرير عام ٢٠١٩ دمار كنيسة مار بيشوي في البلدة نتيجة أحداث ٢٠١٥.",
+      "events": [{"label":"تقرير أضرار المباني والكنائس في قرى الخابور","source":"khabur-damage-survey","year":2019},{"label":"شهادات عن النزوح وآثاره في قرى الخابور","source":"khabur-iwpr-2015","year":2015}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-damage-survey","khabur-iwpr-2015"]
+    },
+    "C4427": {
+      "aliases": ["تل هفيان"],
+      "summary": "تقع تل حفيان على الخابور جنوبي تل نصري. يوردها قرار ناحية الخابور باسم تل حفيان، ويذكر تقرير أوتمار أورينغ تضرّر كنيسة مار شليطا في أحداث ٢٠١٥.",
+      "events": [{"label":"ورد تل حفيان في قرار إنشاء ناحية الخابور تحت اسم Tell-Hafian","date":"1941-01-18","source":"khabur-1941"},{"label":"تقرير أضرار المباني والكنائس في قرى الخابور","source":"khabur-damage-survey","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-damage-survey"]
+    },
+    "C4408": {
+      "aliases": ["تل طلعا","تل الطلعة"],
+      "summary": "تقع تل طلعة جنوبي تل تمر بين تل حفيان وتل مغاص. أفردها القرار الإداري لعام ١٩٤١ في قائمته، ووثّق معهد صحافة الحرب والسلام نزوح السكان من قرى المنطقة ومنها تل طلعة في شباط ٢٠١٥.",
+      "events": [{"label":"ورد تل طلعة في قرار إنشاء ناحية الخابور تحت اسم Tell-Talaa","date":"1941-01-18","source":"khabur-1941"},{"label":"شهادات عن النزوح وآثاره في قرى الخابور","source":"khabur-iwpr-2015","year":2015},{"label":"تقرير أضرار المباني والكنائس في قرى الخابور","source":"khabur-damage-survey","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-iwpr-2015","khabur-damage-survey"]
+    },
+    "C4394": {
+      "aliases": ["تل مغص","تل ميغاس"],
+      "summary": "تقع تل مغاص في سهل الخابور إلى الجنوب الشرقي من تل تمر. يذكر إسحق قومي أن أهاليها استخدموا ناعورةً لرفع مياه النهر إلى الأراضي الزراعية، وترد في القرار الإداري لعام ١٩٤١ باسم تل مغاص.",
+      "events": [{"label":"ورد تل مغاص في قرار إنشاء ناحية الخابور تحت اسم Tell-Maghas","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C4423": {
+      "aliases": ["تل مصاص","تل مســــاس"],
+      "summary": "تقع تل مساس جنوب شرقي تل تمر قرب أبو تينة. يوردها الدليل الإداري السوري لعام ١٩٥٢ في ناحية الخابور. ويفرد لها تعداد عام ٢٠٠٤ صفًا في ناحية تل تمر.",
+      "events": [{"label":"ورد تل مساس في قرار إنشاء ناحية الخابور تحت اسم Tell-Massas","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C4410": {
+      "aliases": ["عب التينة"],
+      "summary": "تقع أبو تينة جنوب شرقي تل تمر على الجانب الجنوبي من الخابور. يذكر إسحق قومي اسم عب التينة أيضًا، ويرد في تقرير أوتمار أورينغ اسم القرية ضمن القرى التي تضرّرت كنائسها ومساكنها عام ٢٠١٥.",
+      "events": [{"label":"ورد أبو تينة في قرار إنشاء ناحية الخابور تحت اسم Abou-Tiné","date":"1941-01-18","source":"khabur-1941"},{"label":"تقرير أضرار المباني والكنائس في قرى الخابور","source":"khabur-damage-survey","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-damage-survey"]
+    },
+    "C6458": {
+      "aliases": ["تل كوران","تل كَوران"],
+      "summary": "تقع تل غوران على الخابور قرب تل جدايا. ترد باسم تل كوران في تعداد ٢٠٠٤ وتُكتب غوران في مصادر أخرى. وثّقت مصادر معاصرة لأحداث عام ٢٠١٥ تهجيرًا وخطفًا لأهالٍ من القرية.",
+      "events": [{"label":"ورد تل غوران في قرار إنشاء ناحية الخابور تحت اسم Tell-Goran","date":"1941-01-18","source":"khabur-1941"},{"label":"شهادات عن النزوح وآثاره في قرى الخابور","source":"khabur-iwpr-2015","year":2015}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","tall-kawran-gazetteer","khabur-1941","khabur-iwpr-2015"]
+    },
+    "C4419": {
+      "summary": "تقع تل فويضات شامية على الضفة الجنوبية للخابور قرب تل فويضات جزيرة. أفرد تعداد ٢٠٠٤ للقرية صفًا باسم تل فويضات شامية وسجّل لها ٥٨٧ نسمة.",
+      "relatedPlaces": [{"id": "sy-al-hasakah-al-hasakah-tal-tamer-tall-fuwayddat", "label": "تل فويضات جزيرة إلى الشمال"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map"]
+    },
+    "C8633": {
+      "ar": "تل فويضات جزيرة",
+      "aliases": ["تل فويضات","تل فيضة","فيضات","نوجيا"],
+      "summary": "تقع تل فويضات جزيرة شمال تل فويضات شامية، قرب مجرى الخابور وتل دمشيج. يُعرف التجمع باسم نوجيا أيضًا، وأفرد له تعداد ٢٠٠٤ صفًا باسم تل فويضات جزيرة.",
+      "relatedPlaces": [{"id": "sy-al-hasakah-al-hasakah-tal-tamer-tal-fweidat-shamiyeh", "label": "تل فويضات شامية إلى الجنوب"}],
+      "events": [{"label":"ورد تل فويضات جزيرة في قرار إنشاء ناحية الخابور تحت اسم Fouédate","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C4397": {
+      "aliases": ["تل دمشج","تل دمشيش"],
+      "events": [{"label":"ورد تل دمشيج في قرار إنشاء ناحية الخابور تحت اسم Dimchij","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C8213": {
+      "aliases": ["قبر شاميه"],
+      "summary": "تقع قبر شامية في وادي الخابور قرب تل نجمة وتل الجزيرة. أدرجها قرار ١٩٤١ ضمن ناحية الخابور، ووثّقت مصادر عام ٢٠١٥ نزوح الأهالي وتعرّض كنيسة القرية للأضرار.",
+      "events": [{"label":"ورد قبر شامية في قرار إنشاء ناحية الخابور تحت اسم Kabar Chamié","date":"1941-01-18","source":"khabur-1941"},{"label":"شهادات عن النزوح وآثاره في قرى الخابور","source":"khabur-iwpr-2015","year":2015},{"label":"تقرير أضرار المباني والكنائس في قرى الخابور","source":"khabur-damage-survey","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-iwpr-2015","khabur-damage-survey"]
+    },
+    "C4401": {
+      "aliases": ["تل بلوعة","تل بلوعه"],
+      "summary": "تقع تل بالوعة قرب تل باز في ريف تل تمر. يذكر إسحق قومي وجود ناعورة كانت ترفع مياه الخابور إلى الأراضي الزراعية. ووثّق التقرير المنشور عام ٢٠١٩ احتراق كنيسة مار شمعون خلال أحداث ٢٠١٥.",
+      "events": [{"label":"ورد تل بالوعة في قرار إنشاء ناحية الخابور تحت اسم Tell-Balouet","date":"1941-01-18","source":"khabur-1941"},{"label":"تقرير أضرار المباني والكنائس في قرى الخابور","source":"khabur-damage-survey","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-damage-survey"]
+    },
+    "C4404": {
+      "summary": "تقع تل باز قرب تل بالوعة وتل الجزيرة في وادي الخابور. ترد ضمن قرى ناحية الخابور منذ قرار عام ١٩٤١. وثّق أوتمار أورينغ أضرارًا أصابت كنيسة مار جرجس والمساكن خلال أحداث ٢٠١٥.",
+      "events": [{"label":"ورد تل باز في قرار إنشاء ناحية الخابور تحت اسم Tell-Baz","date":"1941-01-18","source":"khabur-1941"},{"label":"تقرير أضرار المباني والكنائس في قرى الخابور","source":"khabur-damage-survey","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-damage-survey"]
+    },
+    "C4422": {
+      "ar": "تل رمان فوقاني",
+      "aliases": ["تل رمان","تل رمان الفوقاني","Til Rumana Jorîn"],
+      "summary": "تقع تل رمان فوقاني قرب تل باز وإلى الغرب من تل رمان تحتاني. يوردها تعداد ٢٠٠٤ باسم تل رمان، وتُعرّفها الخريطة بالتسمية الكردية التي تعني تل رمان العلوي. يسجّل إسحق قومي استعمال ناعورة فيها للريّ.",
+      "relatedPlaces": [{"id": "sy-khabur-tell-rumman-tahtani", "label": "تل رمان تحتاني إلى الشرق"}],
+      "events": [{"label":"ورد تل رمان فوقاني في قرار إنشاء ناحية الخابور تحت اسم Tell-Rouman Fokani","date":"1941-01-18","source":"khabur-1941"},{"label":"وردت القرية ضمن التجمعات التي طالها حريق حزيران ٢٠١٩","source":"khabur-fire-2019","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-fire-2019"]
+    },
+    "C4432": {
+      "aliases": ["تل خريطة"],
+      "summary": "تقع الخريطة جنوب شرقي تل تمر على الجانب الجنوبي من الوادي قرب تل رمان وتل مخاضة. وردت باسم الخريطة في قرار ناحية الخابور، ويوردها إسحق قومي باسم تل خريطة.",
+      "events": [{"label":"ورد الخريطة في قرار إنشاء ناحية الخابور تحت اسم El-Kharita","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C4388": {
+      "aliases": ["تل شامة","تل شاما","Til Şama"],
+      "summary": "تقع تل شامية على الجانب الأيسر من الخابور قرب تل مخاضة وتل ورديات. يصف دليلها المحلي زراعة الحبوب بعلًا وريّ القطن والبساتين من الخابور. وترد على خريطة القرى باسم تل شامة.",
+      "events": [{"label":"ورد تل شامية في قرار إنشاء ناحية الخابور تحت اسم Tell-Chamé","date":"1941-01-18","source":"khabur-1941"},{"label":"وصف موضع تل شامية وزراعتها على الخابور","source":"khabur-shamiyah-gazetteer"},{"label":"وردت القرية ضمن التجمعات التي طالها حريق حزيران ٢٠١٩","source":"khabur-fire-2019","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-shamiyah-gazetteer","khabur-fire-2019"]
+    },
+    "C4425": {
+      "aliases": ["المخاضة"],
+      "summary": "تقع تل مخاضة على الجانب الجنوبي من الخابور قرب تل شامية. يُسجّلها قرار إنشاء ناحية الخابور باسم المخاضة، وترد باسم تل مخاضة في تعداد ٢٠٠٤ وقائمة قرى ناحية تل تمر.",
+      "events": [{"label":"ورد تل مخاضة في قرار إنشاء ناحية الخابور تحت اسم El-Makhada","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C6780": {
+      "ar": "تل طال",
+      "aliases": ["تل الطل","تل طعال","Tell Tal"],
+      "summary": "تقع تل طال على الخابور قرب تل سكرة. وثّقت أسوشيتد برس نزوح أهالٍ منها إلى الحسكة عقب أحداث ٢٠١٥ وعودة بعضهم بعد أشهر، ووصفت في ٢٠٢٥ آثار الدمار في كنيسة مار أوديشو التي كانت من معالم القرية.",
+      "events": [{"label":"ورد تل طال في قرار إنشاء ناحية الخابور تحت اسم Taal","date":"1941-01-18","source":"khabur-1941"},{"label":"شهادات من قرى الخابور بعد عشرة أعوام على أحداث ٢٠١٥","source":"khabur-ap-2025","year":2025},{"label":"شهادات عن النزوح وآثاره في قرى الخابور","source":"khabur-iwpr-2015","year":2015}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-ap-2025","khabur-iwpr-2015"]
+    },
+    "C4392": {
+      "aliases": ["تل سكّرة","تل صكرة"],
+      "summary": "تقع تل سكرة على الخابور قرب تل طال. وثّق معهد صحافة الحرب والسلام شهادات عن فرار سكان من بيوتهم في شباط ٢٠١٥. ويذكر تقرير أوتمار أورينغ أضرارًا واسعة في مساكنها وكنيسة مار حنانيا.",
+      "events": [{"label":"ورد تل سكرة في قرار إنشاء ناحية الخابور تحت اسم Tell-Sakra","date":"1941-01-18","source":"khabur-1941"},{"label":"شهادات عن النزوح وآثاره في قرى الخابور","source":"khabur-iwpr-2015","year":2015},{"label":"تقرير أضرار المباني والكنائس في قرى الخابور","source":"khabur-damage-survey","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-iwpr-2015","khabur-damage-survey"]
+    },
+    "C4420": {
+      "aliases": ["أربوش","أربوشة","تل أربوش"],
+      "summary": "تقع تل عربوش قرب أم غرقان وتل بريج على نهر الخابور. يرد اسمها بصيغة أربوش في سجلات أخرى، وأدرجها قرار ١٩٤١ ضمن ناحية الخابور.",
+      "events": [{"label":"ورد تل عربوش في قرار إنشاء ناحية الخابور تحت اسم Arbouche","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C4390": {
+      "aliases": ["تل هرمزد","تل هرمز الخابور"],
+      "summary": "تقع تل هرمز في الطرف الشرقي من مجموعة قرى الخابور، قرب تل عربوش. وثّق تقرير أوتمار أورينغ تضرّر كنيسة ربّان بيثيون ومساكن في القرية خلال أحداث ٢٠١٥، وذكرت نورث برس إيواء أسر منها في دير تل ورديات.",
+      "events": [{"label":"ورد تل هرمز في قرار إنشاء ناحية الخابور تحت اسم Tell-Hormiz","date":"1941-01-18","source":"khabur-1941"},{"label":"تقرير أضرار المباني والكنائس في قرى الخابور","source":"khabur-damage-survey","year":2019},{"label":"شهادات عن إيواء نازحين في دير السيدة العذراء قرب تل ورديات","source":"khabur-wardiyat-monastery"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-damage-survey","khabur-wardiyat-monastery"]
+    },
+    "C4428": {
+      "aliases": ["جدايا","تل جدّاية"],
+      "summary": "تقع تل جدايا على الخابور قرب تل غوران وتل فويضات. أدرج قرار ناحية الخابور جدايا ضمن المواضع المسماة، ووردت في تعداد ٢٠٠٤ باسم تل جدايا.",
+      "events": [{"label":"ورد تل جدايا في قرار إنشاء ناحية الخابور تحت اسم Geddaya","date":"1941-01-18","source":"khabur-1941"}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941"]
+    },
+    "C6461": {
+      "aliases": ["تل جزيرة","تل رحيل جزيرة","إيل"],
+      "summary": "تقع تل الجزيرة إلى الغرب من تل باز ضمن قرى الخابور. يرد اسمها تل رحيل جزيرة في تعداد ٢٠٠٤ وفي الخريطة الحديثة. وأدرجها قرار عام ١٩٤١ بين المواضع المسماة في ناحية الخابور.",
+      "events": [{"label":"ورد تل الجزيرة في قرار إنشاء ناحية الخابور تحت اسم Tell-Djézireh","date":"1941-01-18","source":"khabur-1941"},{"label":"وردت القرية ضمن التجمعات التي طالها حريق حزيران ٢٠١٩","source":"khabur-fire-2019","year":2019},{"label":"تقرير أضرار المباني والكنائس في قرى الخابور","source":"khabur-damage-survey","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-fire-2019","khabur-damage-survey"]
+    },
+    "C8211": {
+      "aliases": ["أم غركان","تل أم غرقان"],
+      "summary": "تقع أم غرقان في ريف تل تمر قرب تل عربوش وتل هرمز. وردت في قرار عام ١٩٤١ باسم تل أم غرقان، ويُكتب اسمها أم غركان في تعداد ٢٠٠٤ وفي بعض الخرائط.",
+      "events": [{"label":"ورد أم غرقان في قرار إنشاء ناحية الخابور تحت اسم Tell-Om-Ghargan","date":"1941-01-18","source":"khabur-1941"},{"label":"وردت القرية ضمن التجمعات التي طالها حريق حزيران ٢٠١٩","source":"khabur-fire-2019","year":2019}],
+      "sources": ["khabur-qawmi-villages","khabur-villages-map","khabur-1941","khabur-fire-2019"]
+    },
+    "C4396": {
+      "summary": "تقع تل نجمة في وادي الخابور شمال قبر شامية وقرب تل الجزيرة. يوردها إسحق قومي في قائمته لقرى الضفة اليسرى للخابور.",
+      "sources": ["khabur-qawmi-villages","khabur-villages-map"]
+    },
     "C4751": {
       "aliases": ["قبور البيض", "قبور بيض", "تربة سبي", "تربة سبيي", "تربه سبي", "Tirbespî"]
     },
@@ -1289,10 +1541,6 @@
       "aliases": ["مشرفة أبو جبار"],
       "sources": ["mushrifat-abu-jabbar-gazetteer"]
     },
-    "C6458": {
-      "aliases": ["تل كوران"],
-      "sources": ["tall-kawran-gazetteer"]
-    },
     "C2880": {
       "historicalNote": "ورد اسم التجمع في جدول تعداد ٢٠٠٤ لناحية تلبيسة بصيغة «تل جيورين». يورده دليل الأسماء بصيغتي «جبورين» و«تل جبورين».",
       "sources": ["jabburin-gazetteer"]
@@ -1778,6 +2026,24 @@
     }
   },
   "historical": [
+    {
+      "id": "historical-khabur-shamran-fawqani", "ar": "تل شمران الفوقاني", "en": "Tell Shamran Fokani",
+      "aliases": ["تل شميران فوقاني", "تل شمران فوقاني", "Tell-Chamran Fokani"],
+      "type": "historical", "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-hasakah", "n": "sy-al-hasakah-al-hasakah-tal-tamer",
+      "summary": "أدرج القرار الإداري رقم ١٢ لعام ١٩٤١ تل شمران الفوقاني ضمن قرى ناحية الخابور في مدخل مستقل عن تل شمران التحتاني.",
+      "historicalNote": "يَرِد تل شمران باسم واحد في الدليل الإداري لعام ١٩٥٢. موضع كل قسم من قسمي عام ١٩٤١ قيد التحقق.",
+      "events": [{"label": "أدرج القرار رقم ١٢ تل شمران الفوقاني ضمن قرى ناحية الخابور", "date": "1941-01-18", "source": "khabur-1941"}],
+      "sources": ["khabur-1941"]
+    },
+    {
+      "id": "historical-khabur-shamran-tahtani", "ar": "تل شمران التحتاني", "en": "Tell Shamran Tahtani",
+      "aliases": ["تل شميران تحتاني", "تل شمران تحتاني", "Tell-Chamran Tahtani"],
+      "type": "historical", "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-hasakah", "n": "sy-al-hasakah-al-hasakah-tal-tamer",
+      "summary": "أدرج القرار الإداري رقم ١٢ لعام ١٩٤١ تل شمران التحتاني ضمن قرى ناحية الخابور في مدخل مستقل عن تل شمران الفوقاني.",
+      "historicalNote": "يَرِد تل شمران باسم واحد في الدليل الإداري لعام ١٩٥٢. موضع كل قسم من قسمي عام ١٩٤١ قيد التحقق.",
+      "events": [{"label": "أدرج القرار رقم ١٢ تل شمران التحتاني ضمن قرى ناحية الخابور", "date": "1941-01-18", "source": "khabur-1941"}],
+      "sources": ["khabur-1941"]
+    },
     {
       "id": "historical-tell-mozan", "ar": "تل موزان الأثري (أوركيش)", "en": "Tell Mozan (Urkesh)",
       "aliases": ["تل موزان", "أوركيش", "أوركش", "Urkesh"],
