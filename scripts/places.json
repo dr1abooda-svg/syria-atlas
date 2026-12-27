@@ -181,6 +181,18 @@
     "historic-geonames-165897": "historical-qawas-flooded"
   },
   "settlementLinks": [
+    ["historical-tell-ramad", "C2470", ["مدينة قطنا في الدليل", "تل الرماد الأثري جنوب شرقي قطنا"]],
+    ["historical-rif-sakka", "C2368", ["قرية سكا الحديثة", "تل سكا الأثري شمال القرية"]],
+    ["historical-rif-khazzami", "C2381", ["جديدة الخاص في الدليل", "الموضع التقريبي لتل الخزامي المندثر"]],
+    ["historical-tell-aswad", "C2381", ["جديدة الخاص في الدليل", "تل أسود الأثري شرق جديدة الخاص"]],
+    ["historical-rif-abila", "C2430", ["قرية سوق وادي بردى", "مدينة آبيلا القديمة في وادي بردى"]],
+    ["historical-rif-fijeh-temple", "C2447", ["قرية عين الفيجة", "المبنى الروماني قرب النبع"]],
+    ["historical-rif-dumeir-temple", "C2346", ["مدينة الضمير في الدليل", "معبد الضمير الروماني"]],
+    ["historical-rif-jandal-fort", "C2467", ["قرية قلعة الجندل الحالية", "آثار قلعة الجندل"]],
+    ["historical-rif-mar-musa", "C2419", ["مدينة النبك في الدليل", "دير مار موسى الحبشي شرقي النبك"]],
+    ["historical-rif-salihiyeh", "C2360", ["الصالحية في مرج الغوطة", "تل الصالحية الأثري، المعروف أيضًا بتل فرزات"]],
+    ["historical-rif-humayra", "C2425", ["بلدة الحميرة الحالية", "تل حميرة الأثري داخل البلدة"]],
+    ["historical-rif-deir-attiyah", "C2424", ["بلدة دير عطية الحالية", "الدير القديم الذي نُسب إليه اسم البلدة"]],
     ["historical-deir-terqa", "C5210", ["بلدة العشارة الحالية", "ترقا القديمة تحت جزء من عمران العشارة"]],
     ["historical-deir-qraya", "C5207", ["بلدة القورية الحالية", "تل القرايا الأثري على الفرات"]],
     ["historical-deir-circesium", "C5110", ["بلدة البصيرة الحالية", "موضع قرقيسيا عند ملتقى الخابور والفرات"]],
@@ -1611,10 +1623,44 @@
       "landmarks": ["مدفن الدانا الصرحي", "بقايا الكنيسة البيزنطية"],
       "sources": ["dana-archaeology", "ayyub-syriac-names"]
     },
+    "C2326": {
+      "summary": "تقع بسيمة في وادي بردى غربي دمشق، إلى الجنوب الشرقي من عين الفيجة. وثّق مشروع مراقبة الحصار دمارًا واسعًا ونزوح سكان القرية خلال القتال الذي انتهى في كانون الثاني ٢٠١٧. وسجّل تقرير للأمم المتحدة نزوحًا من بلدات الوادي في الفترة نفسها.",
+      "historyStatus": ["destroyed", "displaced"],
+      "events": [{"label": "وثّق مشروع مراقبة الحصار الدمار في بسيمة ونزوح سكانها خلال القتال في وادي بردى", "year": 2017, "source": "rif-barada-pax", "documentPage": 45}],
+      "sources": ["rif-barada-pax", "rif-barada-un"]
+    },
+    "C2360": {
+      "summary": "تقع الصالحية غرب النشابية في مرج الغوطة الشرقية، في الجزء السهلي من مخروط بردى الرسوبي. يقع تل الصالحية، المعروف بتل فرزات، جنوب شرقي نقطة التجمع الحالية. ودرست البعثات الأثرية في التل المراحل القديمة لاستيطان هذا القسم من الغوطة.",
+      "sources": ["rif-salihiyeh-survey", "rif-salihiyeh-excavations"]
+    },
+    "C2346": {
+      "summary": "تقع الضمير شمال شرقي دمشق عند طرف الغوطة المتجه نحو البادية، على طريق دمشق–تدمر. من أبرز شواهدها العمرانية مبنى روماني وسط المدينة يعرف باسم المعبد أو القلعة. وتضم المنطقة شواهد رومانية أخرى خارج النواة السكنية.",
+      "landmarks": ["معبد الضمير الروماني"],
+      "sources": ["rif-dumeir-temple-architecture", "rif-dumeir-temple-position"]
+    },
+    "C2381": {
+      "summary": "تقع جديدة الخاص شرقي سهل الغوطة، قرب مطار دمشق الدولي. إلى الشرق منها تل أسود، وإلى الغرب يقع الموضع المرجعي لتل الخزامي الذي أزيل عند إنشاء المطار. توثّق حفريات الموقعين مراحل مختلفة من الاستيطان الزراعي القديم في حوضة دمشق.",
+      "sources": ["aswad-harvard", "rif-khazzami-encyclopedia", "rif-khazzami-position"]
+    },
+    "C2425": {
+      "summary": "تقع الحميرة في القلمون إلى الشمال الشرقي من دير عطية. ويقع التل الأثري الذي يحمل اسمها وسط التجمع عند مجرى مسيل، قرب آثار قناة مائية رومانية. سجّلت حفرياته طبقات من أواخر العصر البرونزي والعصر الحديدي.",
+      "sources": ["rif-humayra-encyclopedia"]
+    },
+    "C2470": {
+      "summary": "تقع قطنا عند السفوح الشرقية لجبل الشيخ غربي دمشق، في محيط يضم أودية وهضابًا كلسية وبازلتية. سجّل المسح الأثري إلى الجنوب الشرقي منها تل الرماد، وهو موقع قرية من العصر الحجري الحديث أُقيمت على حافة هضبة بازلتية.",
+      "sources": ["ramad-excavations", "ramad-dai-position"]
+    },
+    "C2450": {
+      "historyStatus": ["displaced"],
+      "events": [{"label": "غادر سكان من مضايا في نيسان ضمن عمليات الإجلاء التي أعقبت حصار البلدة", "year": 2017, "source": "rif-displacement-amnesty", "documentPage": 60, "url": "https://www.amnesty.org/en/wp-content/uploads/2021/05/MDE2473092017ENGLISH.pdf#page=60"}],
+      "sources": ["rif-displacement-amnesty"]
+    },
     "C2447": {
-      "summary": "تقع عين الفيجة في وادي بردى غربي دمشق. نبعها من منابع مياه العاصمة، وبقيت عنده آثار مبنى قديم وقناة لنقل المياه يعود أصلها إلى العهد الروماني.",
+      "summary": "تقع عين الفيجة في وادي بردى غربي دمشق. نبعها من منابع مياه العاصمة، وعنده آثار مبنى قديم وقناة لنقل المياه يعود أصلها إلى العهد الروماني. وثّق مشروع مراقبة الحصار دمارًا واسعًا في القرية ونزوح سكانها خلال القتال الذي انتهى في كانون الثاني ٢٠١٧.",
       "landmarks": ["نبع عين الفيجة", "بقايا القناة القديمة"],
-      "sources": ["barda-fijeh-encyclopedia"]
+      "historyStatus": ["destroyed", "displaced"],
+      "events": [{"label": "وثّق مشروع مراقبة الحصار الدمار في عين الفيجة ونزوح سكانها خلال القتال في وادي بردى", "year": 2017, "source": "rif-barada-pax", "documentPage": 45}],
+      "sources": ["barda-fijeh-encyclopedia", "rif-barada-pax", "rif-barada-un"]
     },
     "C2391": {
       "summary": "تقع جبعدين في جبال القلمون شمالي دمشق. وهي إحدى ثلاث قرى سورية وُثّقت فيها لهجات الآرامية الغربية الحديثة، إلى جانب معلولا وبخعة. وتذكر دراسة لغوية منشورة عام ٢٠٢٤ استمرار استعمالها في جبعدين ومعلولا وقت إعدادها.",
@@ -1634,7 +1680,12 @@
     },
     "C2429": {
       "summary": "تقع الزبداني في شمال السهل الذي يحمل اسمها غربي دمشق. يمرّ بها مجرى العِرق القادم من سهل سرغايا، وعُرفت كمصيف جبلي تحيط به البساتين.",
-      "sources": ["zabadani-encyclopedia", "ayyub-syriac-names"]
+      "historyStatus": ["displaced"],
+      "events": [
+        {"label": "نزح عدد كبير من السكان إلى مضايا بعد بدء الحصار", "year": 2015, "source": "rif-displacement-amnesty", "documentPage": 61, "url": "https://www.amnesty.org/en/wp-content/uploads/2021/05/MDE2473092017ENGLISH.pdf#page=61"},
+        {"label": "وثّق تقرير منظمة العفو الدولية عمليات الإجلاء بموجب اتفاق نيسان", "year": 2017, "source": "rif-displacement-amnesty", "documentPage": 60, "url": "https://www.amnesty.org/en/wp-content/uploads/2021/05/MDE2473092017ENGLISH.pdf#page=60"}
+      ],
+      "sources": ["zabadani-encyclopedia", "ayyub-syriac-names", "rif-displacement-amnesty"]
     },
     "C4199": {
       "summary": "نشأت جسر الشغور عند معبر على نهر العاصي شمالي سهل الغاب. ذكر أبو الفداء جسرًا تقام عنده سوق أسبوعية في العصور الوسطى. وفي العهد العثماني توسع العمران حول الجامع والخان والحمّام قرب الجسر.",
@@ -1706,7 +1757,9 @@
     },
     "C2498": {
       "summary": "مدينة في الغوطة الغربية ضمن سهل كانت ترويه فروع بردى والأعوج. تدل اللقى والمدافن وقنوات الري على استيطان قديم في محيطها. وتذكر موسوعة الآثار إعادة بناء جامعها في عهد نور الدين زنكي.",
-      "sources": ["darayya-encyclopedia"]
+      "historyStatus": ["displaced"],
+      "events": [{"label": "نزح سكان داريا في آب بعد حصار المدينة وإبرام اتفاق الإجلاء", "year": 2016, "source": "rif-displacement-amnesty", "documentPage": 6, "url": "https://www.amnesty.org/en/wp-content/uploads/2021/05/MDE2473092017ENGLISH.pdf#page=6"}],
+      "sources": ["darayya-encyclopedia", "rif-displacement-amnesty"]
     },
     "C2499": {
       "aliases": ["المعضمية"],
@@ -3850,9 +3903,98 @@
     {
       "id": "historical-tell-ramad", "ar": "تل الرماد الأثري", "en": "Tell Ramad", "aliases": ["تل الرماد", "تل رماد"],
       "type": "historical", "g": "sy-rif-dimashq",
+      "lat": 33.423602, "lon": 36.108458, "approximateCoordinates": true,
       "historyStatus": ["ruined-settlement"],
-      "summary": "موضع قرية من العصر الحجري الحديث قرب قطنا في ريف دمشق. تحفظ مقتنيات المتحف الوطني في دمشق جمجمتين عُثر عليهما في التل.",
-      "sources": ["ramad-maaarefa", "ramad-damascus-museum"]
+      "summary": "قرية من العصر الحجري الحديث كانت قائمة على هضبة بازلتية جنوب شرقي قطنا، عند سفوح جبل الشيخ. أظهرت التنقيبات مساكن بيضوية غائرة في المراحل الأولى، وبناءً مستطيلاً باللبن في مراحل تالية. وتحفظ مقتنيات المتحف الوطني بدمشق جمجمتين عُثر عليهما في التل.",
+      "historicalNote": "النقطة التقريبية مأخوذة من دليل المعهد الألماني للآثار، وتوافق وصف موقع الحفريات شرق قطنا.",
+      "sources": ["ramad-excavations", "ramad-dai-position", "ramad-damascus-museum"]
+    },
+    {
+      "id": "historical-rif-sakka", "ar": "تل سكا الأثري", "en": "Tell Sakka", "aliases": ["تل سكا", "تل السكا"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "lat": 33.440643, "lon": 36.468487, "approximateCoordinates": true,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "تل استيطان قديم في مرج الغوطة شمال قرية سكا. بدأت فيه تنقيبات المديرية العامة للآثار والمتاحف عام ١٩٨٩. ومن أهم ما كشفته مبانٍ من العصر البرونزي الوسيط وجدارية ملوّنة تظهر تأثيرات فنية مصرية، إضافة إلى لقى تساعد على تأريخ طبقات الموقع.",
+      "events": [{"label": "بدأت التنقيبات الأثرية المنهجية في تل سكا", "year": 1989, "source": "rif-sakka-encyclopedia"}],
+      "sources": ["rif-sakka-encyclopedia", "rif-sakka-position"]
+    },
+    {
+      "id": "historical-rif-khazzami", "ar": "تل الخزامي المندثر", "en": "Tell Khazzami", "aliases": ["تل الخزامي", "تل خزّامي", "تل خزامي", "تل الخزامى"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "lat": 33.407856, "lon": 36.535181, "approximateCoordinates": true,
+      "historyStatus": ["destroyed"],
+      "summary": "موضع قرية قديمة في الغوطة قرب جديدة الخاص. أظهرت تنقيبات إنقاذية عام ١٩٦٧ غرفًا مبنية باللبن وأدوات زراعية منها مناجل ونصال حجرية. وأزيل التل أثناء بناء مطار دمشق الدولي عام ١٩٦٨ بحسب موسوعة الآثار في سورية.",
+      "historicalNote": "تدل العلامة على الموضع المنشور للتل قبل إزالته.",
+      "events": [{"label": "أزيل التل عند إنشاء مطار دمشق الدولي بعد توثيقه بتنقيبات إنقاذية", "year": 1968, "source": "rif-khazzami-encyclopedia"}],
+      "sources": ["rif-khazzami-encyclopedia", "rif-khazzami-position"]
+    },
+    {
+      "id": "historical-rif-abila", "ar": "آبيلا القديمة في وادي بردى", "en": "Abila Lysaniou", "aliases": ["آبيلا", "أبيلا", "أبل السوق", "أبيل السوق"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "lat": 33.627108, "lon": 36.115949, "approximateCoordinates": true,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "مدينة قديمة قرب سوق وادي بردى، تُعرف في المصادر باسم آبيلا ليسانيو. كانت محطة على مسار الطريق بين دمشق وبعلبك في العهد الروماني. وتضم منطقة الموقع مدافن منحوتة في الصخر وبقايا من مسار الطريق والأقنية القديمة.",
+      "sources": ["rif-abila-pleiades", "rif-abila-tombs"]
+    },
+    {
+      "id": "historical-rif-fijeh-temple", "ar": "معبد عين الفيجة", "en": "Ain al-Fijeh Temple", "aliases": ["معبد الفيجة", "مبنى عين الفيجة الروماني"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "lat": 33.617861, "lon": 36.177711, "approximateCoordinates": true,
+      "summary": "بقايا بناء من العهد الروماني عند نبع عين الفيجة في وادي بردى. تذكر الموسوعة العربية آثار المبنى وبقايا منشآت جر المياه من النبع. وتقع هذه الآثار أعلى الوادي قرب مورد مائي ظل مرتبطًا بدمشق عبر مراحل تاريخية مختلفة.",
+      "sources": ["barda-fijeh-encyclopedia", "rif-fijeh-temple-position"]
+    },
+    {
+      "id": "historical-rif-dumeir-temple", "ar": "معبد الضمير الروماني", "en": "Roman Temple of Dumayr", "aliases": ["معبد الضمير", "قلعة الضمير", "المعبد الروماني في الضمير"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "lat": 33.639785, "lon": 36.688854,
+      "summary": "مبنى روماني قائم في نواة الضمير، يُعرف محليًا بالقلعة. يتألف من كتلة معمارية حجرية ذات مدخلين متقابلين. أدت هيئة المداخل إلى اقتراح تفسيرات مختلفة لوظيفة البناء القديمة، وهو معروف في أدلة الآثار باسم معبد الضمير.",
+      "sources": ["rif-dumeir-temple-architecture", "rif-dumeir-temple-position"]
+    },
+    {
+      "id": "historical-rif-jandal-fort", "ar": "آثار قلعة الجندل", "en": "Qalaat al-Jandal Castle", "aliases": ["القلعة الأثرية في الجندل", "قلعة جندل الأثرية"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "lat": 33.42242, "lon": 35.96167, "approximateCoordinates": true,
+      "summary": "آثار تحصين على نتوء صخري إلى الشمال الغربي من نقطة قرية قلعة الجندل في سفوح جبل الشيخ. تشرف الصخرة على الأودية المؤدية إلى حوض الأعوج. ويذكر المعجم الجغرافي أبنية وأعمال نحت صخرية قديمة في هذا الموضع.",
+      "sources": ["rif-jandal-position", "rif-jandal-site", "national-gazetteer-4"]
+    },
+    {
+      "id": "historical-rif-mar-musa", "ar": "دير مار موسى الحبشي", "en": "Deir Mar Musa al-Habashi", "aliases": ["دير مار موسى", "دير القديس موسى الحبشي"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "lat": 34.021911, "lon": 36.842406,
+      "summary": "يقوم الدير على سفح صخري في جبال القلمون شرقي النبك. تضم كنيسته رسومًا جدارية من العصور الوسطى، منها مرحلة مؤرخة بكتابة تعود إلى ١٢٠٨ للميلاد. وتتبعت دراسة أثرية مراحل البناء وإعادة الإعمار في الكنيسة والأبنية المحيطة.",
+      "sources": ["rif-mar-musa-archaeology", "rif-mar-musa-position"]
+    },
+    {
+      "id": "historical-rif-salihiyeh", "ar": "تل الصالحية الأثري", "en": "Tell es-Salihiyeh / Tell Ferzat", "aliases": ["تل الصالحية", "تل فرزات", "تل الفرزات"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "lat": 33.508611, "lon": 36.469722, "approximateCoordinates": true,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "تل أثري في مرج الغوطة إلى الغرب من النشابية، يُعرف أيضًا بتل فرزات. بحثت بعثة سويدية في خمسينيات القرن العشرين تتابع طبقاته على المنحدر الشمالي. وبيّنت الحفريات استيطانًا من العصر البرونزي، فيما تشهد اللقى لعودة النشاط في فترات تاريخية لاحقة.",
+      "sources": ["rif-salihiyeh-survey", "rif-salihiyeh-excavations", "rif-salihiyeh-position"]
+    },
+    {
+      "id": "historical-rif-ghoraife", "ar": "تل غريفة الأثري", "en": "Tell Ghoraifé", "aliases": ["تل غريفة", "تل غريفيه", "تل الغريفة"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "historyStatus": ["ruined-settlement"],
+      "summary": "موقع قرية من العصر الحجري الحديث إلى الغرب من بحيرة العتيبة في حوضة دمشق. أظهرت حفريات عام ١٩٧٤ تعاقب طبقات استيطان وبقايا أدوات صوانية تُستخدم لمقارنة مراحل الاستقرار الزراعي بمواقع مثل تل أسود وتل الرماد.",
+      "historicalNote": "أدلة المواقع المنشورة تضع التل في نقاط متباعدة. يبقى موضعه الدقيق قيد المطابقة مع خرائط الحفريات.",
+      "events": [{"label": "أجرى هنري دو كونتنسون تنقيبات في تل غريفة بالتعاون مع المديرية العامة للآثار والمتاحف", "year": 1974, "source": "rif-ghoraife-excavations"}],
+      "sources": ["rif-ghoraife-excavations", "rif-ghoraife-lithics"]
+    },
+    {
+      "id": "historical-rif-humayra", "ar": "تل حميرة الأثري", "en": "Tell Humayra", "aliases": ["تل الحميرة", "تل حميرة", "تل الصويج"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "historyStatus": ["ruined-settlement"],
+      "summary": "تل داخل بلدة الحميرة شمال شرقي دير عطية، بمحاذاة مسيل مائي. أظهرت تنقيبات ٢٠١٠–٢٠١٢ طبقة تعود إلى نهاية العصر البرونزي وبداية العصر الحديدي، وطبقات أحدث منها من العصر الحديدي. وتشمل اللقى قطعًا فخارية تحمل طبعات أختام.",
+      "historicalNote": "تحدد الدراسة موقع التل داخل البلدة. تبقى نقطة التل التفصيلية قيد التثبّت.",
+      "sources": ["rif-humayra-encyclopedia"]
+    },
+    {
+      "id": "historical-rif-deir-attiyah", "ar": "دير عطية القديم", "en": "Former monastery of Deir Atiyah", "aliases": ["الدير القديم في دير عطية", "دير عطية المندثر"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "summary": "دير يذكر المعجم الجغرافي أن بلدة دير عطية في القلمون أخذت اسمها منه، وأن آثاره اندثرت. ويصف المعجم موضع البلدة على هضبة القلمون الوسطى عند سيل اللحقاب القادم من جبال لبنان الشرقية.",
+      "historicalNote": "يوثّق المرجع وجود الدير المندثر وارتباطه باسم البلدة. موقع بنائه داخل دير عطية غير محدّد في المرجع.",
+      "sources": ["national-gazetteer-3"]
     },
     {
       "id": "historical-tell-brak", "ar": "تل براك الأثري (نَغَر)", "en": "Tell Brak (Nagar)", "aliases": ["ناغار", "نَغَر"],
