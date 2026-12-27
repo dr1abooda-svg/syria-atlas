@@ -808,7 +808,8 @@ async function start() {
       row.path = hierarchy(row).map(normalize);
     }
     refreshOptions('governorate', units.filter(row => row.type === 'governorate'));
-    get('search').addEventListener('submit', event => {
+    const search = get('search');
+    search.addEventListener('submit', event => {
       event.preventDefault();
       applySearch();
       get('directory').scrollIntoView({block:'start'});
@@ -835,6 +836,8 @@ async function start() {
     get('place-close').addEventListener('click', () => get('place-dialog').close());
     renderCoverage();
     applySearch();
+    search.querySelector('button[type="submit"]').disabled = false;
+    search.setAttribute('aria-busy', 'false');
     try {
       await startMap();
     } catch (error) {
@@ -842,6 +845,7 @@ async function start() {
       get('map').textContent = 'تعذّر تحميل الخريطة. يمكنك استخدام دليل الأماكن أدناه.';
     }
   } catch (error) {
+    get('search').setAttribute('aria-busy', 'false');
     get('results-status').textContent = 'تعذّر تحميل الدليل. أعد تحميل الصفحة للمحاولة مرة أخرى.';
     console.error(error);
   }
