@@ -629,7 +629,7 @@ function renderCoverage() {
     extras.push(`طوبقت أرقام تعداد ٢٠٠٤ مع ${number.format(localities)} من سجلات المدن والبلدات والقرى والمواضع، و${number.format(neighbourhoods)} من سجلات الأحياء. بقي ${number.format(unmatched)} صفًا من جداول التعداد دون مطابقة فريدة.`);
   }
   if (metadata.comparison?.distinct_confirmed) {
-    extras.push(`تجمّعات أُدرجت بعد التحقق من استقلالها عن مواضع قريبة: ${number.format(metadata.comparison.distinct_confirmed)}.`);
+    extras.push(`مواضع أُدرجت بعد تمييزها عن سجلات الأماكن القريبة: ${number.format(metadata.comparison.distinct_confirmed)}.`);
   }
   if (metadata.comparison?.historical_confirmed) {
     extras.push(`مواضع أُحيلت إلى الطبقة التاريخية بعد مقارنة المصادر: ${number.format(metadata.comparison.historical_confirmed)}.`);

@@ -102,6 +102,8 @@ LINKS = {
     "turkiye-reyhanli": ["قائمقامية الريحانية في هاتاي، دليل أحياء المقاطعة", "https://reyhanli.gov.tr/muhtarlar"],
     "iraq-rutba-walid": ["هيئة الإحصاء العراقية، التقديرات السكانية لناحية الوليد في قضاء الرطبة", "https://cosit.gov.iq/documents/AAS2020/1.pdf#page=12"],
     "iraq-zummar-walid": ["السومرية، توثيق اسم قرية الوليد في ناحية زمار بنينوى", "https://www.alsumaria.tv/news/65729"],
+    "hasakah-decree-1962": ["المرسوم التشريعي رقم ٩٤ لعام ١٩٦٢، جدول قرى ناحية تل حميس", "https://www.bunud.ai/sy/laws/legislative-decree-94-1962"],
+    "ocha-talbiseh-map": ["أوتشا، الخريطة المرجعية لناحية تلبيسة", "https://humanitarianatlas.org/syria/othermaps/homs/ocharosyr_talbiseh_subdistrict_SY040401.pdf#page=1"],
     "iraq-faysh-khabur": ["المفوضية العليا المستقلة للانتخابات في العراق، مراكز محافظة دهوك", "https://ihec.iq/13743-2/"],
     "lebanon-kfar-nun": ["نقابة الطوبوغرافيين المجازين في لبنان، المناطق العقارية المعتمدة", "https://ogtl.org.lb/Details/1049/أسماء-المناطق-العقارية-المعتمدة"],
     "lebanon-morh": ["Falling Rain، مرح الوعرة في البقاع", "https://fallingrain.com/world/LE/08/Morh_el_Ouaarat.html"],
@@ -961,6 +963,7 @@ def main():
     assert len(all_keys) == len(all_rows)
     assert all(row.get(parent) in all_keys for row in localities
                for parent in ("g", "d", "n") if row.get(parent))
+    assert all(link["id"] in all_keys for row in all_rows for link in row.get("relatedPlaces", ()))
     geographic_places = [row for row in localities if row["type"] not in {"historical", "context"}]
     counts = Counter(row["g"] for row in geographic_places)
     profiles = Counter(row["g"] for row in geographic_places if row.get("summary"))
@@ -1009,7 +1012,7 @@ def main():
         "censusAudit": census_audit,
         "notes": [
             "قورنت رموز الدليل الجغرافي OpenSyria 0.1.5 مع دليل جهات سورية (٢٢ كانون الأول ٢٠٢٦). تختلف فئات السجلات بين مدينة أو بلدة أو حيّ أو موضع عام، وقد تتضمن مواضع غير مأهولة حاليًا.",
-            "بعض الأماكن موثّقة على OpenStreetMap. أُدرجت بعد مطابقة الاسم والإحداثيات والمحافظة وفحص التكرار. تظهر في بطاقاتها جهة التوثيق ورابط السجل الخرائطي.",
+            "بعض الأماكن موثّقة على OpenStreetMap. أُدرجت بعد مطابقة الاسم والإحداثيات والمحافظة وفحص التكرار. تظهر في بطاقاتها جهة التوثيق ورابط السجل الخرائطي. تشير علامة الموقع التقريبي إلى تفاوت دقة الإحداثيات في المصادر.",
             "تشمل مراجعة الحدود مواضع تسندها مراجع مستقلة إلى الأردن والعراق ولبنان وتركيا. استُخدمت حدود أوتشا الأصلية لفحص تبعية المواضع التاريخية القريبة من الحدود.",
             "يتضمّن الدليل الأتارب ودير حافر وخان شيخون، وتبقى طبقات الحدود المؤرّخة ظاهرة بمصدرها. قاعدة الأماكن المشتقة متاحة بموجب ODbL 1.0 مع نسب كل مصدر.",
             "تستند الطبقة التاريخية الأولية إلى تصنيفات GeoNames وإلى حالات ذات مراجع مستقلة. التصنيف الجغرافي لا يثبت سبب الإخلاء أو تاريخ الحدث أو حالة السكن الراهنة.",
