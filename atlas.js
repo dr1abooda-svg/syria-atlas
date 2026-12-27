@@ -312,13 +312,14 @@ function renderPlaces() {
   const constrained = Boolean(state.query || get('district').value || get('subdistrict').value || get('governorate').value || get('category').value);
   const showCurrent = controls.get('places')?.checked;
   const showHistory = controls.get('historical')?.checked;
-  let drawn = 0;
+  const drawn = {places: 0, historical: 0};
   for (const row of state.matches) {
-    if (drawn >= 800) break;
     if (!hasPoint(row) || !geographicBounds.contains([row.lat, row.lon])) continue;
     const historic = row.type === 'historical';
     if (row.type === 'context') continue;
     if ((historic && !showHistory) || (!historic && !showCurrent)) continue;
+    const layer = historic ? 'historical' : 'places';
+    if (drawn[layer] >= 800) continue;
     if (!historic && !constrained && zoom < 10 && !['city', 'town'].includes(row.type)) continue;
     if (!historic && !constrained && zoom < 8 && row.type !== 'city') continue;
     const marker = L.circleMarker([row.lat, row.lon], {
@@ -329,7 +330,7 @@ function renderPlaces() {
     marker.bindTooltip(element('span', name(row)));
     marker.on('click', () => selectPlace(row));
     marker.addTo(markers);
-    drawn++;
+    drawn[layer]++;
   }
 }
 
@@ -516,6 +517,17 @@ function renderCoverage() {
   ];
   if (metadata.profileCount) {
     extras.push(`تتضمّن ${number.format(metadata.profileCount)} بطاقة من السجلات الجغرافية نبذة موثّقة عن المكان. وتظل الأرقام والمراجع المتاحة قابلة للقراءة في بقية البطاقات.`);
+  }
+  if (metadata.historyStatusCounts) {
+    const cases = element('details');
+    const list = element('ul');
+    for (const option of get('category').querySelectorAll('option[value^="history:"]')) {
+      const count = metadata.historyStatusCounts[option.value.slice('history:'.length)];
+      list.append(element('li', `${option.textContent} (${number.format(count ?? 0)})`));
+    }
+    cases.append(element('summary', 'أعداد المواضع بحسب الحالات الموثّقة'),
+      list, element('p', 'قد يظهر الموضع في أكثر من فئة بحسب تاريخه.'));
+    extras.push(cases);
   }
   if (metadata.reviewedOn) {
     const date = new Intl.DateTimeFormat('ar-SY-u-ca-gregory-nu-arab', {dateStyle: 'long', timeZone: 'UTC'});
