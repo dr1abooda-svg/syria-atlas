@@ -98,6 +98,18 @@ LINKS = {
     "jindires-2023-unosat": ["مركز الأمم المتحدة للأقمار الصناعية، تقييم أضرار زلزال جنديرس في ١١ شباط ٢٠٢٣", "https://unosat.org/products/3491"],
     "gindaros-iranica": ["الموسوعة الإيرانية، جنداروس وتوثيقها التاريخي", "https://www.iranicaonline.org/articles/gindaros/"],
     "gindaros-oxford": ["متحف الأشموليان، سجل العملات المكتشفة في تل جنديرس", "https://chre.ashmus.ox.ac.uk/hoard/20581"],
+    "sqa-encyclopedia": ["الموسوعة العربية، السقيلبية", "https://arab-ency.com.sy/details/161691"],
+    "masyaf-encyclopedia": ["الموسوعة العربية، مصياف", "https://arab-ency.com.sy/details/11383"],
+    "masyaf-citadel": ["Archnet، توثيق قلعة مصياف", "https://next.archnet.org/sites/4143"],
+    "deir-salib-churches": ["أوابد سورية، توثيق كنيستي دير الصليب", "https://monumentsofsyria.com/places/deir-soleib-west-church/"],
+    "asharneh-excavations": ["ميشيل فورتان، نتائج بعثة التنقيب الكندية في تل العشارنة", "https://www.brepols.net/products/IS-9782503522913-1"],
+    "asharneh-cdli": ["مبادرة المكتبة الرقمية للنصوص المسمارية، تل العشارنة وتونيب", "https://cdli.earth/proveniences/405"],
+    "zayzun-ifrc": ["الاتحاد الدولي لجمعيات الصليب الأحمر والهلال الأحمر، تقرير الاستجابة لفيضانات زيزون، ٢٠٠٢", "https://www.ifrc.org/fr/docs?file=appeals%2F02%2F150202.pdf"],
+    "zayzun-nasa": ["مرصد الأرض لدى ناسا، صور فيضانات سهل الغاب إثر انهيار سد زيزون", "https://science.nasa.gov/earth/earth-observatory/flooding-caused-by-the-collapse-of-the-zeyzoun-dam-syria-2508/"],
+    "zayzun-new-map": ["سوريون من أجل الحقيقة والعدالة، خريطة موضع زيزون الجديدة", "https://stj-sy.org/wp-content/uploads/2019/04/Syria-Over-100-Houses-and-Shops-Seized-by-HTS-in-Rural-Hama.pdf#page=8"],
+    "mashiak-resettlement": ["قاسيون، شهادات من المشيك عن انتقال أسر إلى زيزون الجديدة", "https://kassioun.org/syria/item/46463%3A20145"],
+    "qolaydin-water": ["سانا، وضع محطة مياه قليدين في الخدمة التجريبية بعد تأهيلها", "https://sana.sy/governorates/hama/2508142/"],
+    "nabboua-baladiya": ["صحيفة الفداء، النبوعة ضمن تجمعات بلدية مرداش في سهل الغاب", "https://t.me/s/fedaa7/40250"],
     "tirej-kokane": ["تيريج عفرين، كوكان فوقاني في ناحية معبطلي", "https://www.tirejafrin.com/wordpress/village/kura-afrin-mebetli-kokane-jorin/"],
     "bir-kannah-osm": ["OpenStreetMap، موضع بئر كنة في ريف حلب", "https://www.openstreetmap.org/node/571219888"],
     "fiq-history": ["فيق السورية، مراجع عن البلدة التاريخية", "https://en.wikipedia.org/wiki/Fiq%2C_Syria"],
@@ -961,11 +973,14 @@ def add_reviewed_settlements(rows, admin, boundary_path, entries):
     from shapely.geometry import Point
 
     units = {unit["id"]: unit for unit in admin}
-    codes = {units[entry["n"]]["code"] for entry in entries}
+    codes = {units[entry["n"]]["code"] for entry in entries if "lat" in entry}
     areas = read_source_areas(boundary_path, 3, codes)
     for entry in entries:
         area = units[entry["n"]]
-        if not areas[area["code"]].covers(Point(entry["lon"], entry["lat"])):
+        lat, lon = entry.get("lat"), entry.get("lon")
+        if (lat is None) != (lon is None):
+            raise ValueError(f"Reviewed settlement needs both coordinates: {entry['id']}")
+        if lat is not None and not areas[area["code"]].covers(Point(lon, lat)):
             raise ValueError(f"Reviewed settlement is outside the assigned subdistrict: {entry['id']}")
         assert set(entry["sources"]) <= LINKS.keys(), entry["id"]
         rows.append({**entry, "g": area["g"], "d": area["d"]})
@@ -987,7 +1002,7 @@ def main():
     afrin_references = json.loads((ROOT / "scripts" / "afrin-references.json").read_text(encoding="utf-8"))
     afrin_reference_count = add_afrin_references(localities, admin, afrin_references)
     kasab_places = json.loads((ROOT / "scripts" / "kasab-places.json").read_text(encoding="utf-8"))
-    add_reviewed_settlements(localities, admin, args.boundaries, kasab_places)
+    add_reviewed_settlements(localities, admin, args.boundaries, kasab_places + editorial["reviewedSettlements"])
     add_editorial_details(localities, editorial["enrichment"])
     apply_reviewed_positions(localities, admin, args.boundaries, editorial["positionReview"])
     add_administrative_history(localities, editorial["administrativeHistory"])

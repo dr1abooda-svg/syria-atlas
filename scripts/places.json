@@ -100,12 +100,24 @@
       "label": "نقطة كور حسن في دليل الأسماء، وهي توافق الموقع التقريبي الوارد في دليل ١٩٤٥"
     }
   },
+  "reviewedSettlements": [
+    {
+      "id": "sy-hama-al-suqaylabiyah-shat-ha-an-nabboua", "ar": "النبوعة - شطحة", "en": "An Nabboua",
+      "n": "sy-hama-al-suqaylabiyah-shat-ha", "type": "locality", "aliases": ["النبوعة"],
+      "sources": ["national-gazetteer-5", "nabboua-baladiya"],
+      "events": [{"label": "وردت النبوعة ضمن تجمعات بلدية مرداش", "year": 2024, "source": "nabboua-baladiya"}]
+    }
+  ],
   "historicalDuplicates": {
     "sy-quneitra-quneitra-masaada-kufayrah": "historic-geonames-169448",
     "sy-quneitra-quneitra-masaada-ad-darbashiyah": "historic-geonames-1764",
     "historic-geonames-165897": "historical-qawas-flooded"
   },
   "settlementLinks": [
+    ["historical-zayzun-2002", "C3161", ["تجمع زيزون الجديدة بعد الفيضان", "زيزون قبل انهيار السد"]],
+    ["historical-nubl-fawqa", "C3184", ["نبل الخطيب، التجمع الذي انتقل إليه سكان", "القرية الفوقانية الأقدم"]],
+    ["historical-tell-asharneh", "C3140", ["العشارنة، البلدة المجاورة", "تل العشارنة الأثري"]],
+    ["historical-tell-qarqur", "C3168", ["قرقور، القرية المجاورة", "تل قرقور الأثري"]],
     ["historical-afrin-gindaros", "C1426", ["مدينة جنديرس الحالية", "تل جنديرس الأثري"]],
     ["historical-afrin-dupira", "sy-osm-node-4503195085", ["التجمع الذي انتقل إليه أهالي دبيرا", "الموضع الذي انتقل منه السكان"]],
     ["historical-afrin-old-qastal-miqdad", "C1416", ["موقع القرية بعد الانتقال", "موقع القرية السابق"]],
@@ -317,6 +329,64 @@
     }
   ],
   "enrichment": {
+    "C3114": {
+      "aliases": ["الصقيلبية", "سقيلبية"],
+      "summary": "تشرف السقيلبية من الطرف الشمالي الغربي لهضبة العشارنة على بداية سهل الغاب. أصبحت مركزًا إداريًا لمنطقة الغاب عام ١٩٦٧، واتسع عمرانها مع استصلاح السهل. وتوثّق الموسوعة العربية دور سوقها في خدمة بلدات الريف المجاور وتصريف محاصيلها.",
+      "events": [{"label": "اعتمدت السقيلبية مركزًا إداريًا عند استحداث منطقة الغاب", "year": 1967, "source": "sqa-encyclopedia"}],
+      "sources": ["sqa-encyclopedia"]
+    },
+    "C3367": {
+      "summary": "تقع مصياف على السفوح الشرقية للجبال الساحلية، عند نقطة تصل سهل الغاب والساحل وحماة وحمص. تشرف قلعتها على النواة القديمة، وتضم بقايا من مراحل البناء البيزنطية والوسيطة. توسعت المدينة خارج سورها، وظل السوق التاريخي والبلدة القديمة في قلب نشاطها التجاري والإداري.",
+      "events": [{"label": "وثّق Archnet عمارة قلعة مصياف ومراحل ترميمها", "source": "masyaf-citadel"}],
+      "sources": ["masyaf-encyclopedia", "masyaf-citadel"]
+    },
+    "C3161": {
+      "aliases": ["زيزون الجديدة", "زيزون النموذجية", "Zaizoun"],
+      "summary": "بدأ بناء زيزون الجديدة على أرض أعلى بعد فيضان ٤ حزيران ٢٠٠٢ لإسكان العائلات التي تضررت منازلها في زيزون ومحيطها. تظهر القرية الجديدة شمال غربي قسطون في الخريطة المنشورة للمنطقة. ويُعرض تعداد ٢٠٠٤ كما ورد تحت اسم زيزون.",
+      "events": [
+        {"label": "وثّق الاتحاد الدولي بدء بناء تجمع جديد لإسكان الأسر المتضررة", "year": 2002, "documentPage": 3, "source": "zayzun-ifrc", "url": "https://www.ifrc.org/fr/docs?file=appeals%2F02%2F150202.pdf#page=3"},
+        {"label": "تظهر زيزون الجديدة باسمها في الخريطة المنشورة", "source": "zayzun-new-map"}
+      ],
+      "sources": ["zayzun-ifrc", "zayzun-new-map"]
+    },
+    "C6546": {
+      "summary": "تقع المشيك في شمال الغاب ضمن ناحية الزيارة. تعرّضت منازل فيها للفيضان عقب انهيار سد زيزون عام ٢٠٠٢. وتوثّق شهادات من القرية انتقال بعض الأسر إلى زيزون الجديدة وبقاء أسر أخرى في موضعها.",
+      "historyStatus": ["destroyed", "displaced"],
+      "events": [{"label": "وصلت مياه فيضان زيزون إلى المشيك وتضررت مساكن فيها", "date": "2002-06-04", "documentPage": 1, "source": "zayzun-ifrc", "url": "https://www.ifrc.org/fr/docs?file=appeals%2F02%2F150202.pdf#page=1"}],
+      "relatedPlaces": [{"id": "sy-hama-al-suqaylabiyah-ziyara-zayzun-ziyara", "label": "تجمع انتقلت إليه بعض الأسر المتضررة"}],
+      "sources": ["zayzun-ifrc", "mashiak-resettlement"]
+    },
+    "C3168": {
+      "summary": "تقع قرقور قرب الطرف الشمالي لسهل الغاب وإلى الغرب من تل قرقور الأثري. يسجّل تقرير الاتحاد الدولي تضرر القرية بفيضان زيزون عام ٢٠٠٢ وتوزيع الهلال الأحمر مواد إغاثة على الأسر المتضررة.",
+      "events": [{"label": "وثّق تقرير الإغاثة تضرر قرقور بالفيضان وتوزيع مساعدات على بعض الأسر", "year": 2002, "documentPage": 3, "source": "zayzun-ifrc", "url": "https://www.ifrc.org/fr/docs?file=appeals%2F02%2F150202.pdf#page=3"}],
+      "sources": ["zayzun-ifrc", "pleiades"]
+    },
+    "C3170": {
+      "summary": "تقع قسطون عند طرف سهل الغاب قرب سفوح جبل الزاوية. توثّق صور ناسا امتداد فيضان حزيران ٢٠٠٢ إلى محيطها بعد انهيار سد زيزون، ضمن القرى التي أصابت المياه بيوتها وأراضيها الزراعية.",
+      "events": [{"label": "وثّق مرصد الأرض امتداد الفيضان إلى قسطون ومحيطها", "date": "2002-06-05", "source": "zayzun-nasa"}],
+      "sources": ["zayzun-nasa"]
+    },
+    "C3166": {
+      "events": [{"label": "تضررت الزيارة من فيضان انهيار سد زيزون", "date": "2002-06-04", "documentPage": 1, "source": "zayzun-ifrc", "url": "https://www.ifrc.org/fr/docs?file=appeals%2F02%2F150202.pdf#page=1"}],
+      "relatedPlaces": [{"id": "sy-hama-al-suqaylabiyah-ziyara-qalidin", "label": "القرية التي تقع فيها عين شبكة المياه"}],
+      "sources": ["zayzun-ifrc"]
+    },
+    "C3157": {
+      "events": [{"label": "ذكر الاتحاد الدولي تل واسط بين القرى التي وصل إليها فيضان زيزون", "date": "2002-06-04", "documentPage": 1, "source": "zayzun-ifrc", "url": "https://www.ifrc.org/fr/docs?file=appeals%2F02%2F150202.pdf#page=1"}],
+      "sources": ["zayzun-ifrc"]
+    },
+    "C3167": {
+      "events": [{"label": "أُعيد تأهيل محطة نبع قليدين ووضعت في الخدمة التجريبية", "year": 2026, "source": "qolaydin-water"}],
+      "relatedPlaces": [{"id": "sy-hama-al-suqaylabiyah-ziyara-al-zaqoum", "label": "قرية تغذّت من شبكة نبع قليدين"}],
+      "sources": ["qolaydin-water"]
+    },
+    "C3184": {"aliases": ["نبل التحتا", "نبل التحتاني"]},
+    "C3200": {"relatedPlaces": [{"id": "sy-idlib-maarrat-al-numan-tamanaah-tamanaah", "label": "التمانعة، القرية التي قدم منها سكان بحسب المعجم"}]},
+    "C3181": {"relatedPlaces": [{"id": "sy-hama-al-suqaylabiyah-shat-ha-an-nabboua", "label": "النبوعة، موضع تابع لمرداش"}]},
+    "C3346": {
+      "events": [{"label": "وثّق دليل أوابد سورية بقايا الكنيستين الشرقية والغربية قرب دير الصليب", "source": "deir-salib-churches"}],
+      "sources": ["deir-salib-churches"]
+    },
     "sy-osm-node-4511262959": {
       "summary": "تقوم كوبله على مرتفع في جبل ليلون، شمال الزريقات. يذكر محمد عبدو علي الإقامة الموسمية للرعاة فيها، ويوثّق فهرس القرى استقرار مساكن للرعاة وبقايا عمارة ومدافن وآبار منحوتة في الصخر.",
       "events": [{"label": "وصف هذا الموضع محمد عبدو علي في دراسته عن جغرافية عفرين", "documentPage": 123, "source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=123"}, {"label": "فهرس قرى عفرين، توثيق موضع القرية وتاريخها المحلي", "source": "afrin-archive", "url": "https://www.afrinarchive.com/village_sites/Gobel%C3%AA.html"}],
@@ -1648,6 +1718,41 @@
     }
   },
   "historical": [
+    {
+      "id": "historical-zayzun-2002", "ar": "زيزون القديمة", "en": "Old Zayzun, al-Ghab",
+      "aliases": ["زيزون قبل انهيار السد", "زيزون القديمة - الغاب"],
+      "type": "historical", "g": "sy-hama", "d": "sy-hama-al-suqaylabiyah", "n": "sy-hama-al-suqaylabiyah-ziyara",
+      "summary": "دمّر فيضان انهيار سد زيزون في ٤ حزيران ٢٠٠٢ معظم عمران القرية. وثّق الاتحاد الدولي تدمير ٢٥١ منزلًا وتضرّر ١٢٩ منزلًا جزئيًا. أقام الهلال الأحمر مخيمًا في موضع القرية، ثم بدأ إسكان المتضررين في تجمع بُني على أرض أعلى.",
+      "historicalNote": "ترد نقاط مختلفة باسم زيزون في خرائط الغاب. موقع القرية قبل الفيضان قيد التحقق.",
+      "historyStatus": ["destroyed", "displaced"],
+      "events": [
+        {"label": "وثّق الاتحاد الدولي دمار القرية في فيضان ٤ حزيران وإقامة مخيم إغاثة", "date": "2002-06-04", "documentPage": 1, "source": "zayzun-ifrc", "url": "https://www.ifrc.org/fr/docs?file=appeals%2F02%2F150202.pdf#page=1"},
+        {"label": "صور فضائية تُظهر امتداد الفيضان بعد انهيار السد", "date": "2002-06-05", "source": "zayzun-nasa"}
+      ],
+      "sources": ["zayzun-ifrc", "zayzun-nasa"]
+    },
+    {
+      "id": "historical-nubl-fawqa", "ar": "نبل الفوقا", "en": "Nubl al Fawqani",
+      "aliases": ["نبل الفوقاني", "نبل الفوقى", "Nobol el Faouqâ"],
+      "type": "historical", "g": "sy-hama", "d": "sy-hama-al-suqaylabiyah", "n": "sy-hama-al-suqaylabiyah-shat-ha",
+      "lat": 35.55214, "lon": 36.23429, "approximateCoordinates": true,
+      "historicalNote": "تطابق النقطة التقريبية موقع نبل الفوقاني في دليل الأسماء الجغرافية، إلى الغرب من نبل الخطيب كما يورده المعجم.",
+      "referenceUrl": "https://www.geonames.org/166330/nubl-al-fawqani.html",
+      "sources": ["geonames-sy", "national-gazetteer-5"]
+    },
+    {
+      "id": "historical-tell-asharneh", "ar": "تل العشارنة الأثري", "en": "Tell ‘Acharneh",
+      "aliases": ["تل العشارنة", "تونيب", "Tunip"],
+      "type": "historical", "g": "sy-hama", "d": "sy-hama-al-suqaylabiyah", "n": "sy-hama-al-suqaylabiyah-tell-salhib",
+      "lat": 35.2878, "lon": 36.3959, "approximateCoordinates": true,
+      "summary": "تل أثري على العاصي عند مدخل سهل الغاب. كشفت الحفريات الكندية فيه بقايا عمران متعاقب من عصري البرونز والحديد. يرجّح باحثون مطابقته مع تونيب الواردة في نصوص الشرق الأدنى القديم، وتبقى المطابقة موضع بحث.",
+      "historyStatus": ["ruined-settlement"],
+      "events": [
+        {"label": "نتائج البعثة الكندية في حملات ١٩٩٨ و١٩٩٩ و٢٠٠٢ ودراسة اللقى عام ٢٠٠٤", "source": "asharneh-excavations"},
+        {"label": "سجل موقع تل العشارنة في دليل النصوص المسمارية", "source": "asharneh-cdli"}
+      ],
+      "sources": ["asharneh-excavations", "asharneh-cdli"]
+    },
     {
       "id": "historical-afrin-gindaros", "ar": "تل جنديرس الأثري", "en": "Gindaros",
       "aliases": ["جنداروس", "جينداروس", "تل جنديرس"],
