@@ -20,6 +20,7 @@ NATIONAL_GAZETTEER_VOLUMES = {"2": "الثاني", "3": "الثالث", "4": "ا
 ADMINISTRATIVE_SOURCE = "syria-admin-1952"
 ADMINISTRATIVE_SCAN = "https://mc.dlib.nyu.edu/files/books/aub_aco004070/aub_aco004070_lo.pdf"
 ARABIC_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+EUPHRATES_STUDY = "https://damascusinstitute.org/wp-content/uploads/2022/07/%D8%B1%D8%AD%D9%84%D8%A9-%D8%A7%D9%84%D8%BA%D9%85%D8%B1-1.pdf"
 
 LINKS = {
     "opensyria": ["OpenSyria، إصدار 0.1.5 (تموز ٢٠٢٦)، CC BY 4.0", "https://opensyria.org/datasets/geography"],
@@ -47,6 +48,18 @@ LINKS = {
         ] for volume, title in NATIONAL_GAZETTEER_VOLUMES.items()
     },
     "habbuba-tell-encyclopedia": ["الموسوعة العربية، تل حبوبة الكبيرة", "https://arab-ency.com.sy/overview/159971"],
+    "euphrates-resettlement": ["حسن عبد الله الخلف، رحلة الغمر، دراسة اجتماعية إحصائية (٢٠٢٢)", EUPHRATES_STUDY],
+    "euphrates-sites-map": ["الهيئة العامة لمشروع الفرات، خريطة المواقع الأثرية، منشورة في دراسة رحلة الغمر", EUPHRATES_STUDY + "#page=8"],
+    "euphrates-survey": ["توني ويلكنسون، مسح مواقع بحيرة الفرات، منشورات معهد الدراسات الشرقية بجامعة شيكاغو (٢٠٠٤)", "https://isac-assets.s3.amazonaws.com/isac-publications/OIP124.pdf#page=311"],
+    "euphrates-historic-map-north": ["خدمة الخرائط الأمريكية، لوحة جرابلس من سلسلة سوريا ١:٢٠٠٬٠٠٠، أربعينيات القرن العشرين", "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Djerablous_-_syria_200k_-_txu-pclmaps-oclc-6634114-djerablous-nj-37-3.jpg"],
+    "euphrates-historic-map-south": ["خدمة الخرائط الأمريكية، لوحة الرصافة من سلسلة سوريا ١:٢٠٠٬٠٠٠، أربعينيات القرن العشرين", "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Ressafe_-_syria_200k_-_txu-pclmaps-oclc-6634114-ressafe-ni-37-21.jpg"],
+    "dibsi-harvard": ["جامعة هارفارد، حفريات الإنقاذ في دبسي فرج", "https://whitelevy.fas.harvard.edu/dibsi-faraj-life-citadel-euphrates-results-rescue-excavation-tabqa-dam-project"],
+    "dibsi-kelsey": ["متحف كيلسي بجامعة ميشيغان، تقرير حفريات دبسي فرج قبل الغمر", "https://lsa.umich.edu/content/dam/kelsey-assets/kelsey-publications/pdfs/in-the-field.pdf#page=53"],
+    "tell-fray-location": ["دليل Pleiades، موقع تل الفرّي التقريبي", "https://pleiades.stoa.org/places/687315572"],
+    "euphrates-rescue-excavations": ["تقرير إنقاذ آثار الفرات، المجلس الدولي للمعالم والمواقع، ص ٦٦", "https://www.icomos.org/public/monumentum/vol17/vol17_3.pdf#page=10"],
+    "tell-selenkahiye-study": ["قاعدة الأدلة النباتية الأثرية في شرق المتوسط والشرق الأدنى، تل سلنقاهية", "https://ademnes.de/db/site.php?s=872"],
+    "tell-selenkahiye-location": ["دليل Pleiades، الموضع التقريبي لتل سلنقاهية", "https://pleiades.stoa.org/places/598359946"],
+    "tell-anab-al-safina": ["صحيفة روناهي، تل عناب السفينة والمدافن البيزنطية التي غمرتها المياه", "https://ronahi.net/?p=13360"],
     "amnesty-north-2015": ["منظمة العفو الدولية، النزوح القسري وعمليات هدم المنازل في شمال سوريا، ٢٠١٥", "https://www.amnesty.org/en/wp-content/uploads/sites/9/2021/05/MDE2425032015ARABIC.pdf"],
     "east-ghouta-bahariyeh": ["زمان الوصل، تقرير سيريا ريبورت عن هدم المباني في البحارية", "https://www.zamanalwsl.net/news/article/136003"],
     "east-ghouta-marj": ["سوريا اليوم ٢٤، تقرير عن الدمار في قرى المرج بالغوطة الشرقية", "https://www.syria-today.org/قرى-في-غوطة-دمشق-ممسوحة-والسلطات-تمنع/"],
@@ -192,6 +205,7 @@ LINKS = {
     "abu-hureyra-research": ["دراسة في مجلة تاريخ النباتات وعلم الآثار النباتي، موقع تل أبي هريرة وزراعته", "https://link.springer.com/article/10.1007/s00334-023-00945-x"],
     "mureybet-harvard": ["برنامج وايت وليفي بجامعة هارفارد، نشر حفريات تل المريبط", "https://whitelevy.fas.harvard.edu/publications/le-site-neolithique-de-tell-mureybet-syrie-du-nord-en-hommage-jacques-cauvin"],
     "mureybet-animal-remains": ["دراسة بقايا الحيوانات في تل المريبط", "https://media.electre-ng.com/extraits/extrait-id/6487d593f58c3900a5433cc9150e645be9a9148d74e015c92d975e5c0efedd44.pdf#page=4"],
+    "mureybet-van-loon-position": ["بيير دوكوس، تل المريبط، إحداثيات موريتس فان لون المنشورة في تقرير الحفريات", "https://excerpts.numilog.com/books/9782222023548.pdf#page=4"],
     "mureybet-getty": ["معهد غيتي للأبحاث، موقع المريبط في قاموس الأسماء الجغرافية", "https://www.getty.edu/vow/TGNFullDisplay?subjectid=6004034"],
     "mureybet-exoriente": ["جمعية إكس أورينته، موضع تل المريبط في قاعدة تأريخ العصر الحجري الحديث", "https://www.exoriente.org/associated_projects/ppnd_site.php?s=44"],
     "jerf-lyon": ["دانييل ستوردور وتوما مارغيرون، موضع جرف الأحمر وعمارته", "https://www.persee.fr/doc/mom_1274-6525_1998_act_28_1_1102?pageId=T2_94"],
@@ -738,6 +752,36 @@ def add_national_gazetteer_profiles(rows, profiles):
         row["summaryReference"] = {"source": source, "url": event["url"]}
 
 
+def add_resettlement_references(rows, references):
+    by_code = {row["code"]: row for row in rows if row.get("code")}
+    source = "euphrates-resettlement"
+    recorded = set()
+    for page, entries in references.items():
+        for code, families in entries.items():
+            row = by_code[code]
+            if code in recorded or row["g"] != "sy-al-hasakah":
+                raise ValueError(f"Invalid Euphrates resettlement reference: {code}")
+            recorded.add(code)
+            count = str(families).translate(ARABIC_DIGITS)
+            row.setdefault("events", []).append({
+                "label": f"بعد غمر أراضٍ في وادي الفرات، يوثّق ملحق الدراسة تخصيص أراضٍ في هذا الموضع لـ{count} أسرة خلال سبعينيات القرن العشرين",
+                "source": source, "documentPage": int(page), "url": f"{EUPHRATES_STUDY}#page={page}",
+            })
+            row["sources"] = list(dict.fromkeys([*row["sources"], source]))
+    return len(recorded)
+
+
+def add_settlement_links(rows, pairs):
+    by_reference = {row.get("code") or row["id"]: row for row in rows}
+    for past, present in pairs:
+        former = by_reference[past]
+        destination = by_reference[present]
+        if former["type"] != "historical" or destination["type"] == "historical":
+            raise ValueError(f"Invalid historic settlement pair: {past}, {present}")
+        former.setdefault("relatedPlaces", []).append({"id": destination["id"], "label": "تجمّع مرتبط بعد الغمر"})
+        destination.setdefault("relatedPlaces", []).append({"id": former["id"], "label": "الموضع القديم"})
+
+
 def add_displacement_references(rows, pages):
     by_code = {row["code"]: row for row in rows if row.get("code")}
     source = "ezks-displacement"
@@ -797,11 +841,11 @@ def main():
     historical_geonames(admin, localities, editorial["historical"])
     add_editorial_details(editorial["historical"], editorial["enrichment"])
     historical_ids = {row["id"] for row in editorial["historical"]}
+    localities.extend(editorial["historical"])
     for redundant, historical in editorial["historicalDuplicates"].items():
         record = next(row for row in localities if row["id"] == redundant)
         assert not record.get("code") and historical in historical_ids
         localities.remove(record)
-    localities.extend(editorial["historical"])
     add_golan_documentation(localities, editorial["golanDocumentation"])
     add_gazetteer_attestations(localities, {code: [page] for code, page in editorial["gazetteer1945"].items()},
                               "syria-gazetteer-1945", "ورد الموضع في دليل أسماء أماكن سوريا", 1945)
@@ -817,6 +861,9 @@ def main():
     add_national_gazetteer_profiles(localities, gazetteer_profiles)
     displacement_references = json.loads((ROOT / "scripts" / "displacement-references.json").read_text(encoding="utf-8"))
     displacement_count = add_displacement_references(localities, displacement_references)
+    resettlement_references = json.loads((ROOT / "scripts" / "euphrates-resettlement.json").read_text(encoding="utf-8"))
+    resettlement_count = add_resettlement_references(localities, resettlement_references)
+    add_settlement_links(localities, editorial["settlementLinks"])
     all_rows = admin + localities
     all_keys = {row["id"] for row in all_rows}
     assert len(all_keys) == len(all_rows)
@@ -854,6 +901,7 @@ def main():
         "syriacNameReferenceCount": len(syriac_name_references),
         "nationalGazetteerCount": len({reference for volume in national_gazetteer.values() for reference in volume}),
         "displacementStudyCount": displacement_count,
+        "euphratesResettlementCount": resettlement_count,
         "afrinReferenceCount": afrin_reference_count,
         "afrinAddedCount": len(afrin_references["settlements"]),
         "missingArabic": sum(not row.get("ar") for row in localities),

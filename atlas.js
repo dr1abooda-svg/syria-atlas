@@ -155,11 +155,12 @@ function selectPlace(row, scroll = false) {
   for (const button of get('results').querySelectorAll('button[aria-current]')) button.removeAttribute('aria-current');
   const index = state.matches.indexOf(row) - state.page * pageSize;
   if (index >= 0) get('results').children[index]?.firstElementChild?.setAttribute('aria-current', 'true');
+  selectedPin?.remove();
   if (!map || !hasPoint(row)) {
+    get('map-selection').hidden = true;
     openDetails(row);
     return;
   }
-  selectedPin?.remove();
   const position = [row.lat, row.lon];
   const zoom = {governorate: 8, district: 9, subdistrict: 10}[row.type] || 11;
   if (scroll) {
@@ -170,6 +171,7 @@ function selectPlace(row, scroll = false) {
   const selection = get('map-selection');
   selection.replaceChildren(summaryCard(row));
   selection.hidden = false;
+  if (get('place-dialog').open) openDetails(row);
 }
 
 function openDetails(row) {
@@ -220,6 +222,20 @@ function openDetails(row) {
       summary.append(document.createTextNode(' '), link);
     }
     pane.append(element('h3', 'نبذة'), summary);
+  }
+  if (row.relatedPlaces?.length) {
+    const links = element('ul', undefined, 'related-places');
+    for (const {id, label} of row.relatedPlaces) {
+      const target = byId.get(id);
+      if (!target) continue;
+      const item = element('li');
+      const button = element('button', name(target));
+      button.type = 'button';
+      button.addEventListener('click', () => selectPlace(target, true));
+      item.append(button, element('span', label, 'place-path'));
+      links.append(item);
+    }
+    if (links.childElementCount) pane.append(element('h3', 'مواضع مرتبطة'), links);
   }
   if (row.administrativeHistory?.length) {
     const history = element('ul');
@@ -325,7 +341,13 @@ function openDetails(row) {
     pane.append(reference);
   }
   get('place-close').textContent = map && hasPoint(row) ? 'العودة إلى الخريطة' : 'إغلاق البطاقة';
-  if (!dialog.open) dialog.showModal();
+  if (dialog.open) {
+    title.tabIndex = -1;
+    title.focus({preventScroll: true});
+    dialog.scrollTop = 0;
+  } else {
+    dialog.showModal();
+  }
 }
 
 function renderPlaces() {
@@ -576,6 +598,9 @@ function renderCoverage() {
   }
   if (metadata.displacementStudyCount) {
     extras.push(`تحيل ${number.format(metadata.displacementStudyCount)} بطاقة إلى دراسة ميدانية عن النزوح واللجوء بين ٢٠١١ و٢٠٢٣، بعد مطابقة اسم المكان وناحيته.`);
+  }
+  if (metadata.euphratesResettlementCount) {
+    extras.push(`تحيل ${number.format(metadata.euphratesResettlementCount)} بطاقة في الحسكة إلى ملحق يوثّق تخصيص أراضٍ لأسر تضرّرت من غمر أراضيها في وادي الفرات.`);
   }
   if (metadata.afrinReferenceCount) {
     extras.push(`تحيل ${number.format(metadata.afrinReferenceCount)} بطاقة إلى سجلاتها في فهرس قرى عفرين، بينها ${number.format(metadata.afrinAddedCount)} تجمعًا أُضيف بعد مقابلة الفهرس مع OpenStreetMap.`);

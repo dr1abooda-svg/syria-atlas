@@ -97,6 +97,8 @@ dialog::backdrop{background:#0b2532bb}
 .place-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.75rem;margin:1rem 0}
 .place-facts div{border-block-start:1px solid var(--line);padding-block:.45rem}
 .place-facts dt{font-weight:700}
+.related-places li{margin-block:.45rem}
+.related-places .place-path{margin-inline-start:.55rem}
 @media(max-width:62rem){.hero-layout{grid-template-columns:minmax(13rem,1fr) minmax(0,1.8fr)}}
 @media(max-width:49rem){.hero-layout,.directory-layout{grid-template-columns:1fr}.hero{padding-block:1.4rem}.hero h1{margin-bottom:.5rem}.hero-copy p{max-width:50ch}.search{margin:.8rem 0}.facts{max-width:37rem}.directory-summary{order:-1}}
 @media(max-width:32rem){.wrap{width:calc(100% - 1.35rem)}.filters{grid-template-columns:1fr 1fr}.mast-inner{padding-block:.55rem;gap:.2rem .65rem}.mast nav{font-size:.8rem}.section-title{align-items:start}.directory-summary{order:0}#map{height:22rem}#map-selection{position:relative;right:auto;bottom:auto;width:100%;border-radius:0;border:0;border-block-start:1px solid var(--line);box-shadow:none}}

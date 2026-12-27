@@ -31,8 +31,20 @@
   },
   "historicalDuplicates": {
     "sy-quneitra-quneitra-masaada-kufayrah": "historic-geonames-169448",
-    "sy-quneitra-quneitra-masaada-ad-darbashiyah": "historic-geonames-1764"
+    "sy-quneitra-quneitra-masaada-ad-darbashiyah": "historic-geonames-1764",
+    "historic-geonames-165897": "historical-qawas-flooded"
   },
+  "settlementLinks": [
+    ["historical-qawas-flooded", "C1934"],
+    ["historic-geonames-170165", "C1888"],
+    ["historic-geonames-170226", "C5944"],
+    ["historic-geonames-170680", "C5939"],
+    ["historic-geonames-13413979", "C1933"],
+    ["historic-geonames-163859", "C5708"],
+    ["historic-geonames-6884", "C5981"],
+    ["historical-dibsi-faraj", "C5931"],
+    ["historic-geonames-166634", "C5977"]
+  ],
   "censusReviewedNames": {
     "N0141": "السريان", "N0155": "اقيول", "N0159": "قارلق", "N0180": "صاجليخان", "N0442": "المينا",
     "C3952": "كفريا معرتمصرين", "C6252": "اشهيب الشمالي", "C6567": "حوايس بن هديب",
@@ -454,6 +466,22 @@
       "summary": "تقع غزالة شرقية قرب الضفة اليمنى لبحيرة الأسد، شمالي طريق حلب–الرقة. يذكر المعجم الجغرافي أن سكان القرية الأصلية استقروا في هذا الموضع بعد الغمر، ويصف بئرًا ومغاور قديمة في المنطقة المحيطة بالموقع الجديد.",
       "sources": ["national-gazetteer-4"]
     },
+    "C5931": {
+      "summary": "تقع دبسي فرج الحالية في ناحية المنصورة جنوبي بحيرة الفرات. يحمل التجمع اسم دبسي فرج التاريخية، التي غمرت مياه السد موضعها قرب ضفة الفرات القديمة بعد حفريات الإنقاذ في سبعينيات القرن العشرين.",
+      "sources": ["dibsi-harvard", "dibsi-kelsey"]
+    },
+    "C5965": {
+      "summary": "تقع الجرنية عند أقدام تل الجرنية، ويمر جنوبيها وادٍ يصب غربًا في بحيرة الفرات. توسّعت في سبعينيات القرن العشرين بعد وصول سكان من قرى الغمر. وذكر المعجم أنها تولّت وظيفة مركز الناحية التي كانت لمريبط قبل غمرها.",
+      "sources": ["national-gazetteer-2"]
+    },
+    "C5977": {
+      "summary": "تقع الحمرة على السفح الغربي لتل الحمرة جنوب الجرنية. يذكر المعجم الجغرافي أن عمرانها الحديث يعود إلى سبعينيات القرن العشرين، بعد غمر قرية مريبط بمياه بحيرة الفرات.",
+      "sources": ["national-gazetteer-3"]
+    },
+    "C5981": {
+      "summary": "تقع جعبر شرقي على مرتفع في الضفة اليسرى لبحيرة الفرات شرق قلعة جعبر. يصف المعجم الجغرافي نشأة عمران التجمع الحديث بعد غمر قريته الأصلية، ويذكر أنه تألّف عند التوثيق من مجموعتين سكنيتين يفصل بينهما منخفض.",
+      "sources": ["national-gazetteer-2"]
+    },
     "C5939": {
       "summary": "تقع دبسي عفنان في ناحية المنصورة بمحافظة الرقة. يوثّق المعجم الجغرافي انتقال قسم من سكان دبسي عفنان القديمة إلى مزرعة الغجر القريبة بعد الغمر، ويذكر الصلة بين شبكة مياه المزرعة وشبكة التجمع الحديث.",
       "sources": ["national-gazetteer-4"]
@@ -493,6 +521,117 @@
       "summary": "الموضع القديم لدبسي عفنان على الفرات. يذكر المعجم الجغرافي غمر القرية الأصلية بمياه بحيرة الأسد وانتقال قسم من سكانها إلى مزرعة الغجر في بادية الرصافة.",
       "historyStatus": ["submerged"],
       "sources": ["national-gazetteer-4"]
+    },
+    "historic-geonames-6884": {
+      "ar": "جعبر القديمة", "aliases": ["جعبر", "جعبار"], "approximateCoordinates": true,
+      "summary": "موضع القرية الأصلية قرب قلعة جعبر، التي يذكر المعجم الجغرافي أنها غُمرت بعد إقامة سد الفرات. يحدّد دليل الأسماء نقطةً تقريبية باسم جعبر القديمة قرب القلعة. وتعرض بطاقة جعبر شرقي عمران القرية الذي أعقب الغمر.",
+      "historyStatus": ["submerged"], "sources": ["national-gazetteer-2", "syria-admin-1952"]
+    },
+    "historic-geonames-6885": {
+      "ar": "عايد صغيرة القديمة", "aliases": ["عائد صغير", "عايد صغيرة"], "approximateCoordinates": true,
+      "summary": "وردت قرية عائد صغير في سجلّ عام ١٩٥٢ ضمن ناحية مريبط. ويقع موضعها المسجّل في دليل الأسماء غربي سد الطبقة داخل نطاق بحيرة الفرات.",
+      "historyStatus": ["submerged"]
+    },
+    "historic-geonames-6905": {
+      "ar": "ردّة الكبيرة القديمة", "aliases": ["ردة كبير", "ردة الكبيرة"], "approximateCoordinates": true,
+      "summary": "تجمع قديم على جانب الفرات في ناحية مسكنة. يظهر باسم ردّة كبير في سجلّ ١٩٥٢ وعلى خريطة الرصافة السابقة للسد، وموضعه التقريبي ضمن بحيرة الفرات.",
+      "historyStatus": ["submerged"], "sources": ["euphrates-historic-map-south", "euphrates-survey"]
+    },
+    "historic-geonames-6906": {
+      "ar": "حردانة القديمة", "aliases": ["حردانة"], "approximateCoordinates": true,
+      "summary": "مزرعة قديمة أدرجها سجل عام ١٩٥٢ ضمن توابع ردّة الكبيرة في ناحية مسكنة. يقع موضعها المسجل في دليل الأسماء اليوم داخل نطاق بحيرة الفرات.",
+      "historyStatus": ["submerged"]
+    },
+    "historic-geonames-9045": {
+      "ar": "حويجة أبو حسن القديمة", "aliases": ["حويجة أبو حسن", "حويجة حسن البو حسن"], "approximateCoordinates": true,
+      "summary": "قرية فراتية وردت في سجلّ مسكنة باسم حويجة حسن البو حسن. تقع نقطة تجمعها السابق في دليل الأسماء داخل نطاق بحيرة الفرات.",
+      "historyStatus": ["submerged"]
+    },
+    "historic-geonames-162676": {
+      "ar": "وردة القديمة", "aliases": ["وردة"], "approximateCoordinates": true,
+      "summary": "قرية سابقة في ناحية مسكنة يظهر اسمها في سجلّ ١٩٥٢ وعلى خريطة جرابلس باسم أُوردة. تقع نقطة الموضع القديمة داخل نطاق مياه بحيرة الفرات.",
+      "historyStatus": ["submerged"], "sources": ["euphrates-historic-map-north"]
+    },
+    "historic-geonames-165692": {
+      "ar": "الكرين القديمة", "aliases": ["الكرين", "قرين"], "approximateCoordinates": true,
+      "summary": "أدرج سجلّ ١٩٥٢ قرية الكرين ضمن ناحية مريبط. ويذكر مسح حوض الفرات موضع الكرين القديم، ويسجّل دليل الأسماء هذا الموضع داخل نطاق البحيرة تحت اسم «قرين».",
+      "events": [{"label": "ورد الكرين في المسح الأثري لحوض الفرات", "source": "euphrates-survey", "url": "https://isac-assets.s3.amazonaws.com/isac-publications/OIP124.pdf#page=312", "documentPage": 312}],
+      "historyStatus": ["submerged"], "sources": ["euphrates-survey"]
+    },
+    "historic-geonames-166634": {
+      "ar": "قرية مريبط القديمة", "aliases": ["مريبط", "مريبة", "المريبط القديمة"], "approximateCoordinates": true,
+      "summary": "قرية على الفرات كانت مركز ناحية مريبط في قضاء الرقة وفق سجل عام ١٩٥٢. ويذكر المعجم الجغرافي غمر القرية، وانتقال وظيفة مركز الناحية إلى الجرنية. يشير الموقع المعروض إلى نقطة القرية في دليل الأسماء.",
+      "historyStatus": ["submerged"], "sources": ["national-gazetteer-2", "euphrates-historic-map-north"]
+    },
+    "historic-geonames-167387": {
+      "ar": "ملّاح القديمة", "aliases": ["ملاح"], "approximateCoordinates": true,
+      "summary": "قرية سابقة أوردها سجلّ ١٩٥٢ في ناحية مسكنة، مع مزارع تابعة لها. يقع الموضع التاريخي المسجّل في دليل الأسماء ضمن بحيرة الفرات قرب موضع مريبط القديم.",
+      "historyStatus": ["submerged"]
+    },
+    "historic-geonames-169291": {
+      "ar": "الجديد القديمة", "aliases": ["الجديد"], "approximateCoordinates": true,
+      "summary": "تجمع سابق ورد باسم الجديد في ناحية مريبط عام ١٩٥٢. تقع الإحداثيات التي يسجلها دليل الأسماء لهذا الموضع داخل نطاق بحيرة الفرات.",
+      "historyStatus": ["submerged"]
+    },
+    "historic-geonames-169419": {
+      "ar": "حويش القديمة", "aliases": ["حويش"], "approximateCoordinates": true,
+      "summary": "تجمّع فراتي سابق سجّله دليل عام ١٩٥٢ في ناحية مريبط. يرد قرب منعطف النهر في خريطة جرابلس القديمة وفي مسح مواقع حوض الفرات. يقع موضعه التقريبي ضمن البحيرة.",
+      "historyStatus": ["submerged"], "sources": ["euphrates-historic-map-north", "euphrates-survey"]
+    },
+    "historic-geonames-169753": {
+      "ar": "حويجة إسحق القديمة", "aliases": ["حويجة إسحق", "حويجة إسحاق"], "approximateCoordinates": true,
+      "summary": "تجمع سابق على الفرات أدرجه سجلّ ١٩٥٢ ضمن ناحية مسكنة مع مزارع تابعة له. يحدد دليل الأسماء نقطةً تقريبية للتجمع داخل نطاق بحيرة الفرات.",
+      "historyStatus": ["submerged"]
+    },
+    "historic-geonames-169766": {
+      "ar": "حوائج صغير القديمة", "aliases": ["حوائج صغير", "حوايج صغير"], "approximateCoordinates": true,
+      "summary": "قرية سابقة سجّلتها مديرية الإحصاء في ناحية مريبط. تقع نقطة القرية القديمة في دليل الأسماء داخل نطاق بحيرة الفرات، شمال شرقي موضع حوائج كبير.",
+      "historyStatus": ["submerged"]
+    },
+    "historic-geonames-169767": {
+      "ar": "حوائج كبير القديمة", "aliases": ["حوائج كبير", "حوايج كبير", "الحوائج الكبيرة"], "approximateCoordinates": true,
+      "summary": "تجمّع فراتي كان يتبع ناحية مريبط. يوثّق المعجم الجغرافي غمر القرية الأصلية بمياه البحيرة وانتقال قسم من أهلها إلى مزرعة أبو جدي القريبة من الجرنية.",
+      "historyStatus": ["submerged"], "sources": ["national-gazetteer-2"]
+    },
+    "historic-geonames-171992": {
+      "ar": "بابيري تحتاني القديمة", "aliases": ["بابيري تحتا", "بابيري تحتاني"], "approximateCoordinates": true,
+      "summary": "قرية سابقة في ناحية مسكنة، وردت في سجلّ ١٩٥٢ إلى جانب بابيري فوقاني. تُظهرها خريطة جرابلس على الجانب الغربي من مجرى الفرات القديم، في منطقة تغطيها البحيرة حاليًا.",
+      "historyStatus": ["submerged"], "sources": ["euphrates-historic-map-north"]
+    },
+    "historic-geonames-171993": {
+      "ar": "بابيري فوقاني القديمة", "aliases": ["بابيري فوقا", "بابيري فوقاني"], "approximateCoordinates": true,
+      "summary": "تجمّع سابق في ناحية مسكنة إلى الشمال الغربي من بابيري تحتاني، ظاهر في خريطة جرابلس قبل السد. تقع النقطة التقريبية في نطاق بحيرة الفرات.",
+      "historyStatus": ["submerged"], "sources": ["euphrates-historic-map-north"]
+    },
+    "historic-geonames-172474": {
+      "ar": "سمومة القديمة", "aliases": ["سمومة", "سمونة"], "approximateCoordinates": true,
+      "summary": "وردت القرية في سجلّ ناحية مسكنة باسم سمومة، وتظهر على خريطة الرصافة قرب الفرات جنوب مسكنة. تقع نقطة الموقع المسجلة في دليل الأسماء ضمن نطاق البحيرة.",
+      "historyStatus": ["submerged"], "sources": ["euphrates-historic-map-south"]
+    },
+    "historic-geonames-172486": {
+      "ar": "سلام عليك القديمة", "aliases": ["سلام عليك"], "approximateCoordinates": true,
+      "summary": "تجمع سابق في ناحية مريبط وفق سجلّ عام ١٩٥٢، مع مزارع تابعة له. تقع نقطته في دليل الأسماء داخل بحيرة الفرات شرقي مسكنة القديمة.",
+      "historyStatus": ["submerged"]
+    },
+    "historic-geonames-172500": {
+      "ar": "الصفرة القديمة", "aliases": ["الصفرة"], "approximateCoordinates": true,
+      "summary": "تجمّع سابق ورد بهذا الاسم في ناحية مريبط. يقع موضعه المسجّل في دليل الأسماء ضمن مياه بحيرة الفرات، ويختلف موضعه عن تجمع الصفرة الحالي في ناحية الجرنية.",
+      "historyStatus": ["submerged"]
+    },
+    "historic-geonames-173278": {
+      "ar": "الواسطة القديمة", "aliases": ["الواسطة"], "approximateCoordinates": true,
+      "summary": "أدرج دليل ١٩٥٢ الواسطة ضمن قرى ناحية مريبط. وتقع نقطتها في دليل الأسماء داخل نطاق بحيرة الفرات، جنوب غربي تجمع الواسطة الحالي.",
+      "historyStatus": ["submerged"]
+    },
+    "historic-geonames-173807": {
+      "ar": "الحسرة القديمة", "aliases": ["الحسرة", "حسرة"], "approximateCoordinates": true,
+      "summary": "تجمّع سابق سجّلته مديرية الإحصاء في ناحية مسكنة. يظهر في خريطة جرابلس السابقة لسد الفرات باسم الحسرة. تقع النقطة التقريبية في دليل الأسماء داخل نطاق البحيرة.",
+      "historyStatus": ["submerged"], "sources": ["euphrates-historic-map-north"]
+    },
+    "historic-geonames-174310": {
+      "ar": "أبو زريجية القديمة", "aliases": ["أبو زريجية"], "approximateCoordinates": true,
+      "summary": "وردت أبو زريجية في سجلّ عام ١٩٥٢ ضمن ناحية مريبط، وكان بئر حردان من توابعها. يقع الموضع المسجّل في دليل الأسماء داخل نطاق بحيرة الفرات.",
+      "historyStatus": ["submerged"]
     },
     "historic-geonames-8347090": {
       "ar": "غزالة غربية القديمة", "approximateCoordinates": true,
@@ -1083,11 +1222,13 @@
       "sources": ["national-gazetteer-5", "great-karatin-archaeology"]
     },
     {
-      "id": "historical-qawas-flooded", "ar": "قواص القديمة", "en": "Old Qawas",
+      "id": "historical-qawas-flooded", "ar": "قواص القديمة", "en": "Old Qawas", "aliases": ["قواس", "Qaouâs"],
       "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-manbij", "n": "sy-aleppo-manbij-maskana",
+      "lat": 36.10969, "lon": 38.05975, "approximateCoordinates": true,
       "summary": "كانت قواص القديمة على الضفة اليمنى للفرات. وفق المعجم الجغرافي، غمرتها بحيرة الأسد عام ١٩٧٣ ثم أعيد بناء القرية إلى الغرب من موضعها السابق.",
-      "historicalNote": "موضع القرية السابقة موثّق نصيًا. إحداثياتها الدقيقة قيد التحقق.",
-      "historyStatus": ["submerged"], "sources": ["national-gazetteer-4"]
+      "historicalNote": "تُظهر النقطة الموضع التقريبي لقرية قواص قبل الغمر، بالاستناد إلى دليل الأسماء الجغرافية ووصف المعجم.",
+      "referenceUrl": "https://www.geonames.org/165897/",
+      "historyStatus": ["submerged"], "sources": ["national-gazetteer-4", "geonames-sy"]
     },
     {
       "id": "historical-buhaytsa-flooded", "ar": "البحيصة القديمة", "en": "Old Al-Buhaytsa",
@@ -1143,11 +1284,41 @@
     {
       "id": "historical-tell-mureybet", "ar": "تل المريبط", "en": "Tell Mureybet", "aliases": ["المريبط", "مريبط"],
       "type": "historical", "g": "sy-raqqa", "d": "sy-raqqa-al-thawrah", "n": "sy-raqqa-al-thawrah-jurneyyeh",
+      "lat": 36.068333, "lon": 38.090556, "approximateCoordinates": true,
       "summary": "موضع قرية مبكرة من العصر الحجري الحديث في وادي الفرات. درس المنقّبون طبقاتها ومساكنها وبقايا حيواناتها قبل أن يغمر خزان سد الفرات الموقع.",
       "habitation": "غُمر موقع المستوطنة الأثرية بعد إنشاء سد الفرات.",
-      "historicalNote": "أُجّل تثبيت نقطة التل على الخريطة إلى حين تسوية اختلاف الإحداثيات المنشورة.",
+      "historicalNote": "تستند الإحداثيات التقريبية إلى الموضع الذي نشره الباحث بيير دوكوس نقلًا عن المنقّب موريتس فان لون.",
       "historyStatus": ["submerged"],
-      "sources": ["mureybet-harvard", "mureybet-animal-remains", "mureybet-getty", "mureybet-exoriente"]
+      "sources": ["mureybet-van-loon-position", "mureybet-harvard", "mureybet-animal-remains", "mureybet-getty", "mureybet-exoriente"]
+    },
+    {
+      "id": "historical-dibsi-faraj", "ar": "دبسي فرج القديمة", "en": "Old Dibsi Faraj", "aliases": ["دبسي فرج", "أتيس", "قيصرية الجديدة", "قصرين الفرات"],
+      "type": "historical", "g": "sy-raqqa",
+      "lat": 35.915278, "lon": 38.245, "approximateCoordinates": true,
+      "summary": "تجمّع قديم على الضفة اليمنى للفرات. كشفت حفريات الإنقاذ بين عامي ١٩٧٢ و١٩٧٤ عن تحصينات وآثار من العهدين الروماني والبيزنطي قبل غمر الموقع. ويربط تقرير الحفريات الموقع بأسماء أتيس وقيصرية الجديدة وقصرين في فترات مختلفة.",
+      "historicalNote": "تستند نقطة الموقع التقريبية إلى الإحداثيات المنشورة في تقرير مشروع الحفريات.",
+      "historyStatus": ["submerged"], "sources": ["dibsi-harvard", "dibsi-kelsey", "euphrates-survey"]
+    },
+    {
+      "id": "historical-tell-fray", "ar": "تل الفرّي", "en": "Tell Fray", "aliases": ["تل الفري", "تل فري"],
+      "type": "historical", "g": "sy-raqqa",
+      "lat": 35.9029, "lon": 38.3835, "approximateCoordinates": true,
+      "summary": "تل أثري على الفرات قرب موقع سد الطبقة. كشفت فيه حفريات إنقاذ عن بقايا استيطان من العصر البرونزي المتأخر، ثم غمرت مياه الخزان موضعه.",
+      "historyStatus": ["submerged"], "sources": ["euphrates-rescue-excavations", "tell-fray-location", "euphrates-sites-map"]
+    },
+    {
+      "id": "historical-tell-selenkahiye", "ar": "تل سلنقاهية", "en": "Tell Selenkahiye", "aliases": ["سلنقاهية", "سلنقايه"],
+      "type": "historical", "g": "sy-aleppo",
+      "lat": 36.097461, "lon": 38.035953, "approximateCoordinates": true,
+      "summary": "تجمّع أثري من العصر البرونزي القديم في وادي الفرات. كشفت الحفريات عن مبانٍ وبقايا نباتية أتاحت دراسة الزراعة والغذاء. وغمرت مياه بحيرة الأسد موقعه.",
+      "historyStatus": ["submerged"], "sources": ["tell-selenkahiye-study", "tell-selenkahiye-location", "euphrates-sites-map"]
+    },
+    {
+      "id": "historical-tell-anab-al-safina", "ar": "تل عناب السفينة", "en": "Tell Anab al-Safina", "aliases": ["عناب السفينة"],
+      "type": "historical", "g": "sy-raqqa",
+      "summary": "تل على الضفة اليسرى للفرات قرب تل العبد. كشفت الحفريات عن مدافن رومانية ظلّت مستخدمة في العهد البيزنطي. وتذكر المصادر غمر موقعه بمياه بحيرة الأسد.",
+      "historicalNote": "تصِف المراجع موضع التل بالنسبة إلى مواقع مجاورة. لا تزال إحداثياته الدقيقة قيد التحقق.",
+      "historyStatus": ["submerged"], "sources": ["euphrates-rescue-excavations", "tell-anab-al-safina", "euphrates-sites-map"]
     },
     {
       "id": "historical-jerf-al-ahmar", "ar": "جرف الأحمر", "en": "Jerf el Ahmar", "aliases": ["الجرف الأحمر"],

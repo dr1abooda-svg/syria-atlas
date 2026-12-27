@@ -1557,6 +1557,12 @@
     "places": {
       "C1918": {
         "name": "تل توتون"
+      },
+      "historic-geonames-171992": {
+        "name": "بابيري تحتاني"
+      },
+      "historic-geonames-171993": {
+        "name": "بابيري فوقاني"
       }
     }
   },
@@ -1571,6 +1577,18 @@
       },
       "C1839": {
         "name": "جب ماضي"
+      },
+      "historic-geonames-169753": {
+        "name": "حويجة اسحق"
+      },
+      "historic-geonames-173807": {
+        "name": "حسره"
+      },
+      "historic-geonames-170165": {
+        "name": "حبوبة صغيرة"
+      },
+      "historic-geonames-170166": {
+        "name": "حبوبة كبيرة"
       }
     }
   },
@@ -1582,6 +1600,16 @@
     "places": {
       "C1890": {
         "name": "خربة سلامة"
+      },
+      "historic-geonames-9045": {
+        "name": "حويجة حسن البو حسن"
+      },
+      "historic-geonames-6905": {
+        "name": "ردة كبير"
+      },
+      "historic-geonames-6906": {
+        "name": "الحردانة",
+        "parent": "ردة كبير"
       }
     }
   },
@@ -1593,6 +1621,29 @@
     "places": {
       "C1891": {
         "name": "تل حسان"
+      },
+      "historic-geonames-172474": {
+        "name": "سمومة"
+      }
+    }
+  },
+  {
+    "documentPage": 239,
+    "governorate": "حلب",
+    "district": "منبج",
+    "subdistrict": "مسكنة",
+    "places": {
+      "historical-qawas-flooded": {
+        "name": "قواص"
+      },
+      "historic-geonames-167387": {
+        "name": "ملاح"
+      },
+      "historic-geonames-13413979": {
+        "name": "مسكنة"
+      },
+      "historic-geonames-162676": {
+        "name": "وردة"
       }
     }
   },
@@ -1699,6 +1750,66 @@
     "places": {
       "C7067": {
         "name": "ام غوير"
+      }
+    }
+  },
+  {
+    "documentPage": 255,
+    "governorate": "الفرات",
+    "district": "الرقة",
+    "subdistrict": "مريبط",
+    "places": {
+      "historic-geonames-166634": {
+        "name": "مريبط",
+        "role": "مركز الناحية"
+      },
+      "historic-geonames-174310": {
+        "name": "ابو زريجية"
+      },
+      "historic-geonames-169291": {
+        "name": "الجديد"
+      },
+      "historic-geonames-169766": {
+        "name": "حوائج صغير"
+      },
+      "historic-geonames-169767": {
+        "name": "حوائج كبير"
+      },
+      "historic-geonames-169419": {
+        "name": "حويش"
+      },
+      "historic-geonames-170680": {
+        "name": "دبسي عفنان"
+      },
+      "historical-dibsi-faraj": {
+        "name": "دبسي فرج"
+      },
+      "historic-geonames-172486": {
+        "name": "سلام عليك"
+      },
+      "historic-geonames-6884": {
+        "name": "جعبر",
+        "parent": "سلام عليك"
+      },
+      "historic-geonames-172500": {
+        "name": "الصفرة"
+      }
+    }
+  },
+  {
+    "documentPage": 256,
+    "governorate": "الفرات",
+    "district": "الرقة",
+    "subdistrict": "مريبط",
+    "places": {
+      "historic-geonames-6885": {
+        "name": "عائد صغير"
+      },
+      "historic-geonames-165692": {
+        "name": "الكرين"
+      },
+      "historic-geonames-173278": {
+        "name": "الواسطة"
       }
     }
   },
