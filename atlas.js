@@ -491,7 +491,7 @@ function renderCoverage() {
   get('place-count').textContent = number.format(metadata.count);
   const table = element('table', undefined, 'coverage-table');
   const head = table.createTHead().insertRow();
-  for (const label of ['المحافظة', 'جغرافية', 'منها خرائطية', 'تاريخية', 'بلا اسم عربي']) {
+  for (const label of ['المحافظة', 'جغرافية', 'منها خرائطية', 'منها بنبذة', 'تاريخية', 'بلا اسم عربي']) {
     const header = element('th', label);
     header.scope = 'col';
     head.append(header);
@@ -502,7 +502,7 @@ function renderCoverage() {
     const header = element('th', row.name);
     header.scope = 'row';
     tr.append(header);
-    for (const count of [row.count, row.mapped, row.historical, row.missingArabic]) {
+    for (const count of [row.count, row.mapped, row.profiles, row.historical, row.missingArabic]) {
       tr.insertCell().textContent = number.format(count ?? 0);
     }
   }
@@ -512,6 +512,9 @@ function renderCoverage() {
     `القرى والمواضع التاريخية الموثّقة: ${number.format(metadata.historicalCount)}.`,
     `السجلات التي لم تُثبت لها تسمية عربية في بيانات الإصدار: ${number.format(metadata.missingArabic)}.`
   ];
+  if (metadata.profileCount) {
+    extras.push(`تتضمّن ${number.format(metadata.profileCount)} بطاقة من السجلات الجغرافية نبذة موثّقة عن المكان. وتظل الأرقام والمراجع المتاحة قابلة للقراءة في بقية البطاقات.`);
+  }
   if (metadata.reviewedOn) {
     const date = new Intl.DateTimeFormat('ar-SY-u-ca-gregory-nu-arab', {dateStyle: 'long', timeZone: 'UTC'});
     extras.unshift(`آخر مراجعة للدليل في ${date.format(new Date(metadata.reviewedOn))}.`);
