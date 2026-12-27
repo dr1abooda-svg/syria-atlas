@@ -64,6 +64,9 @@ LINKS = {
     "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
     "golan-encyclopedia": ["الموسوعة العربية، الجولان السوري المحتل", "https://arabica.dohainstitute.org/Pages/the-occupied-syrian-golan.aspx"],
     "golan-village-history": ["دراسة مستوطنات الجولان في أواخر العهد العثماني، وفيها الصرمان والمدارية", "https://ngsba.org/wp-content/uploads/2025/01/Excavations-at-Naaran-and-Farj_978-0-87820-241-6.pdf#page=53"],
+    "naaran-excavations": ["كيت رافائيل، أعمال التنقيب في نعران وأطوار عمرانها", "https://ngsba.org/wp-content/uploads/2025/01/Excavations-at-Naaran-and-Farj_978-0-87820-241-6.pdf#page=90"],
+    "ain-fit-cultural-map": ["اتجاهات، دراسة الموارد الثقافية والذاكرة المحلية لعين فيت", "https://ettijahat.org/uploads/research_booklet_1st_edition__ar_.pdf#page=12"],
+    "deir-sras-testimony": ["عنب بلدي، شهادة أحد أهالي دير سراس عن تهجير القرية", "https://www.enabbaladi.net/808604/"],
     "marsad-buffer-settlements": ["المرصد، التجمعات السكنية في المنطقة العازلة، موقع القحطانية", "https://golan-marsad.org/wp-content/uploads/2025/10/The-Israeli-Occupation-The-residential-communities-in-the-buffer-zone.pdf#page=3"],
     "ayn-al-arab-history": ["بي بي سي عربي، بدايات التجمّع ومحطة سكة الحديد في كوباني / عين العرب", "https://www.bbc.com/arabic/articles/c8j9pj0xjkdo"],
     "golan-settlements": ["الموسوعة العربية، الجولان", "https://arab-ency.com.sy/details/9925"],
@@ -720,6 +723,21 @@ def add_gazetteer_attestations(rows, pages_by_place, source, label, year=None, p
         row["sources"] = list(dict.fromkeys([*row.get("sources", []), source]))
 
 
+def add_national_gazetteer_profiles(rows, profiles):
+    by_reference = {row.get("code") or row["id"]: row for row in rows}
+    for reference, (volume, page, summary) in profiles.items():
+        row = by_reference[reference]
+        if row.get("summary"):
+            raise ValueError(f"National gazetteer profile would replace an existing profile: {reference}")
+        source = f"national-gazetteer-{volume}"
+        event = next((event for event in row.get("events", [])
+                      if event["source"] == source and event.get("documentPage") == page), None)
+        if event is None:
+            raise ValueError(f"Missing national gazetteer citation for {reference} at {volume}/{page}")
+        row["summary"] = summary
+        row["summaryReference"] = {"source": source, "url": event["url"]}
+
+
 def add_displacement_references(rows, pages):
     by_code = {row["code"]: row for row in rows if row.get("code")}
     source = "ezks-displacement"
@@ -795,6 +813,8 @@ def main():
         add_gazetteer_attestations(localities, references, f"national-gazetteer-{volume}",
                                   f"ورد الموضع في المعجم الجغرافي السوري، المجلد {NATIONAL_GAZETTEER_VOLUMES[volume]}",
                                   page_path="/page/n{leaf}/mode/1up")
+    gazetteer_profiles = json.loads((ROOT / "scripts" / "national-gazetteer-profiles.json").read_text(encoding="utf-8"))
+    add_national_gazetteer_profiles(localities, gazetteer_profiles)
     displacement_references = json.loads((ROOT / "scripts" / "displacement-references.json").read_text(encoding="utf-8"))
     displacement_count = add_displacement_references(localities, displacement_references)
     all_rows = admin + localities

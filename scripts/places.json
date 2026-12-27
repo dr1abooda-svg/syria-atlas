@@ -72,13 +72,33 @@
     "historic-geonames-1764": {"page": 8, "population": 154, "edition": "ar"},
     "historic-geonames-165110": {"page": 14, "population": 238, "edition": "ar"},
     "historic-geonames-174524": {"page": 4, "population": 349},
+    "historic-geonames-173227": {"page": 4, "population": 438, "populationNote": "تقدير كتيّب المرصد لأحمدية المعروفة أيضًا بالعامودية. ويورد الكتيّب تقديرًا آخر قدره ٤٥٧ نسمة"},
+    "historic-geonames-172938": {"page": 4, "population": 337},
     "historic-geonames-171947": {"page": 4, "population": 390},
     "historic-geonames-8663512": {"page": 5, "population": 520},
+    "historic-geonames-174228": {"page": 8, "edition": "ar"},
+    "historic-geonames-168726": {"page": 5, "population": 504},
+    "historic-geonames-173682": {"page": 5, "population": 578, "populationNote": "تقدير كتيّب المرصد. ويورد الكتيّب تقديرًا آخر قدره ٣٩٥ نسمة"},
     "historic-geonames-173898": {"page": 5, "population": 224},
     "historic-geonames-8450067": {"page": 5, "population": 52},
+    "historic-geonames-1727": {"page": 6, "population": 208},
+    "historic-geonames-173544": {"page": 6, "population": 60},
+    "historic-geonames-167325": {"page": 6, "population": 1244, "populationNote": "تقدير كتيّب المرصد. ويورد الكتيّب تقديرًا آخر قدره ١٬١٩١ نسمة"},
+    "historic-geonames-166599": {"page": 6, "population": 911, "populationNote": "تقدير كتيّب المرصد. ويورد الكتيّب تقديرًا آخر قدره ٦١٠ نسمات"},
+    "historic-geonames-173437": {"page": 6, "population": 487},
     "C6296": {"page": 7},
     "historical-qahtaniyya-old": {"page": 7, "population": 301},
+    "historic-geonames-173390": {"page": 7, "population": 544, "populationNote": "تقدير كتيّب المرصد. ويورد الكتيّب تقديرًا آخر قدره ٤٥٥ نسمة"},
+    "historic-geonames-1729": {"page": 7, "population": 652},
+    "historic-geonames-9197169": {"page": 7, "population": 200},
+    "historic-geonames-1744": {"page": 7},
     "historic-geonames-172008": {"page": 8, "population": 250},
+    "historic-geonames-172331": {"page": 8, "population": 253},
+    "historic-geonames-173269": {"page": 8, "population": 713},
+    "historic-geonames-167956": {"page": 8, "population": 367, "populationNote": "تقدير كتيّب المرصد. ويورد الكتيّب تقديرًا آخر قدره ١٥٧ نسمة"},
+    "historic-geonames-173948": {"page": 8, "population": 300, "populationNote": "تقدير كتيّب المرصد. ويورد الكتيّب تقديرًا آخر قدره ٢٤٥ نسمة"},
+    "historic-geonames-170762": {"page": 9, "population": 599},
+    "historic-geonames-170795": {"page": 9, "population": 430},
     "historic-geonames-171012": {"page": 9, "population": 648},
     "historic-geonames-174263": {"page": 9, "population": 200},
     "historic-geonames-1742": {"page": 9, "population": 86},
@@ -86,16 +106,38 @@
     "historic-geonames-173906": {"page": 9, "population": 308},
     "historic-geonames-169085": {"page": 10, "population": 587},
     "historic-geonames-168732": {"page": 10, "population": 859},
+    "historic-geonames-169449": {"page": 10, "population": 400},
+    "historic-geonames-173684": {"page": 10, "population": 248},
+    "historic-geonames-162352": {"page": 10, "population": 360},
+    "historic-geonames-168658": {"page": 10, "population": 856, "populationNote": "تقدير كتيّب المرصد. ويورد الكتيّب تقديرًا آخر قدره ٨٢٨ نسمة"},
     "historic-geonames-167758": {"page": 11, "population": 202},
+    "historic-geonames-167893": {"page": 11, "population": 573},
+    "historic-geonames-8430026": {"page": 11},
+    "historic-geonames-1726": {"page": 11, "population": 125},
+    "historic-geonames-173518": {"page": 11, "population": 200},
     "historic-geonames-172937": {"page": 14, "population": 536},
+    "historic-geonames-165957": {"page": 14, "population": 474},
+    "historic-geonames-8359633": {"page": 14, "population": 696},
+    "historic-geonames-165238": {"page": 14},
+    "historic-geonames-8560113": {"page": 14, "population": 90},
     "historic-geonames-1740": {"page": 15, "population": 305},
     "historic-geonames-8200019": {"page": 15, "population": 1637},
+    "historical-suhaita": {"page": 15, "population": 300},
+    "historic-geonames-164650": {"page": 15, "population": 732},
+    "historic-geonames-172479": {"page": 15, "population": 889},
     "historic-geonames-163391": {"page": 16, "population": 959},
     "historic-geonames-1743": {"page": 16, "population": 150},
     "historic-geonames-162590": {"page": 16, "population": 429},
+    "historic-geonames-162659": {"page": 16, "population": 600},
+    "historic-geonames-173239": {"page": 16, "population": 249},
+    "historic-geonames-172190": {"page": 17, "population": 235},
+    "historic-geonames-172187": {"page": 17, "population": 627},
+    "historic-geonames-172140": {"page": 17, "population": 2325},
+    "historic-geonames-173307": {"page": 17, "population": 728},
     "historic-geonames-162724": {"page": 18, "population": 410},
     "historic-geonames-162723": {"page": 18},
-    "historic-geonames-170433": {"page": 18}
+    "historic-geonames-170433": {"page": 18},
+    "historic-geonames-8663516": {"page": 18, "population": 198}
   },
   "administrativeHistory": [
     {
@@ -757,9 +799,51 @@
       "summary": "تقع القحطانية الحالية في ريف القنيطرة قرب سد المنطرة. يحدد توثيق المرصد موضع القرية القديمة على مقربة من التجمع الحالي.",
       "sources": ["marsad-buffer-settlements", "marsad-communities-en"]
     },
+    "historic-geonames-173227": {
+      "aliases": ["الأحمدية (العامودية)", "العامودية"],
+      "summary": "موضع قرية أحمدية المعروفة أيضًا بالعامودية في الجولان. يميّز كتيّب المرصد بينها وبين الأحمدية القريبة من القنيطرة ويورد لها تقديرين مختلفين لعدد السكان عام ١٩٦٧."
+    },
+    "historic-geonames-174228": {
+      "summary": "موضع تجمع الدورة في الجولان قرب الحافة الشمالية الشرقية لبحيرة طبريا. يصفه كتيّب المرصد في نسخته العربية بأنه مزرعة تابعة لقرية سنابر."
+    },
+    "historic-geonames-173544": {
+      "summary": "تقع المجامع على مرتفعات الجولان. يصفها كتيّب المرصد بتجمع من مساكن التفّت حول ساحة، مع مبانٍ إضافية إلى الشمال والشرق من النواة."
+    },
+    "historic-geonames-170762": {
+      "summary": "تقع دير سراس على كتف الوادي الذي يحمل اسمها، بين العليقة شرقًا وجليبينة غربًا. وتوثّق شهادة أحد أهاليها إخلاء القرية قسرًا في أعقاب حرب حزيران ١٩٦٧.",
+      "events": [{"label": "تروي شهادة أحد الأهالي إخلاء القرية قسرًا", "year": 1967, "source": "deir-sras-testimony"}],
+      "sources": ["deir-sras-testimony"]
+    },
+    "historic-geonames-169449": {
+      "ar": "حسينية الشيخ علي",
+      "aliases": ["الحسينية", "حسينية الشيخ علي"],
+      "summary": "موضع تجمع حسينية الشيخ علي في الجولان الغربي بين وادي الأردن والمنحدرات المطلة عليه. يذكر كتيّب المرصد أن عمرانها بلغ نحو ستين منزلًا، ويفرد مدخلًا لتجمع الحسينية الشرقي منفصلًا عنها."
+    },
+    "historic-geonames-166394": {
+      "summary": "تقع نعران في وسط الجولان على الطريق التاريخي بين صفد ودمشق. توثّق حفرياتها عمرانًا بيزنطيًا ومملوكيًا وعثمانيًا، وبيوتًا من المرحلة السورية الحديثة أعيد فيها استخدام أعمدة وحجارة قديمة. بقيت أجزاء من أبنيتها بعد مغادرة الأهالي عام ١٩٦٧.",
+      "events": [{"label": "غادر سكان القرية مع احتلال الجولان. بقيت أجزاء من عمرانها للمسوحات الأثرية اللاحقة", "year": 1967, "source": "naaran-excavations"}],
+      "historyStatus": ["displaced"],
+      "sources": ["naaran-excavations"]
+    },
+    "historic-geonames-172140": {
+      "summary": "تقع عين فيت على السفوح الشمالية الغربية لهضبة الجولان غرب مسعدة. وتربط دراسةٌ لذاكرة أهاليها نشأة القرية الحديثة بينابيع المنطقة. توثّق الدراسة طرق استخدام المياه والمعالم التي بقيت في ذاكرة الأسر بعد نزوحها في ١٩٦٧.",
+      "sources": ["ain-fit-cultural-map"]
+    },
+    "historic-geonames-172479": {
+      "summary": "السلوقية قرية تاريخية في الجولان، شكّل عمرانها مجموعتين سكنيتين في الشمال والجنوب بحسب وصف كتيّب المرصد. يورد الكتيّب تقديرًا للسكان عام ١٩٦٧ وينبّه إلى التفاوت بينه وبين عدد المنازل الوارد في المسح."
+    },
     "historic-geonames-8200019": {
       "summary": "الصرمان قرية شركسية تاريخية في الجولان قرب القنيطرة. أُقرّ لها اسم العدنانية في كانون الأول ١٩٥٢. يصف كتيّب المرصد عمرانها القديم بثلاث مجموعات سكنية، ويوثّق دمارها بعد احتلال الجولان عام ١٩٦٧.",
       "sources": ["golan-village-history"]
+    },
+    "historic-geonames-163859": {
+      "ar": "السويدية الصغيرة القديمة",
+      "aliases": ["سويدية صغيرة القديمة", "السويدية الصغيرة"],
+      "approximateCoordinates": true,
+      "summary": "الموقع السابق لقرية السويدية الصغيرة في وادي الفرات غرب سدّ الطبقة. يوثّق المعجم الجغرافي غمر القرية بمياه بحيرة الأسد وبدء إعمار موضعها الحالي شمال البحيرة عام ١٩٧٢. تقع النقطة التاريخية التقريبية عند موضع القرية القديمة في دليل GeoNames.",
+      "habitation": "غمرت مياه بحيرة الأسد موقع القرية القديمة.",
+      "historyStatus": ["submerged"],
+      "sources": ["national-gazetteer-3"]
     },
     "historic-geonames-174485": {
       "ar": "تل أبو هريرة الأثري", "en": "Tell Abu Hureyra", "aliases": ["تل أبي هريرة"],

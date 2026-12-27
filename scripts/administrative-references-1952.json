@@ -8,6 +8,9 @@
       "C6268": {"name": "القنيطرة", "role": "مركز القضاء"},
       "C6276": {"name": "حلس"},
       "C6296": {"name": "الرفيد"},
+      "historic-geonames-162352": {"name": "جبب الميس"},
+      "historic-geonames-167893": {"name": "خويخة"},
+      "historic-geonames-170762": {"name": "دير سراس"},
       "historic-geonames-171831": {"name": "بانياس"}
     }
   },
@@ -23,6 +26,9 @@
       "historic-geonames-172437": {"name": "السنديانة"},
       "historic-geonames-172102": {"name": "عين زيوان"},
       "historic-geonames-172140": {"name": "عين فيت"},
+      "historic-geonames-172187": {"name": "عين وردة", "parent": "الرمثانية"},
+      "historic-geonames-172190": {"name": "عين القرة", "parent": "السنديانة"},
+      "historic-geonames-173227": {"name": "عامودية"},
       "sy-quneitra-quneitra-masaada-ein-kinya": {"name": "عين قنية"}
     }
   },
@@ -35,6 +41,10 @@
       "C6299": {"name": "كودنة"},
       "historic-geonames-166689": {"name": "مومسية"},
       "historic-geonames-162607": {"name": "اليهودية"},
+      "historic-geonames-162659": {"name": "واسط"},
+      "historic-geonames-165957": {"name": "قصرين"},
+      "historic-geonames-166394": {"name": "نعران"},
+      "historic-geonames-173390": {"name": "القادرية"},
       "sy-quneitra-quneitra-masaada-majdal-shams": {"name": "مجدل شمس"},
       "sy-quneitra-quneitra-masaada-masadah": {"name": "مسعدة"}
     }

@@ -210,7 +210,17 @@ function openDetails(row) {
     facts.append(item);
   }
   pane.append(facts);
-  if (row.summary) pane.append(element('h3', 'نبذة'), element('p', row.summary));
+  if (row.summary) {
+    const summary = element('p', row.summary);
+    if (row.summaryReference) {
+      const source = metadata.sources[row.summaryReference.source];
+      const link = element('a', 'صفحة المعجم الجغرافي');
+      link.href = row.summaryReference.url;
+      if (source) link.title = source[0];
+      summary.append(document.createTextNode(' '), link);
+    }
+    pane.append(element('h3', 'نبذة'), summary);
+  }
   if (row.administrativeHistory?.length) {
     const history = element('ul');
     for (const entry of row.administrativeHistory) {
