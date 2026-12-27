@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sy-kasab-al-samra", "ar": "السمرا", "en": "Al Samra", "type": "village",
+    "n": "sy-latakia-latakia-kasab", "lat": 35.9167893, "lon": 35.9544435, "approximateCoordinates": true,
+    "aliases": ["السمراء", "قرية السمرا", "السمرة"],
+    "summary": "قرية غربي كسب في الوادي المنحدر نحو خليج السمرا على البحر المتوسط. تعدّها مراجع الناحية من قراها، واشتهرت بظهور بيوتها في مسلسل «ضيعة ضايعة». تشير نقطة الخريطة إلى موضع القرية ضمن الوادي.",
+    "sources": ["odbl", "syrmh-kesab", "samra-guide"],
+    "mapSource": "https://www.openstreetmap.org/node/947300293",
+    "relatedPlaces": [{"id": "sy-kasab-qarah-duran", "label": "تجمّع قريب في وادي قره دوران"}]
+  },
+  {
+    "id": "sy-kasab-qarah-duran", "ar": "قره دوران", "en": "Qarah Duran", "type": "locality",
+    "n": "sy-latakia-latakia-kasab", "lat": 35.9151374, "lon": 35.9465652, "approximateCoordinates": true,
+    "aliases": ["قرة دوران", "كارادوران", "Գարա Տուրան", "Garaturan", "Karadouran"],
+    "summary": "تجمّع في وادي قره دوران غرب كسب على السفوح المتجهة إلى خليج السمرا. بقيت كنيسة السيدة العذراء من معالم التراث الأرمني في التجمع، وكرّس الأرمن الأرثوذكس مبناها الحالي عام ٢٠٠٩ بعد إعادة البناء.",
+    "sources": ["odbl", "geonames-sy", "kesab-raa", "qarah-duran-guide"],
+    "mapSource": "https://www.openstreetmap.org/node/572535319",
+    "relatedPlaces": [{"id": "sy-kasab-al-samra", "label": "قرية مسجّلة في الوادي نفسه"}]
+  },
+  {
+    "id": "sy-kasab-al-nabayn", "ar": "النبعين", "en": "An Nabayn", "type": "village",
+    "n": "sy-latakia-latakia-kasab", "lat": 35.90508, "lon": 35.96862, "approximateCoordinates": true,
+    "aliases": ["النبّعين", "أكيز أولاق", "اكيز اولاق", "Ekizoluk"],
+    "summary": "قرية جنوب غربي كسب، يعرفها دليل الأسماء الجغرافية أيضًا باسم أكيز أولاق. وثّق قرار نُشر في الجريدة الرسمية عام ٢٠٢٢ تبعيتها لبلدة كسب عند إقرار مشروع لطرقها المحلية.",
+    "sources": ["geonames-sy", "syrmh-kesab", "nabayn-gazette-2022", "kesab-raa"],
+    "referenceUrl": "https://www.geonames.org/4626/",
+    "events": [{"date": "2022-06-05", "label": "القرار رقم ٩٧٤ يذكر النبعين قرية تابعة لكسب في مشروع الشوارع التنظيمية", "source": "nabayn-gazette-2022"}]
+  },
+  {
+    "id": "sy-kasab-al-rabwah", "ar": "الربوة - كسب", "en": "Ar Rabwah (Kasab)", "type": "village",
+    "n": "sy-latakia-latakia-kasab", "lat": 35.91039, "lon": 35.98155, "approximateCoordinates": true,
+    "aliases": ["الربوة", "كيوزله", "كيوزلة", "Kuyuzlah", "Kleurkane"],
+    "summary": "قرية جنوبي كسب بين مركز الناحية والنبعين. يضعها المعجم الجغرافي ضمن قرى الناحية، ويثبت دليل الأسماء صيغة «كيوزله» إلى جانب اسم الربوة.",
+    "sources": ["geonames-sy", "syrmh-kesab"],
+    "referenceUrl": "https://www.geonames.org/8182189/"
+  },
+  {
+    "id": "sy-kasab-ain-al-dulba", "ar": "عين الدلبة - كسب", "en": "Ayn ad Dulbah (Kasab)", "type": "locality",
+    "n": "sy-latakia-latakia-kasab", "lat": 35.91669, "lon": 35.99439, "approximateCoordinates": true,
+    "aliases": ["عين الدلبة", "الدلبة", "جنارجق", "Jinarjiq"],
+    "summary": "موضع ريفي شرقي بلدة كسب. يسجّل دليل الأسماء الجغرافية اسم عين الدلبة وصيغة جنارجق. ويظهر جنارجق في خرائط المنطقة إلى الشرق من نواة البلدة.",
+    "sources": ["geonames-sy", "odbl"],
+    "referenceUrl": "https://www.geonames.org/169050/",
+    "events": [{"label": "يرد اسم جنارجق في سجل OpenStreetMap للموضع", "source": "odbl", "url": "https://www.openstreetmap.org/node/572535702"}]
+  },
+  {
+    "id": "sy-kasab-jaqaljiq", "ar": "جقالجق", "en": "Jaqaljiq", "type": "locality",
+    "n": "sy-latakia-latakia-kasab", "lat": 35.9159883, "lon": 35.9729507, "approximateCoordinates": true,
+    "aliases": ["جقالجيق", "Tchakaljek", "Chakaljek"],
+    "summary": "تجمّع قرب كسب على الطريق نحو النبعين. يظهر اسمه في دليل محافظة اللاذقية بالصيغة العربية جقالجق، وتورده مؤسسة أبحاث العمارة الأرمنية ضمن تجمعات منطقة كسب التاريخية.",
+    "sources": ["odbl", "geonames-sy", "latakia-landmarks", "kesab-raa"],
+    "mapSource": "https://www.openstreetmap.org/node/572535752"
+  },
+  {
+    "id": "sy-kasab-al-tilal", "ar": "طلال - كسب", "en": "Tilal (Kasab)", "type": "locality",
+    "n": "sy-latakia-latakia-kasab", "lat": 35.92108, "lon": 36.00188, "approximateCoordinates": true,
+    "aliases": ["الطلال", "اسكوران", "أسكوران", "Askuran"],
+    "summary": "موضع يقع شرقي كسب قرب عين الدلبة. يجمع دليل الأسماء الجغرافية بين اسمي طلال وأسكوران في مدخل واحد، ويضعه على السفوح المتجهة إلى حوض كديك.",
+    "sources": ["geonames-sy", "syrmh-kesab"],
+    "referenceUrl": "https://www.geonames.org/8182188/"
+  }
+]

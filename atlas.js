@@ -765,6 +765,9 @@ function renderCoverage() {
   if (metadata.reviewedPositionCount) {
     extras.push(`مواضع روجعت إحداثياتها وعُرضت نقاطها التقريبية وفق المصدر المشار إليه في بطاقاتها: ${number.format(metadata.reviewedPositionCount)}.`);
   }
+  if (metadata.kasabAddedCount) {
+    extras.push(`أُضيفت ${number.format(metadata.kasabAddedCount)} قرى ومواضع في ناحية كسب بعد مطابقة مصادر الأسماء وفحص وقوعها داخل حدود الناحية.`);
+  }
   if (metadata.comparison?.awaits_review) extras.push(`سجلات المقارنة التي بقيت للمراجعة قبل إدراجها: ${number.format(metadata.comparison.awaits_review)}.`);
   if (metadata.comparison?.outside_confirmed && metadata.reviewSources?.length) {
     const reviewed = element('details');

@@ -256,6 +256,14 @@ LINKS = {
     "kurkat-mapping": ["ويكيبيديا، موضع الكركات وتبعيتها في قلعة المضيق", "https://en.wikipedia.org/wiki/Al-Kurkat"],
     "unesco-bosra": ["اليونسكو، بصرى القديمة", "https://whc.unesco.org/en/list/22/"],
     "unesco-fortresses": ["اليونسكو، قلعة الحصن وقلعة صلاح الدين", "https://whc.unesco.org/en/list/1229/"],
+    "latakia-cities": ["محافظة اللاذقية، عرض جغرافي وثقافي لمدن المحافظة", "https://latakia.gov.sy/cultural-overview?filter=cities"],
+    "latakia-landmarks": ["محافظة اللاذقية، دليل المعالم الطبيعية والثقافية", "https://latakia.gov.sy/tourist"],
+    "kesab-raa": ["مؤسسة أبحاث العمارة الأرمنية، مواقع ومعالم منطقة كسب", "https://armenianarchitecture.org/en/locationsprint/2036"],
+    "syrmh-kesab": ["التاريخ السوري المعاصر، كسب ومزارعها في المعجم الجغرافي", "https://syrmh.com/2023/10/21/كسب/"],
+    "kesab-history-museum": ["متحف ومعهد الإبادة الأرمنية، تاريخ كسب والقرى المحيطة", "https://www.genocide-museum.am/eng/28.03.2014.php"],
+    "nabayn-gazette-2022": ["الجريدة الرسمية السورية، العدد ٢٣ لعام ٢٠٢٢، تنظيم طرق قرية النبعين", "https://odd.syria-report.com/wp-content/uploads/2021/03/2022-06-22-Issue23-Part1.pdf#page=6"],
+    "qarah-duran-guide": ["ComeSyria، توثيق قرية قره دوران وكنائسها وعلاقتها بالسمرا", "https://comesyria.com/ar/amakin/qaryat-qarah-duran-kasab"],
+    "samra-guide": ["دليل روح سوريا، السمرا في ناحية كسب", "https://govisitsyria.com/destinations/latakia-samra/"],
     "unesco-villages": ["اليونسكو، قرى شمال سوريا القديمة", "https://whc.unesco.org/en/list/1348/"],
     "unesco-villages-eval-3": ["إيكوموس، تقييم قرى شمال سوريا القديمة، جبل سمعان وجبل الزاوية", "https://whc.unesco.org/archive/advisory_body_evaluation/1348.pdf#page=3"],
     "unesco-villages-eval-4": ["إيكوموس، تقييم قرى شمال سوريا القديمة، جبل الزاوية والجبل الأعلى وجبل باريشا", "https://whc.unesco.org/archive/advisory_body_evaluation/1348.pdf#page=4"],
@@ -376,13 +384,15 @@ def candidate_review(item, objects, by_governorate, actual_governorate, coastal_
     return "source_disagreement", None
 
 
-def read_governorate_boundaries(boundary_path):
+def read_source_areas(boundary_path, level, codes=None):
     from shapely.geometry import shape
     from shapely.validation import make_valid
 
     with zipfile.ZipFile(boundary_path) as archive:
-        layer = json.loads(archive.read("syr_admin1.geojson"))["features"]
-    return {row["properties"]["adm1_srcid"]: make_valid(shape(row["geometry"])) for row in layer}
+        features = json.loads(archive.read(f"syr_admin{level}.geojson"))["features"]
+    field = f"adm{level}_srcid"
+    return {code: make_valid(shape(row["geometry"])) for row in features
+            if (code := row["properties"][field]) and (codes is None or code in codes)}
 
 
 def integrate_jihat(admin, localities, governorate_areas, reviews):
@@ -685,16 +695,12 @@ def add_editorial_details(rows, enrichment):
 
 
 def apply_reviewed_positions(rows, admin, boundary_path, reviews):
-    from shapely.geometry import Point, shape
-    from shapely.validation import make_valid
+    from shapely.geometry import Point
 
     by_reference = {row.get("code") or row["id"]: row for row in rows}
     codes = {row["id"]: row["code"] for row in admin if row.get("code")}
-    with zipfile.ZipFile(boundary_path) as archive:
-        boundaries = json.loads(archive.read("syr_admin3.geojson"))["features"]
     needed = {codes[by_reference[reference]["n"]] for reference in reviews}
-    areas = {feature["properties"]["adm3_srcid"]: make_valid(shape(feature["geometry"]))
-             for feature in boundaries if feature["properties"]["adm3_srcid"] in needed}
+    areas = read_source_areas(boundary_path, 3, needed)
     for reference, entry in reviews.items():
         row = by_reference[reference]
         lat, lon = entry["coordinates"]
@@ -946,6 +952,20 @@ def add_afrin_references(rows, units, records):
     return len(records["references"])
 
 
+def add_reviewed_settlements(rows, admin, boundary_path, entries):
+    from shapely.geometry import Point
+
+    units = {unit["id"]: unit for unit in admin}
+    codes = {units[entry["n"]]["code"] for entry in entries}
+    areas = read_source_areas(boundary_path, 3, codes)
+    for entry in entries:
+        area = units[entry["n"]]
+        if not areas[area["code"]].covers(Point(entry["lon"], entry["lat"])):
+            raise ValueError(f"Reviewed settlement is outside the assigned subdistrict: {entry['id']}")
+        assert set(entry["sources"]) <= LINKS.keys(), entry["id"]
+        rows.append({**entry, "g": area["g"], "d": area["d"]})
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("boundaries", type=Path)
@@ -957,10 +977,12 @@ def main():
     localities = [convert(row) for row in read("localities")]
     editorial = json.loads((ROOT / "scripts" / "places.json").read_text(encoding="utf-8"))
     mapped_review = editorial["mappedReview"]
-    governorate_areas = read_governorate_boundaries(args.boundaries)
+    governorate_areas = read_source_areas(args.boundaries, 1)
     comparison, pending_review, snapshots = integrate_jihat(admin, localities, governorate_areas, mapped_review)
     afrin_references = json.loads((ROOT / "scripts" / "afrin-references.json").read_text(encoding="utf-8"))
     afrin_reference_count = add_afrin_references(localities, admin, afrin_references)
+    kasab_places = json.loads((ROOT / "scripts" / "kasab-places.json").read_text(encoding="utf-8"))
+    add_reviewed_settlements(localities, admin, args.boundaries, kasab_places)
     add_editorial_details(localities, editorial["enrichment"])
     apply_reviewed_positions(localities, admin, args.boundaries, editorial["positionReview"])
     add_administrative_history(localities, editorial["administrativeHistory"])
@@ -1046,6 +1068,7 @@ def main():
         "euphratesResettlementCount": resettlement_count,
         "afrinReferenceCount": afrin_reference_count,
         "afrinAddedCount": len(afrin_references["settlements"]),
+        "kasabAddedCount": len(kasab_places),
         "missingArabic": sum(not row.get("ar") for row in localities),
         "comparison": comparison,
         "reviewedPositionCount": len(editorial["positionReview"]),
