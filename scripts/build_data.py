@@ -37,6 +37,12 @@ LINKS = {
     "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
     "golan-encyclopedia": ["الموسوعة العربية، الجولان السوري المحتل", "https://arabica.dohainstitute.org/Pages/the-occupied-syrian-golan.aspx"],
     "golan-settlements": ["الموسوعة العربية، الجولان", "https://arab-ency.com.sy/details/9925"],
+    "ezks-displacement": ["سيامند حاجو وإيفا سافيلسبرغ، دراسة مقارنة للسكان والنزوح بين ٢٠١٠ و٢٠٢٣", "https://power-sharing-syria.ezks.org/wp-content/uploads/2024/07/All_AR.pdf"],
+    "hasakah-amuda-1971": ["تبديل أسماء قرى في عامودا والقامشلي، الجريدة الرسمية السورية، العدد ٥٠ لعام ١٩٧١، في نسخة وثائقية", "https://www.kurdipedia.org/files/books/2018/174013.PDF?ver=132031480370000000#page=182"],
+    "darbasiyah-names": ["مركز توثيق الانتهاكات في شمال سوريا، الأسماء السابقة واللاحقة لقرى الدرباسية", "https://vdc-nsy.com/تعريب-أسماء-المدن-والقرى-الكردية-في-شم/تعريب-أسماء-قرى-مركز-وناحية-ـ-دربيسيي-ـ"],
+    "qamishli-telhamis-names": ["مركز توثيق الانتهاكات في شمال سوريا، الأسماء السابقة واللاحقة لقرى القامشلي وتل حميس", "https://vdc-nsy.com/تعريب-أسماء-المدن-والقرى-الكردية-في-شم/تعريب-أسماء-قرى-مركز-وناحية-ـ-قامشلو-ـ-ا"],
+    "bexce-archive": ["أرشيف عفرين، بخجة وأسماؤها البديلة", "https://www.afrinarchive.com/village_sites/B%C3%AAx%C3%A7e.html"],
+    "bir-kannah-osm": ["OpenStreetMap، موضع بئر كنة في ريف حلب", "https://www.openstreetmap.org/node/571219888"],
     "fiq-history": ["فيق السورية، مراجع عن البلدة التاريخية", "https://en.wikipedia.org/wiki/Fiq%2C_Syria"],
     "al-aal-history": ["ميكروسيريا، توثيق صالون الجولان لقرية العال (٢٠١٨)", "https://microsyria.com/2018/02/18/صالون-الجولان-يقوم-بمسير-في-الأراضي-ال/"],
     "idlib-school-reopening": ["سانا، تأهيل مدرستي القنية واليعقوبية (٢٠٢٦)", "https://sana.sy/governorates/edlib/2585529/"],
@@ -467,9 +473,9 @@ def audit_ocha_codes(localities, locations, neighbourhoods):
     return audit
 
 
-def add_census_counts(units, rows, locations, neighbourhoods):
+def add_census_counts(units, rows, locations, neighbourhoods, reviewed):
     matched, audit, _ = matching_counts(INPUT / "population-statistics-census-2004.htm",
-                                        locations, neighbourhoods, units, rows)
+                                        locations, neighbourhoods, units, rows, reviewed)
     replaced = 0
     for row in rows:
         place = matched.get(row.get("code"))
@@ -533,6 +539,25 @@ def add_gazetteer_attestations(rows, pages):
         row["sources"] = list(dict.fromkeys([*row.get("sources", []), source]))
 
 
+def add_displacement_references(rows, pages):
+    by_code = {row["code"]: row for row in rows if row.get("code")}
+    source = "ezks-displacement"
+    seen = set()
+    for page, codes in pages.items():
+        for code in codes:
+            if code in seen:
+                raise ValueError(f"Duplicate displacement reference for {code}")
+            seen.add(code)
+            row = by_code[code]
+            row.setdefault("events", []).append({
+                "label": "أوردت دراسة ميدانية تقديراتٍ لمن نزحوا من هذا الموضع داخل سوريا أو غادروها بين ٢٠١١ و٢٠٢٣",
+                "source": source, "url": f"{LINKS[source][1]}#page={page}",
+            })
+            row["historyStatus"] = list(dict.fromkeys([*row.get("historyStatus", []), "displaced"]))
+            row["sources"] = list(dict.fromkeys([*row.get("sources", []), source]))
+    return len(seen)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("boundaries", type=Path)
@@ -558,6 +583,8 @@ def main():
     localities.extend(editorial["historical"])
     add_golan_documentation(localities, editorial["golanDocumentation"])
     add_gazetteer_attestations(localities, editorial["gazetteer1945"])
+    displacement_references = json.loads((ROOT / "scripts" / "displacement-references.json").read_text(encoding="utf-8"))
+    displacement_count = add_displacement_references(localities, displacement_references)
     all_rows = admin + localities
     all_keys = {row["id"] for row in all_rows}
     assert len(all_keys) == len(all_rows)
@@ -567,7 +594,7 @@ def main():
     map_counts = Counter(row["g"] for row in localities if row.get("mapSource"))
     locations, neighbourhoods = ocha_rows(INPUT / "ocha-settlements.xlsx")
     ocha = audit_ocha_codes(localities, locations, neighbourhoods)
-    census_audit = add_census_counts(admin, localities, locations, neighbourhoods)
+    census_audit = add_census_counts(admin, localities, locations, neighbourhoods, editorial["censusReviewedNames"])
     write("directory.json", {"units": admin, "places": localities})
     write("metadata.json", {
         "sources": LINKS,
@@ -578,6 +605,7 @@ def main():
         "administrativeHistoryCount": sum(bool(row.get("administrativeHistory")) for row in localities),
         "golanDocumentationCount": len(editorial["golanDocumentation"]),
         "gazetteer1945Count": len(editorial["gazetteer1945"]),
+        "displacementStudyCount": displacement_count,
         "missingArabic": sum(not row.get("ar") for row in localities),
         "comparison": comparison,
         "pendingReview": pending_review,

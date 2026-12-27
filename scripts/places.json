@@ -28,7 +28,16 @@
     }
   },
   "historicalDuplicates": {
-    "sy-quneitra-quneitra-masaada-kufayrah": "historic-geonames-169448"
+    "sy-quneitra-quneitra-masaada-kufayrah": "historic-geonames-169448",
+    "sy-quneitra-quneitra-masaada-ad-darbashiyah": "historic-geonames-1764"
+  },
+  "censusReviewedNames": {
+    "N0141": "السريان", "N0155": "اقيول", "N0159": "قارلق", "N0180": "صاجليخان", "N0442": "المينا",
+    "C3952": "كفريا معرتمصرين", "C6252": "اشهيب الشمالي", "C6567": "حوايس بن هديب",
+    "C7435": "العاصي", "C7599": "تل جميلو", "C7667": "عنيق الهوا", "C7709": "خزنة جديدة",
+    "C7712": "لزاكه", "C7718": "العنزي", "C7730": "تل الوفا", "C8211": "أم غركان",
+    "C8512": "الداودية عامودا", "C8610": "المضيق", "C8635": "الداودية تل تمر",
+    "C8678": "تل عظام", "C8716": "بقجة"
   },
   "gazetteer1945": {
     "C1154": 18, "C1236": 40, "C1572": 69, "C2130": 6, "C2161": 33, "C2217": 27,
@@ -39,6 +48,9 @@
   },
   "golanDocumentation": {
     "historical-fiq": {"page": 14, "population": 2819, "edition": "ar", "populationNote": "تقدير كتيّب المرصد، ويذكر الكتيّب تقديرًا آخر قدره ٢٬١٢٠ نسمة"},
+    "historic-geonames-173443": {"page": 18, "population": 784, "edition": "ar"},
+    "historic-geonames-1764": {"page": 8, "population": 154, "edition": "ar"},
+    "historic-geonames-165110": {"page": 14, "population": 238, "edition": "ar"},
     "historic-geonames-174524": {"page": 4, "population": 349},
     "historic-geonames-171947": {"page": 4, "population": 390},
     "historic-geonames-8663512": {"page": 5, "population": 520},
@@ -168,6 +180,15 @@
     }
   ],
   "enrichment": {
+    "C4699": {"aliases": ["دوكر"], "events": [{"label": "أقرّ قرار إداري تسمية القرية «تليل» بدل «دوكر»", "year": 1971, "source": "hasakah-amuda-1971"}], "sources": ["hasakah-amuda-1971"]},
+    "C5065": {"aliases": ["بابا محمود", "Baba Mihmûd"], "sources": ["darbasiyah-names"]},
+    "C6787": {"aliases": ["الحارة", "شويتي", "Şewitî"], "sources": ["qamishli-telhamis-names"]},
+    "C8321": {"aliases": ["الهرم", "Heremê Reş"], "sources": ["qamishli-telhamis-names"]},
+    "C8501": {"aliases": ["دبس"], "events": [{"label": "أقرّ قرار إداري تسمية القرية «دبس» بدل «بكمزلو»", "year": 1971, "source": "hasakah-amuda-1971"}], "sources": ["hasakah-amuda-1971"]},
+    "C8594": {"aliases": ["تل الحصان", "Tel Gidîş"], "sources": ["darbasiyah-names"]},
+    "C8716": {"aliases": ["بقجة", "Bêxçe"], "sources": ["bexce-archive"]},
+    "historic-geonames-171402": {"ar": "بئر كنة", "aliases": ["بئر كنّة"], "sources": ["bir-kannah-osm"]},
+    "historic-geonames-165110": {"ar": "صيدا القديمة (الفاخوري)", "aliases": ["صيدا", "الفاخوري"], "sources": ["marsad-communities-ar"]},
     "C1947": {"aliases": ["طاشلي هيوك التحتاني"], "sources": ["geonames-tall-al-hajar"]},
     "C6510": {"aliases": ["عرقوبة"], "sources": ["osm-al-raqbah"]},
     "C6745": {"aliases": ["خرايح دحم"], "sources": ["osm-kharayih"]},

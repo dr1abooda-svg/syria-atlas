@@ -45,6 +45,11 @@ def place_keys(label):
     return {key(variant) for variant in variants if key(variant)}
 
 
+def without_article(label):
+    label = label.removeprefix("ال")
+    return label if len(label) >= 4 else ""
+
+
 @dataclass(frozen=True)
 class CensusPlace:
     province: str
@@ -129,12 +134,26 @@ def match_subdistrict(place, province, subdistricts):
     return None
 
 
-def matching_counts(census_path, locations, neighbourhoods, units, rows):
+def matching_counts(census_path, locations, neighbourhoods, units, rows, reviewed=None):
     census = read_census(census_path)
     official = {row["code"]: row for row in rows if row.get("code")}
     provinces = {admin_key(unit["ar"]): unit["code"] for unit in units if unit["type"] == "governorate"}
     subdistricts = defaultdict(set)
     location_index, neighbourhood_index, direct_index = defaultdict(set), defaultdict(set), defaultdict(set)
+    alias_index, article_index = defaultdict(set), defaultdict(set)
+
+    def index_alternatives(scope, code, labels):
+        aliases = official[code].get("aliases", [])
+        for alias in aliases:
+            alias_index[scope, key(alias)].add(code)
+        if reviewed and code in reviewed:
+            alias_index[scope, key(reviewed[code])].add(code)
+        for label in (*labels, *aliases):
+            for variant in place_keys(label):
+                normalized = without_article(variant)
+                if normalized:
+                    article_index[scope, normalized].add(code)
+
     for geo in locations:
         province, subdistrict = geo["admin1Pcode"], geo["admin3Pcode"]
         subdistricts[province].add((geo["admin3Name_ar"], geo["admin2Name_ar"], subdistrict))
@@ -143,20 +162,24 @@ def matching_counts(census_path, locations, neighbourhoods, units, rows):
             continue
         for label in (geo["LocationName_ar"], official[code].get("ar")):
             direct_index[subdistrict, key(label)].add(code)
-        for label in (geo["LocationName_ar"], geo["admin4Name_ar"], official[code].get("ar")):
+        labels = (geo["LocationName_ar"], geo["admin4Name_ar"], official[code].get("ar"))
+        for label in labels:
             for variant in place_keys(label):
                 location_index[subdistrict, variant].add(code)
+        index_alternatives(subdistrict, code, labels)
     for geo in neighbourhoods:
         code = geo["Neighbourhood_Pcode"]
         if code not in official:
             continue
         for label in (geo["Neighbourhood_Name_ar"], official[code].get("ar")):
             direct_index[geo["admin4Pcode"], key(label)].add(code)
-        for label in (geo["Neighbourhood_Name_ar"], geo["Neighbourhood_RefName_ar"], official[code].get("ar")):
+        labels = (geo["Neighbourhood_Name_ar"], geo["Neighbourhood_RefName_ar"], official[code].get("ar"))
+        for label in labels:
             for variant in place_keys(label):
                 neighbourhood_index[geo["admin4Pcode"], variant].add(code)
+        index_alternatives(geo["admin4Pcode"], code, labels)
 
-    counts, unresolved, city_codes = defaultdict(list), [], {}
+    counts, unresolved, city_codes, unmatched_names = defaultdict(list), [], {}, []
     for place in census:
         province = provinces[admin_key(place.province)]
         subdistrict = match_subdistrict(place, province, subdistricts)
@@ -174,13 +197,26 @@ def matching_counts(census_path, locations, neighbourhoods, units, rows):
         candidates = direct_index[scope, name_key] or records[scope, name_key]
         if not candidates:
             candidates = set().union(*(records[scope, variant] for variant in place_keys(place.name)))
-        if len(candidates) != 1:
+        if not candidates:
+            unmatched_names.append((scope, place))
+            continue
+        if len(candidates) > 1:
             unresolved.append(("name", place, tuple(sorted(candidates))))
             continue
         code = next(iter(candidates))
         if place.city is None:
             city_codes[subdistrict, place.name, place.province] = code
         counts[code].append(place)
+
+    alternatives = defaultdict(list)
+    for scope, place in unmatched_names:
+        name_key = key(place.name)
+        candidates = alias_index[scope, name_key] or article_index[scope, without_article(name_key)]
+        if len(candidates) == 1 and not candidates.intersection(counts):
+            alternatives[next(iter(candidates))].append(place)
+        else:
+            unresolved.append(("name", place, tuple(sorted(candidates))))
+    counts.update(alternatives)
     matched = {}
     for code, possible in counts.items():
         if len(possible) != 1:

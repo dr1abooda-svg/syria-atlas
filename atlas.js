@@ -512,6 +512,9 @@ function renderCoverage() {
   if (metadata.gazetteer1945Count) {
     extras.push(`وُثّق ورود ${number.format(metadata.gazetteer1945Count)} موضعًا في دليل أسماء أماكن سوريا لعام ١٩٤٥، بعد مطابقة الاسم والموقع.`);
   }
+  if (metadata.displacementStudyCount) {
+    extras.push(`تحيل ${number.format(metadata.displacementStudyCount)} بطاقة إلى دراسة ميدانية عن النزوح واللجوء بين ٢٠١١ و٢٠٢٣، بعد مطابقة اسم المكان وناحيته.`);
+  }
   if (metadata.gazetteerLinks) {
     extras.push(`تتضمّن ${number.format(metadata.gazetteerLinks)} بطاقة روابط مباشرة لسجلاتها في الأدلة التاريخية.`);
   }
