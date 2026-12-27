@@ -181,6 +181,22 @@
     "historic-geonames-165897": "historical-qawas-flooded"
   },
   "settlementLinks": [
+    ["historical-deir-terqa", "C5210", ["بلدة العشارة الحالية", "ترقا القديمة تحت جزء من عمران العشارة"]],
+    ["historical-deir-qraya", "C5207", ["بلدة القورية الحالية", "تل القرايا الأثري على الفرات"]],
+    ["historical-deir-circesium", "C5110", ["بلدة البصيرة الحالية", "موضع قرقيسيا عند ملتقى الخابور والفرات"]],
+    ["historical-deir-rahba", "C5192", ["مدينة الميادين الحالية", "قلعة الرحبة إلى الغرب من المدينة"]],
+    ["historical-deir-sin", "C5146", ["قرية مراط المجاورة", "أطلال المدينة البيزنطية في تل السن"]],
+    ["historical-deir-masaikh", "C5197", ["بلدة الطيانة في الدليل", "تل المصايخ في محيط الطيانة"]],
+    ["historical-khabur-sheikh-hamad", "C5158", ["قرية غريبة شرقية في وادي الخابور", "تل الشيخ حمد القريب من غريبة شرقية"]],
+    ["historical-deir-kasra", "C5096", ["بلدة الكسرة الحالية", "تل الكسرة الأثري في محيط البلدة"]],
+    ["historical-deir-mashakh", "C5121", ["قرية ماشخ الحالية", "تل ماشخ الأثري في وادي الخابور"]],
+    ["historical-deir-suwar", "C5157", ["بلدة الصور الحالية", "تل الصور الأثري على الخابور"]],
+    ["historical-deir-baghuz", "C6795", ["الباغوز في دليل التجمعات", "تل الباغوز ومدافنه الأثرية"]],
+    ["historical-deir-nahama", "C5167", ["مدينة البوكمال الحالية", "موضع النحّامة الذي سبق نشأة البوكمال"]],
+    ["historical-deir-suspension-bridge", "C5086", ["مدينة دير الزور", "موضع الجسر المعلّق قبل انهياره"]],
+    ["historical-dura-europos", "C5181", ["قرية الصالحية قرب الموقع", "دورا أوروبوس الأثرية شمال غربي الصالحية"]],
+    ["historical-tell-buqras", "C5190", ["قرية بقرص فوقاني الحالية", "تل بقرص الأثري قرب القرية"]],
+    ["historical-zalabiya", "C5101", ["قرية الشاطئ في الدليل", "قلعة زلبية قرب الشاطئ"]],
     ["historical-homs-qadesh", "C2757", ["قرية تل النبي مندو الحالية", "موضع قادش الأثري عند ملتقى النهرين"]],
     ["historical-homs-krak", "C2841", ["بلدة الحصن المجاورة", "قلعة الحصن الأثرية"]],
     ["historical-homs-citadel", "C2528", ["مدينة حمص", "قلعة حمص في المدينة القديمة"]],
@@ -437,6 +453,34 @@
     }
   ],
   "enrichment": {
+    "C5167": {
+      "summary": "مدينة في سهل الفرات قرب الحدود العراقية على الجانب الأيمن من النهر. تربط المصادر نشأتها الحديثة بتجمّع سابق عند موضع النحّامة، وبتوسّع العمران في أواخر العهد العثماني بعد تكرار الفيضانات. تعتمد الزراعة في ريفها على الري وتشمل بساتين الرمان والمشمش والنخيل.",
+      "aliases": ["أبو كمال"],
+      "sources": ["deir-bukamal-encyclopedia", "deir-bukamal-history"]
+    },
+    "C5110": {
+      "summary": "بلدة ومركز ناحية عند ملتقى الخابور بالفرات، تحيط بها أراضٍ من السهل الفيضي. تحفظ المصادر التاريخية اسم قرقيسيا لهذا الموضع النهري، وتجاور آثار مدينتها القديمة المساكن الحديثة.",
+      "aliases": ["البُصيرة", "قرقيسيا"],
+      "sources": ["deir-circesium-syriaca", "deir-circesium-map"]
+    },
+    "C5175": {
+      "summary": "بلدة على الضفة اليسرى للفرات في ريف البوكمال. وثّقت تقارير أممية نزوح السكان من منطقة هجين أواخر ٢٠١٨ ومطلع ٢٠١٩. وذكر تقرير أوتشا في آذار ٢٠١٩ دمارًا واسعًا في المنازل والبنية التحتية في هجين والباغوز.",
+      "historyStatus": ["displaced", "destroyed"],
+      "events": [{"label": "وثّقت أوتشا نزوح مدنيين وتضرر المنازل في هجين ومحيطها", "year": 2019, "source": "deir-displacement-ocha"}],
+      "sources": ["deir-displacement-unicef", "deir-displacement-ocha"]
+    },
+    "C6795": {
+      "summary": "تقع الباغوز على جانب الفرات الأيسر في ريف البوكمال قرب الحدود السورية العراقية. يجاور هذا النطاق تلّ أثري ومدافن من فترات مختلفة. وثّقت الأمم المتحدة نزوح مدنيين ودمارًا في المنازل والبنية التحتية في منطقة الباغوز خلال عام ٢٠١٩.",
+      "historyStatus": ["displaced", "destroyed"],
+      "events": [{"label": "وثّقت أوتشا النزوح والدمار في منطقة الباغوز", "year": 2019, "source": "deir-displacement-ocha"}],
+      "sources": ["deir-baghuz-archaeology", "deir-displacement-ocha"]
+    },
+    "C5197": {
+      "summary": "بلدة في ناحية ذيبان على الجانب الأيسر من الفرات. يقع تل المصايخ في محيطها، وتكشف حفرياته مراحل سكن تعود إلى عصور ما قبل التاريخ والعصر البرونزي ثم العصر الآشوري.",
+      "sources": ["deir-masaikh-fieldwork", "deir-masaikh-position"]
+    },
+    "C5109": {"aliases": ["السجر"]},
+    "C5198": {"aliases": ["الجرذي الغربي"]},
     "C4036": {
       "summary": "تجمّع صغير في ناحية سنجار شرقي معرة النعمان. تقع آثار تاروتين إمبوريوم إلى الشمال الغربي من نقطة القرية في الدليل. وتُعرض آثار المدينة القديمة وكنيستها في بطاقة مستقلة عن تعداد القرية الحديثة.",
       "sources": ["great-karatin-archaeology", "karatin-stephen-map"]
@@ -3580,6 +3624,110 @@
       "lat": 35.6685, "lon": 39.8425,
       "summary": "موقع قلعة قديمة على الضفة اليسرى للفرات، قبالة مدينة حلبية. توثّق حفريات عام ٢٠١٠ آثار إشغال من العهد البيزنطي إلى بدايات العهد الإسلامي.",
       "sources": ["zalabiya-excavations", "halabiya-encyclopedia"]
+    },
+    {
+      "id": "historical-deir-terqa", "ar": "ترقا (تل العشارة)", "en": "Terqa (Tell Ashara)", "aliases": ["ترقا", "تيرقا", "تل العشارة الأثري"],
+      "type": "historical", "g": "sy-deir-ez-zor",
+      "lat": 34.922222, "lon": 40.568056, "approximateCoordinates": true,
+      "summary": "أطلال مدينة على الضفة اليمنى للفرات تقع أقسام منها تحت عمران العشارة الحالي. ازدهرت في العصر البرونزي، وأصبحت مركزًا إقليميًا بعد سقوط ماري. كشفت الحفريات مباني دينية وسكنية وألواحًا مسمارية منها مراسلات وعقود تتعلق بالبيوت والأراضي.",
+      "sources": ["deir-terqa-fieldwork", "deir-terqa-encyclopedia"]
+    },
+    {
+      "id": "historical-deir-qraya", "ar": "تل القرايا الأثري", "en": "Tell Qraya", "aliases": ["تل القرايا", "تل قرايا", "تل قراية"],
+      "type": "historical", "g": "sy-deir-ez-zor",
+      "lat": 34.969448, "lon": 40.540267, "approximateCoordinates": true,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "بقايا تجمّع قديم على مصطبة عند الضفة اليمنى للفرات، على مسافة بضعة كيلومترات أعلى مجرى النهر من ترقا. كشفت حفريات عام ١٩٨١ ثلاث مراحل عمرانية من أواخر الألف الرابع قبل الميلاد، تمثّل استيطان المنطقة في زمن سبق ازدهار ترقا.",
+      "sources": ["deir-qraya-excavations", "deir-qraya-position"]
+    },
+    {
+      "id": "historical-deir-circesium", "ar": "قرقيسيا (البصيرة الأثرية)", "en": "Circesium (Qarqisiya)", "aliases": ["قرقيسيا", "قرقيسياء", "سيركيسيوم"],
+      "type": "historical", "g": "sy-deir-ez-zor",
+      "lat": 35.1566, "lon": 40.4301, "approximateCoordinates": true,
+      "summary": "مدينة محصّنة من العصر الروماني عند مصب الخابور في الفرات، قرب البصيرة الحالية. ساعد موضعها النهري على أهميتها بوصفها محطة على حدود الإمبراطورية الرومانية. واستمر ذكرها باسم قرقيسيا في كتب الجغرافيين العرب، ومنها معجم البلدان لياقوت الحموي.",
+      "sources": ["deir-circesium-map", "deir-circesium-syriaca"]
+    },
+    {
+      "id": "historical-deir-rahba", "ar": "قلعة الرحبة", "en": "Qal'at al-Rahba", "aliases": ["رحبة مالك بن طوق", "رحبة الشام", "قلعة الميادين"],
+      "type": "historical", "g": "sy-deir-ez-zor",
+      "lat": 35.004961, "lon": 40.423225,
+      "summary": "تحصين من العصور الوسطى على حافة البادية غربي الميادين، في الجانب الأيمن من وادي الفرات. تكوّن المجمع من قلعة داخلية وسور خارجي وأبراج. أظهرت الأعمال السورية الفرنسية بين عامي ١٩٨١ و١٩٩٧ أقسامًا كانت مطمورة وعملت على تثبيت أجزاء من البناء.",
+      "sources": ["deir-rahba-encyclopedia", "deir-rahba-position"]
+    },
+    {
+      "id": "historical-deir-sin", "ar": "تل السن الأثري", "en": "Tell es-Sin", "aliases": ["تل السن", "تل السِّن", "Tell es-Sinn"],
+      "type": "historical", "g": "sy-deir-ez-zor",
+      "lat": 35.319667, "lon": 40.249694, "approximateCoordinates": true,
+      "summary": "بقايا مدينة على الضفة اليسرى للفرات قرب مراط ومظلوم. يشمل الموقع تلًا مركزيًا ومدينة سفلى كانت تحيط بجزء منها أسوار من اللبن، ومدافن خارجها. تتركز أهم الأدلة المنشورة في العصر البيزنطي المبكر، مع شواهد على سكن أقدم في التل المركزي.",
+      "sources": ["deir-sin-excavations", "deir-sin-barcelona"]
+    },
+    {
+      "id": "historical-deir-masaikh", "ar": "تل المصايخ الأثري", "en": "Tell Masaikh (Kar-Ashurnasirpal)", "aliases": ["تل المصايخ", "تل المصايح", "كار آشور ناصر بال"],
+      "type": "historical", "g": "sy-deir-ez-zor",
+      "lat": 34.9738, "lon": 40.5554, "approximateCoordinates": true,
+      "summary": "تل استيطان على يسار الفرات قرب الطيانة. وثقت الحفريات مستويات من عصور ما قبل التاريخ والعصر البرونزي، ثم منشآت آشورية اشتهر موقعها باسم كار آشور ناصر بال. وتكشف المدينة السفلى والقصر واللقى الكتابية تاريخ الاستيطان والتجارة النهرية في الألف الأول قبل الميلاد.",
+      "sources": ["deir-masaikh-fieldwork", "deir-masaikh-position"]
+    },
+    {
+      "id": "historical-khabur-sheikh-hamad", "ar": "تل الشيخ حمد (دور كاتليمو)", "en": "Tell Sheikh Hamad (Dur-Katlimmu)", "aliases": ["تل الشيخ حمد", "تل الشيخ أحمد", "دور كاتليمو", "دور كتليمو"],
+      "type": "historical", "g": "sy-al-hasakah",
+      "lat": 35.643517, "lon": 40.740403, "approximateCoordinates": true,
+      "summary": "موضع مدينة آشورية على الضفة الشرقية للخابور الأدنى. أتاح اكتشاف ألواح مسمارية فيه عام ١٩٧٧ التعرف إلى دور كاتليمو. ودرست البعثات الأثرية أحياء المدينة ولقى عصورها المتعاقبة، ومنها نصوص توضح إدارة الإقليم واقتصاده.",
+      "historicalNote": "يقع موضع التل على جانب الحسكة من الحد بين المحافظتين، إلى الشمال من قرية غريبة شرقية في دير الزور.",
+      "events": [{"label": "عثر فريق المسح على ألواح مسمارية ساعدت في تحديد موضع دور كاتليمو", "year": 1977, "source": "deir-sheikh-hamad-excavations"}],
+      "sources": ["deir-sheikh-hamad-excavations", "deir-sheikh-hamad-position"]
+    },
+    {
+      "id": "historical-deir-qabr-abu-atiq", "ar": "تل قبر أبو العتيق", "en": "Tall Qabr Abu al-Atiq", "aliases": ["تل قبر أبي العتيق", "تل أبو العتيق", "قبر أبو العتيق"],
+      "type": "historical", "g": "sy-deir-ez-zor",
+      "lat": 35.763, "lon": 39.7854, "approximateCoordinates": true,
+      "summary": "تل أثري عند مدخل مضيق الخانوقة على الفرات. عاين المنقّبون بقايا استيطان من العصر البرونزي المبكر في التل والمدينة السفلى، وكشفوا مبنى من العصر الآشوري الأوسط. أظهرت المواسم المتعاقبة اختلاف استخدام الموقع بين المرحلتين.",
+      "sources": ["deir-atiq-fieldwork", "deir-atiq-position"]
+    },
+    {
+      "id": "historical-deir-kasra", "ar": "تل الكسرة الأثري", "en": "Tell al-Kasra", "aliases": ["تل الكسرة", "آثار الكسرة"],
+      "type": "historical", "g": "sy-deir-ez-zor", "d": "sy-deir-ez-zor-deir-ez-zor", "n": "sy-deir-ez-zor-deir-ez-zor-kisreh",
+      "summary": "موقع مدينة قديمة على الضفة اليسرى للفرات شمال غربي دير الزور. كشفت البعثة السورية في مواسم ٢٠٠٦–٢٠١٠ أجزاء من السور ومبانٍ من العصر البيزنطي، ودلّت المكتشفات على استمرار استعمال أجزاء من الموضع في بدايات العصر الإسلامي.",
+      "historicalNote": "يظهر التل في الدليل إلى حين التحقق من إحداثياته المستقلة عن نقطة بلدة الكسرة.",
+      "sources": ["deir-kasra-excavations", "national-gazetteer-5"]
+    },
+    {
+      "id": "historical-deir-mashakh", "ar": "تل ماشخ الأثري", "en": "Tell Mashakh", "aliases": ["تل ماشخ", "آثار ماشخ"],
+      "type": "historical", "g": "sy-deir-ez-zor", "d": "sy-deir-ez-zor-deir-ez-zor", "n": "sy-deir-ez-zor-deir-ez-zor-basira",
+      "summary": "تل يصفه المعجم الجغرافي على الضفة اليسرى للخابور في قرية ماشخ، وسط مزارع ومبانٍ حديثة. يوثّق المدخل شواهد على سكن من العصر البرونزي المبكر والعصر الآشوري، ومراحل أحدث في العصر البيزنطي والإسلامي المبكر.",
+      "historicalNote": "إحداثيات التل في وادي الخابور قيد التحقق. تحدد بطاقة تل المصايخ موقعًا أثريًا آخر في وادي الفرات.",
+      "sources": ["national-gazetteer-5"]
+    },
+    {
+      "id": "historical-deir-suwar", "ar": "تل الصور الأثري", "en": "Tell al-Suwar on the lower Khabur", "aliases": ["تل الصور", "آثار الصور"],
+      "type": "historical", "g": "sy-deir-ez-zor", "d": "sy-deir-ez-zor-deir-ez-zor", "n": "sy-deir-ez-zor-deir-ez-zor-sur",
+      "summary": "مدخل أثري على الضفة اليمنى للخابور في ناحية الصور. يذكر المعجم الجغرافي أن التل خضع لمسح أثري وأن المكتشفات تدل على سكن من عصور متعددة. يرد الموضع في المعجم بمدخل مستقل عن بلدة الصور وعن الناحية الإدارية.",
+      "historicalNote": "تحدد المصادر نطاق التل في الخابور الأدنى. إحداثياته الدقيقة قيد التحقق.",
+      "sources": ["national-gazetteer-4"]
+    },
+    {
+      "id": "historical-deir-baghuz", "ar": "تل الباغوز ومدافنه", "en": "Tell Baghouz and its cemetery", "aliases": ["تل الباغوز", "مدافن الباغوز", "مقبرة الباغوز الأثرية"],
+      "type": "historical", "g": "sy-deir-ez-zor", "d": "sy-deir-ez-zor-abu-kamal",
+      "summary": "موقع أثري على الضفة اليسرى للفرات قبالة منطقة البوكمال. كشفت الحفريات عن مدافن من العصر البرونزي الأوسط، تضم أواني فخارية وبقايا أثاث خشبي. توثق المصادر إلى جوار التل مدافن أخرى أُرّخت لفترات لاحقة.",
+      "historicalNote": "تنتظر نقطة التل والمدافن مراجعة مخططات المسح بالنسبة إلى تجمعات الباغوز الحالية.",
+      "sources": ["deir-baghuz-archaeology", "deir-baghuz-burials", "national-gazetteer-2"]
+    },
+    {
+      "id": "historical-deir-nahama", "ar": "النحّامة القديمة قرب البوكمال", "en": "Old al-Nahama near Abu Kamal", "aliases": ["النحامة", "النحّامة", "البوكمال القديمة"],
+      "type": "historical", "g": "sy-deir-ez-zor", "d": "sy-deir-ez-zor-abu-kamal",
+      "historyStatus": ["abandoned"],
+      "summary": "الموضع النهري الأول الذي ارتبط بنشأة البوكمال. تصف الموسوعة العربية قيام تجمّع سكني عند النحّامة، ثم محاولات الانتقال منه بسبب فيضانات الفرات. نشأ عمران المدينة الحالي لاحقًا حول موقع آخر في أواخر العهد العثماني.",
+      "historicalNote": "تصِف المراجع الموضع السابق بالقرب من النهر. تحديد نقطة النحّامة القديمة على الخريطة قيد التحقق.",
+      "sources": ["deir-bukamal-encyclopedia", "deir-bukamal-history"]
+    },
+    {
+      "id": "historical-deir-suspension-bridge", "ar": "موضع الجسر المعلّق في دير الزور", "en": "Historic Deir ez-Zor Cable-Stayed Bridge", "aliases": ["الجسر المعلق", "الجسر المعلّق", "جسر دير الزور المعلق"],
+      "type": "historical", "g": "sy-deir-ez-zor",
+      "lat": 35.344833, "lon": 40.151, "approximateCoordinates": true,
+      "historyStatus": ["destroyed"],
+      "summary": "معبر تاريخي فوق الفرات بُني في عهد الانتداب الفرنسي، وعُرف محليًا بالجسر المعلّق. تميّز باستخدام كوابل مائلة تحمل سطحه من أبراج النهر، وأصبح من معالم المشاة والمدينة. وثّقت تقارير انهيار أجزاء منه في أيار ٢٠١٣.",
+      "events": [{"label": "وُثّق انهيار أجزاء من الجسر في أيار", "year": 2013, "source": "deir-bridge-damage"}],
+      "sources": ["deir-bridge-heritage", "deir-bridge-position", "deir-bridge-damage"]
     },
     {
       "id": "historical-amrit", "ar": "عمريت", "en": "Amrit (Marathos)", "aliases": ["ماراتوس", "ماراتُس"],
