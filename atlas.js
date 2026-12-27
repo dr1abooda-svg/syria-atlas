@@ -217,6 +217,9 @@ function openDetails(row) {
     facts.append(item);
   }
   pane.append(facts);
+  if (row.administrativeBoundarySource) {
+    pane.append(element('p', 'حُدّدت الناحية بمطابقة موقع النقطة مع حدود أوتشا لعام ٢٠٢٠.', 'place-path'));
+  }
   if (row.summary) {
     const summary = element('p', row.summary);
     if (row.summaryReference) {

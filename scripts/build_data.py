@@ -283,6 +283,14 @@ LINKS = {
     "mureybet-van-loon-position": ["بيير دوكوس، تل المريبط، إحداثيات موريتس فان لون المنشورة في تقرير الحفريات", "https://excerpts.numilog.com/books/9782222023548.pdf#page=4"],
     "mureybet-getty": ["معهد غيتي للأبحاث، موقع المريبط في قاموس الأسماء الجغرافية", "https://www.getty.edu/vow/TGNFullDisplay?subjectid=6004034"],
     "mureybet-exoriente": ["جمعية إكس أورينته، موضع تل المريبط في قاعدة تأريخ العصر الحجري الحديث", "https://www.exoriente.org/associated_projects/ppnd_site.php?s=44"],
+    "sabi-abyad-excavations": ["متحف الآثار الوطني في لايدن، تقرير حفريات تل صبي أبيض الأول وإحداثياته", "https://www.rmo.nl/wp-content/uploads/2022/01/2014-Palma-11-Excavations-at-Late-Neolithic-Tell-Sabi-Abyad-Syria.pdf#page=21"],
+    "hammam-turkman-leiden": ["جامعة لايدن، بعثة تل حمام التركمان", "https://www.universiteitleiden.nl/en/research/research-projects/archaeology/tell-hammam-syria"],
+    "hammam-turkman-ademnes": ["قاعدة ADEM NES، موضع تل حمام التركمان وأطوار الاستيطان", "https://www.ademnes.de/db/site.php?s=840"],
+    "hammam-turkman-encyclopedia": ["موسوعة الآثار في سورية، تل حمام التركمان", "https://arab-ency.com.sy/archeology/details/166879"],
+    "damishliyya-survey": ["بيتر أكرمانس، مسح العصر الحجري الحديث في وادي البليخ وحفريات تل الدامشلية", "https://www.persee.fr/doc/paleo_0153-9345_1989_num_15_1_4490?pageId=T1_123"],
+    "damishliyya-encyclopedia": ["موسوعة الآثار في سورية، تل الدامشلية", "https://www.arab-ency.com.sy/archeology/overview/167018"],
+    "bia-encyclopedia": ["موسوعة الآثار في سورية، تل البيعة وتوتول", "https://arab-ency.com.sy/archeology/details/166413"],
+    "bia-asor-position": ["مبادرة التراث الثقافي التابعة لـ ASOR، إحداثيات تل البيعة في تقرير ٣٠ أيلول ٢٠١٤", "https://www.asor.org/wp-content/uploads/2019/09/ASOR_CHI_Weekly_Report_09r.pdf#page=61"],
     "jerf-lyon": ["دانييل ستوردور وتوما مارغيرون، موضع جرف الأحمر وعمارته", "https://www.persee.fr/doc/mom_1274-6525_1998_act_28_1_1102?pageId=T2_94"],
     "jerf-inundation": ["مجلة علم الآثار، توثيق غمر قرية جرف الأحمر عام ١٩٩٩", "https://archive.archaeology.org/0011/abstracts/farmers.html"],
     "jurn-before-dam": ["أرشيف التراث السوري، قرية جرن كبير قبل غمرها بمياه سد تشرين", "https://syrian-heritage.org/das-dorf-jurn-kabir-vor-seiner-flutung-durch-den-tishrin-staudamm/"],
@@ -747,6 +755,30 @@ def historical_geonames(admin, localities, curated, governorate_areas):
                         catalogue.setdefault(clean(label), []).append(description)
 
 
+def assign_historical_subdistricts(rows, admin, boundary_path):
+    from shapely.geometry import Point
+    from shapely.strtree import STRtree
+
+    scopes = {row["code"]: row for row in admin if row["type"] == "subdistrict" and row.get("code")}
+    areas = read_source_areas(boundary_path, 3)
+    codes = list(areas)
+    tree = STRtree(list(areas.values()))
+    for row in rows:
+        if (row["type"] != "historical" or row.get("n") or
+                row.get("lat") is None or row.get("lon") is None):
+            continue
+        matches = tree.query(Point(row["lon"], row["lat"]), predicate="within")
+        if len(matches) != 1:
+            continue
+        scope = scopes.get(codes[matches[0]])
+        if not scope or row.get("g") != scope["g"] or row.get("d") not in (None, scope["d"]):
+            continue
+        row.update(d=scope["d"], n=scope["id"], administrativeBoundarySource="boundaries")
+        sources = row.setdefault("sources", [])
+        if "boundaries" not in sources:
+            sources.append("boundaries")
+
+
 def add_editorial_details(rows, enrichment):
     for row in rows:
         additions = enrichment.get(row.get("code")) or enrichment.get(row["id"], {})
@@ -1110,6 +1142,7 @@ def main():
     assert set(mapped_review.get("historical", {}).values()) <= {
         row["id"] for row in localities if row["type"] == "historical"
     }
+    assign_historical_subdistricts(localities, admin, args.boundaries)
     add_golan_documentation(localities, editorial["golanDocumentation"])
     gazetteer_1945 = json.loads((ROOT / "scripts" / "gazetteer-1945.json").read_text(encoding="utf-8"))
     gazetteer_1945_population_count = add_1945_gazetteer(localities, gazetteer_1945)
