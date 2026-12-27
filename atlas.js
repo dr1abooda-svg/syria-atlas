@@ -759,6 +759,9 @@ function renderCoverage() {
   if (metadata.comparison?.historical_confirmed) {
     extras.push(`مواضع أُحيلت إلى الطبقة التاريخية بعد مقارنة المصادر: ${number.format(metadata.comparison.historical_confirmed)}.`);
   }
+  if (metadata.reviewedPositionCount) {
+    extras.push(`مواضع روجعت إحداثياتها وعُرضت نقاطها التقريبية وفق المصدر المشار إليه في بطاقاتها: ${number.format(metadata.reviewedPositionCount)}.`);
+  }
   if (metadata.comparison?.awaits_review) extras.push(`سجلات المقارنة التي بقيت للمراجعة قبل إدراجها: ${number.format(metadata.comparison.awaits_review)}.`);
   if (metadata.comparison?.outside_confirmed && metadata.reviewSources?.length) {
     const reviewed = element('details');

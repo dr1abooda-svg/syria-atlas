@@ -104,6 +104,10 @@ LINKS = {
     "iraq-zummar-walid": ["السومرية، توثيق اسم قرية الوليد في ناحية زمار بنينوى", "https://www.alsumaria.tv/news/65729"],
     "hasakah-decree-1962": ["المرسوم التشريعي رقم ٩٤ لعام ١٩٦٢، جدول قرى ناحية تل حميس", "https://www.bunud.ai/sy/laws/legislative-decree-94-1962"],
     "ocha-talbiseh-map": ["أوتشا، الخريطة المرجعية لناحية تلبيسة", "https://humanitarianatlas.org/syria/othermaps/homs/ocharosyr_talbiseh_subdistrict_SY040401.pdf#page=1"],
+    "north-press-um-huwaysh": ["وكالة نورث برس، تقرير من قرية أم حويش في ريف عين عيسى", "https://npasyria.com/104209/"],
+    "snhr-kafifeh": ["الشبكة السورية لحقوق الإنسان، توثيق يرد فيه اسما قريتي كفيفة وكور حسن", "https://news.snhr.org/ar/2019/10/27/قوات-سوريا-الديمقراطية-تقتل-مدنياً-في-9/"],
+    "dgams-ali-kasun": ["المديرية العامة للآثار والمتاحف، بيان بشأن تل الشيخ علي في السلمية", "https://syrianmemory.org/archive/documents/6acbdc5acc35d05acbbd4649"],
+    "burziya-encyclopedia": ["الموسوعة العربية، موسوعة الآثار في سورية، قلعة برزية", "https://arab-ency.com.sy/archeology/details/166287"],
     "iraq-faysh-khabur": ["المفوضية العليا المستقلة للانتخابات في العراق، مراكز محافظة دهوك", "https://ihec.iq/13743-2/"],
     "lebanon-kfar-nun": ["نقابة الطوبوغرافيين المجازين في لبنان، المناطق العقارية المعتمدة", "https://ogtl.org.lb/Details/1049/أسماء-المناطق-العقارية-المعتمدة"],
     "lebanon-morh": ["Falling Rain، مرح الوعرة في البقاع", "https://fallingrain.com/world/LE/08/Morh_el_Ouaarat.html"],
@@ -670,8 +674,34 @@ def add_editorial_details(rows, enrichment):
         for key, value in additions.items():
             if key in {"sources", "aliases", "historyStatus"}:
                 row[key] = list(dict.fromkeys([*row.get(key, []), *value]))
+            elif key == "events":
+                row.setdefault(key, []).extend(value)
             else:
                 row[key] = value
+
+
+def apply_reviewed_positions(rows, admin, boundary_path, reviews):
+    from shapely.geometry import Point, shape
+    from shapely.validation import make_valid
+
+    by_reference = {row.get("code") or row["id"]: row for row in rows}
+    codes = {row["id"]: row["code"] for row in admin if row.get("code")}
+    with zipfile.ZipFile(boundary_path) as archive:
+        boundaries = json.loads(archive.read("syr_admin3.geojson"))["features"]
+    needed = {codes[by_reference[reference]["n"]] for reference in reviews}
+    areas = {feature["properties"]["adm3_srcid"]: make_valid(shape(feature["geometry"]))
+             for feature in boundaries if feature["properties"]["adm3_srcid"] in needed}
+    for reference, entry in reviews.items():
+        row = by_reference[reference]
+        lat, lon = entry["coordinates"]
+        if not areas[codes[row["n"]]].covers(Point(lon, lat)):
+            raise ValueError(f"Reviewed position is outside the assigned subdistrict: {reference}")
+        row.update(lat=lat, lon=lon, approximateCoordinates=True)
+        row.pop("mapSource", None)
+        row.pop("elevation", None)
+        source = entry["source"]
+        row.setdefault("events", []).append({"label": entry["label"], "source": source, "url": entry["url"]})
+        row["sources"] = list(dict.fromkeys([*row["sources"], source]))
 
 
 def audit_ocha_codes(localities, locations, neighbourhoods):
@@ -927,6 +957,7 @@ def main():
     afrin_references = json.loads((ROOT / "scripts" / "afrin-references.json").read_text(encoding="utf-8"))
     afrin_reference_count = add_afrin_references(localities, admin, afrin_references)
     add_editorial_details(localities, editorial["enrichment"])
+    apply_reviewed_positions(localities, admin, args.boundaries, editorial["positionReview"])
     add_administrative_history(localities, editorial["administrativeHistory"])
     boundaries(args.boundaries, admin)
     historical_geonames(admin, localities, editorial["historical"], governorate_areas)
@@ -1005,6 +1036,7 @@ def main():
         "afrinAddedCount": len(afrin_references["settlements"]),
         "missingArabic": sum(not row.get("ar") for row in localities),
         "comparison": comparison,
+        "reviewedPositionCount": len(editorial["positionReview"]),
         "pendingReview": pending_review,
         "reviewSources": sorted(set(mapped_review["outside"].values())),
         "mapSnapshots": snapshots,
