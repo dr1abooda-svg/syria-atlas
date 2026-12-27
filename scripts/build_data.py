@@ -77,6 +77,10 @@ LINKS = {
     "kafr-1925": ["المركز الإسلامي للدراسات الاستراتيجية، معركة الكفر في الثورة السورية الكبرى", "https://www.iicss.iq/?id=4045"],
     "sheikh-saad-heritage": ["درعا ٢٤، آثار الشيخ سعد ومعالمها", "https://daraa24.org/الشيخ-سعد/"],
     "great-karatin-archaeology": ["صحيفة الثورة، كراتين الكبير والمدينة الأثرية شرقي المعرة", "https://thawra.sy/local/تاروتين-إمبوريوم-عنبر-للتجارة/"],
+    "karatin-stephen-map": ["أطلس Vici، موضع كنيسة القديس إسطفانوس في تاروتيا", "https://vici.org/vici/69656"],
+    "dalloza-map": ["أطلس Vici، الموقع المرجعي لدللوزة", "https://vici.org/vici/67716"],
+    "hazarine-site-monitor": ["مبادرة حماية التراث، تقرير تل حزارين الأثري، نيسان ٢٠١٨", "https://hpi.tda-sy.org/ar/content/614/618/تقارير-مراقبي-الموقع/تل-حزارين-الأثري"],
+    "bizzos-ifpo-photo": ["أرشيف المعهد الفرنسي للشرق الأدنى، توثيق كنيسة بيزوس وإحداثياتها", "https://commons.wikimedia.org/wiki/File:Syrie_du_Nord,_gouvernorat_d%27Idlib,_Ruweiha,_%C3%A9glise_de_Bissos_(M%C3%A9diHAL_3199696).jpg"],
     "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
     "golan-encyclopedia": ["الموسوعة العربية، الجولان السوري المحتل", "https://arabica.dohainstitute.org/Pages/the-occupied-syrian-golan.aspx"],
     "golan-village-history": ["دراسة مستوطنات الجولان في أواخر العهد العثماني، وفيها الصرمان والمدارية", "https://ngsba.org/wp-content/uploads/2025/01/Excavations-at-Naaran-and-Farj_978-0-87820-241-6.pdf#page=53"],
@@ -331,6 +335,9 @@ LINKS = {
     "dar-qita-encyclopedia": ["موسوعة الآثار في سورية، دار قيتا", "https://arab-ency.com.sy/archeology/details/167015"],
     "dehes-archaeology": ["أوابد سورية، قرية داحس الأثرية", "https://monumentsofsyria.com/places/dayhis-or-dehes-داحس/"],
     "zawiya-park-four": ["جمعية سوريون من أجل التراث، توثيق قرى متنزه جبل الزاوية الأثري رقم ٤", "https://syriansforheritage.org/?lang=ar&p=4258"],
+    "zawiya-park-five": ["جمعية سوريون من أجل التراث، توثيق متنزه رويحة وجرادة", "https://syriansforheritage.org/?lang=ar&p=4382"],
+    "al-ala-park-six": ["جمعية سوريون من أجل التراث، توثيق متنزه الجبل الأعلى", "https://syriansforheritage.org/?lang=ar&p=3866"],
+    "wastani-park-eight": ["جمعية سوريون من أجل التراث، توثيق متنزه الجبل الوسطاني", "https://syriansforheritage.org/?lang=ar&p=3059"],
     "pleiades": ["Pleiades، دليل المواضع القديمة، المساهمون، CC BY 3.0", "https://pleiades.stoa.org/downloads"],
     "dainst": ["iDAI.gazetteer، المعهد الألماني للآثار، CC BY", "https://gazetteer.dainst.org/"],
     "syriaca": ["The Syriac Gazetteer، الدليل السرياني للمواضع، Syriaca.org، CC BY", "https://syriaca.org/geo/about.html"],
@@ -1130,7 +1137,7 @@ def main():
     geographic_places = [row for row in localities if row["type"] not in {"historical", "context"}]
     counts = Counter(row["g"] for row in geographic_places)
     profiles = Counter(row["g"] for row in geographic_places if row.get("summary"))
-    map_counts = Counter(row["g"] for row in localities if row.get("mapSource"))
+    map_counts = Counter(row["g"] for row in geographic_places if row.get("lat") is not None and row.get("lon") is not None)
     historic_counts = Counter(row["g"] for row in localities if row["type"] == "historical")
     missing_names = Counter(row["g"] for row in localities if not row.get("ar"))
     locations, neighbourhoods = ocha_rows(INPUT / "ocha-settlements.xlsx")

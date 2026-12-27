@@ -181,6 +181,11 @@
     "historic-geonames-165897": "historical-qawas-flooded"
   },
   "settlementLinks": [
+    ["historical-karatin-al-kabir", "C4036", ["قرية كراتين الكبير الحالية", "آثار تاروتين إمبوريوم"]],
+    ["historical-idlib-bizzos", "C6607", ["رويحة في دليل التجمعات", "كنيسة بيزوس في رويحة الأثرية"]],
+    ["historical-idlib-jarada", "C3955", ["قرية جرادة الحالية", "موضع جرادة الأثري"]],
+    ["historical-idlib-qalb-lozeh", "C4173", ["قرية قلب لوزة", "كنيسة قلب لوزة"]],
+    ["historical-idlib-tell-hazarin", "C4056", ["قرية حزارين", "تل حزارين الأثري شرقي القرية"]],
     ["historical-safita-tower", "C5472", ["مدينة صافيتا", "البرج داخل المدينة"]],
     ["historical-hosn-suleiman-temple", "C7809", ["القرية المجاورة للمعبد", "مجمع بيتوكايكيه الأثري"]],
     ["historical-ayn-qadib-old", "C5422", ["قرية عين قضيب في الدليل الحديث", "القرية القديمة في الدراسة الأثرية"]],
@@ -417,6 +422,11 @@
     }
   ],
   "enrichment": {
+    "C4036": {
+      "summary": "تجمّع صغير في ناحية سنجار شرقي معرة النعمان. تقع آثار تاروتين إمبوريوم إلى الشمال الغربي من نقطة القرية في الدليل. وتُعرض آثار المدينة القديمة وكنيستها في بطاقة مستقلة عن تعداد القرية الحديثة.",
+      "sources": ["great-karatin-archaeology", "karatin-stephen-map"]
+    },
+    "C4280": {"aliases":["مجليا"]},
     "C5524": {
       "summary": "سبة بلدة ومركز ناحية في ريف صافيتا. يضع المعجم الناحية على السفح الشرقي للجبال الساحلية، وتضم قرى منها عين التينة. ومن معالم محيط البلدة مغارة سبة، وهي مغارة تتدرج قاعاتها من المدخل نحو قاعة سفلية.",
       "sources": ["national-gazetteer-3", "sibbeh-cave"]
@@ -3210,10 +3220,11 @@
     {
       "id": "historical-karatin-al-kabir", "ar": "كراتين الكبير الأثرية", "en": "Ancient Karatin al-Kabir", "aliases": ["تاروتين إمبوريوم", "Taroutia Emporion"],
       "type": "historical", "g": "sy-idlib", "d": "sy-idlib-maarrat-al-numan", "n": "sy-idlib-maarrat-al-numan-sanjar",
+      "lat": 35.65266, "lon": 36.956375, "approximateCoordinates": true,
       "summary": "من حواضر الكتلة البازلتية شرقي معرّة النعمان. بقي من عمرانها القديم سور وبقايا مبانٍ ونقوش يونانية، وتُعدّ كاتدرائية القديس إسطفانوس أبرز آثارها. يؤرّخها باحثون إلى مطلع القرن السادس، ويذكر المعجم استمرار الاستيطان إلى العهد المملوكي.",
-      "historicalNote": "تظهر آثار الحاضرة في الدليل بجانب سجل قرية كراتين الكبير الحديثة. إحداثيات هذا الموقع الأثري قيد التحقق.",
+      "historicalNote": "تعرض الخريطة نقطة الكنيسة المرجعية من أطلس Vici داخل الموضع الأثري. لقرية كراتين الكبير الحديثة بطاقة مستقلة.",
       "historyStatus": ["ruined-settlement"], "landmarks": ["كاتدرائية القديس إسطفانوس"],
-      "sources": ["national-gazetteer-5", "great-karatin-archaeology"]
+      "sources": ["national-gazetteer-5", "great-karatin-archaeology", "karatin-stephen-map"]
     },
     {
       "id": "historical-qawas-flooded", "ar": "قواص القديمة", "en": "Old Qawas", "aliases": ["قواس", "Qaouâs"],
@@ -3595,6 +3606,114 @@
       "historyStatus": ["ruined-settlement"],
       "summary": "أطلال قرية في المتنزه الثاني بجبل سمعان. يسجل تقييم إيكوموس بقايا منازل وكنيستين من العصر البيزنطي.",
       "sources": ["unesco-villages-eval-3", "dainst"]
+    },
+    {
+      "id": "historical-idlib-bizzos", "ar": "رويحة الأثرية (كنيسة بيزوس)", "en": "Ruweiha, Church of Bizzos", "aliases": ["الرويحة الأثرية", "كنيسة بيزوس", "كنيسة بيسوس"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-ariha", "n": "sy-idlib-ariha-ariha", "lat": 35.741822, "lon": 36.696260,
+      "summary": "تضم رويحة التاريخية منازل بيزنطية ومدافن، ومن أبرز مبانيها كنيسة بيزوس. يصف تقييم إيكوموس أقواسًا مستعرضة تدعم بهو الكنيسة، ويعدّها من الأمثلة المبكرة على هذا الأسلوب. تمثّل النقطة موضع الكنيسة الموثّق في أرشيف المعهد الفرنسي للشرق الأدنى.",
+      "habitation": "معلم في المتنزه الأثري الخامس في جبل الزاوية.",
+      "sources": ["unesco-villages-eval-4", "zawiya-park-five", "bizzos-ifpo-photo"]
+    },
+    {
+      "id": "historical-idlib-jarada", "ar": "جرادة الأثرية", "en": "Ancient Jerada", "aliases": ["الجرادة الأثرية", "برج جرادة"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-maarrat-al-numan", "n": "sy-idlib-maarrat-al-numan-ma-arrat-an-nu-man",
+      "lat": 35.7237971, "lon": 36.715902, "approximateCoordinates": true, "mapSource": "https://www.openstreetmap.org/node/4959227663",
+      "summary": "موضع أثري في المتنزه الخامس بجبل الزاوية، له برج حجري وكنيسة يؤرّخها إيكوموس إلى القرن الخامس الميلادي. تحتفظ الأرض بين جرادة ورويحة بآثار تقسيم الحقول إلى قطع مستطيلة تحدّها جدران حجرية منخفضة.",
+      "habitation": "تُعرض آثار جرادة ببطاقة مستقلة عن القرية الحالية.",
+      "sources": ["unesco-villages-eval-4", "zawiya-park-five", "odbl"]
+    },
+    {
+      "id": "historical-idlib-qalb-lozeh", "ar": "كنيسة قلب لوزة", "en": "Qalb Lozeh Basilica",
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-harem", "n": "sy-idlib-harem-qourqeena", "lat": 36.169065, "lon": 36.580768,
+      "summary": "بازيليكا في قلب القرية بالجبل الأعلى، يرجّح تقييم إيكوموس بناءها في أواخر القرن الخامس الميلادي. تحيط بها بقايا سور، ويتميّز مدخلها بأبعاده الكبيرة. تؤرخ وثائق التراث لإعادة السكن في القرية منذ القرن العاشر.",
+      "habitation": "معلم أثري داخل قرية قلب لوزة الحالية.",
+      "sources": ["unesco-villages-eval-4", "al-ala-park-six", "dainst"]
+    },
+    {
+      "id": "historical-idlib-shinshara", "ar": "شنشراح (خربة حاس)", "en": "Shinshara", "aliases": ["شنشراح", "خربة حاس", "Shinshirah"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-maarrat-al-numan", "n": "sy-idlib-maarrat-al-numan-kafr-nobol",
+      "lat": 35.639893, "lon": 36.568711, "approximateCoordinates": true, "mapSource": "https://www.openstreetmap.org/way/254760251",
+      "summary": "أطلال قرية جنوب البارة في المتنزه الرابع بجبل الزاوية. سجّل مسح سوريون من أجل التراث بيوتًا واسعة ونقوشًا يونانية وحمّامًا ومعصرة ومدافن. ويصف المسح بقايا مبنى قديم أعيد استعماله كنيسةً في القرن السادس الميلادي.",
+      "historyStatus": ["ruined-settlement"], "sources": ["unesco-villages-eval-3", "zawiya-park-four", "odbl"]
+    },
+    {
+      "id": "historical-idlib-btirsa", "ar": "بترسا الأثرية", "en": "Btirsa", "aliases": ["خربة بترسة", "بترسا", "Batrasa"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-ariha", "n": "sy-idlib-ariha-ehsem",
+      "lat": 35.6654617, "lon": 36.5440786, "approximateCoordinates": true, "mapSource": "https://www.openstreetmap.org/node/4959236356",
+      "summary": "أطلال قرية من المتنزه الرابع قرب مجليا الأثرية. اشتهر أحد أبنيتها باسم مسكن النحات، وهو مسكن نُحت جزء منه في الصخر وتظهر على جدرانه الداخلية عناصر زخرفية منحوتة.",
+      "historyStatus": ["ruined-settlement"], "sources": ["unesco-villages-eval-3", "zawiya-park-four", "odbl"]
+    },
+    {
+      "id": "historical-idlib-bshilla", "ar": "بشيلا الأثرية", "en": "Bshilla", "aliases": ["خراب بشلاه", "بشيلا", "Bchellah"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-ariha", "n": "sy-idlib-ariha-ehsem",
+      "lat": 35.655742, "lon": 36.5264192, "approximateCoordinates": true, "mapSource": "https://www.openstreetmap.org/node/572533084",
+      "summary": "أطلال قرية في المتنزه الرابع على منحدر يطل على منطقة البارة. يوثّق مسح الموقع بقايا عمارة القرية بين بساتين الزيتون والتين، ويرصد آثار قطع بعض حجارتها وإعادة استعمالها.",
+      "historyStatus": ["ruined-settlement"], "sources": ["unesco-villages-eval-3", "zawiya-park-four", "odbl"]
+    },
+    {
+      "id": "historical-idlib-wadi-martahun", "ar": "وادي مرتحون الأثري", "en": "Wadi Martahun", "aliases": ["وادي مرتحون", "Wadi Martaoum"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-ariha", "n": "sy-idlib-ariha-ehsem",
+      "lat": 35.6748519, "lon": 36.5152458, "approximateCoordinates": true, "mapSource": "https://www.openstreetmap.org/node/5658630375",
+      "summary": "موضع أثري في وادٍ من جبل الزاوية ضمن المتنزه الرابع. يميّز تقييم إيكوموس أبنية تشرف على الوادي ومجموعة مغاور منحوتة، وهي شواهد على استغلال المنحدر الصخري ضمن العمران القديم.",
+      "habitation": "تحدّد النقطة مجموعة الآثار في الوادي.",
+      "sources": ["unesco-villages-eval-3", "zawiya-park-four", "odbl"]
+    },
+    {
+      "id": "historical-idlib-rabia", "ar": "خربة ربيعة", "en": "Kherbet Rabi‘a", "aliases": ["ربيعة الأثرية", "Rabiaa"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-ariha", "n": "sy-idlib-ariha-ehsem",
+      "lat": 35.6555797, "lon": 36.5804755, "approximateCoordinates": true, "mapSource": "https://www.openstreetmap.org/node/5659564569",
+      "summary": "قرية أثرية في المتنزه الرابع، شمال شرقي شنشراح. يصف توثيق سوريون من أجل التراث بقايا مبانٍ سكنية وحمّامًا في الجهة الشمالية الشرقية من البيوت، ودار معمودية وكنيستين ومدفنًا منحوتًا في الصخر.",
+      "historyStatus": ["ruined-settlement"], "sources": ["unesco-villages-eval-3", "zawiya-park-four", "odbl"]
+    },
+    {
+      "id": "historical-idlib-dalloza", "ar": "دللوزة الأثرية", "en": "Dalloza", "aliases": ["دللوزة", "Dellozeh"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-ariha", "n": "sy-idlib-ariha-ehsem",
+      "lat": 35.700001, "lon": 36.578831, "approximateCoordinates": true,
+      "summary": "قرية أثرية في منخفض محاط بالهضاب بين إحسم ودير سنبل ضمن المتنزه الرابع. تبرز فيها مساكن ما زالت واجهاتها وطوابقها الحجرية قابلة للقراءة، ومدافن أرضية شبيهة بمدافن القرى المجاورة.",
+      "historyStatus": ["ruined-settlement"], "sources": ["unesco-villages-eval-3", "zawiya-park-four", "dalloza-map"]
+    },
+    {
+      "id": "historical-idlib-kfeir", "ar": "الكفير الأثري (الجبل الأعلى)", "en": "Ancient Kfeir, Jabal al-A‘la", "aliases": ["الكفير الأثري", "Kfeir"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-harem", "n": "sy-idlib-harem-qourqeena",
+      "lat": 36.1860174, "lon": 36.5664797, "approximateCoordinates": true, "mapSource": "https://www.openstreetmap.org/node/5659624087",
+      "summary": "قرية أثرية معزولة في المتنزه السادس بالجبل الأعلى. يشير تقييم إيكوموس إلى مساكن من مراحل مختلفة وكنيسة غنية بالزخارف، وإلى عدة معاصر بينها معصرة تحت الأرض.",
+      "historyStatus": ["ruined-settlement"], "sources": ["unesco-villages-eval-4", "al-ala-park-six", "odbl"]
+    },
+    {
+      "id": "historical-idlib-khirbet-al-khatib", "ar": "خربة الخطيب", "en": "Khirbet al-Khatib", "aliases": ["خربة الخطيب الأثرية"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-harem", "n": "sy-idlib-harem-qourqeena",
+      "lat": 36.2137413, "lon": 36.6386117, "approximateCoordinates": true, "mapSource": "https://www.openstreetmap.org/node/2609442544",
+      "summary": "موضع في المتنزه السابع في جبل باريشا. يذكر تقييم إيكوموس معبدًا من القرنين الثاني والثالث الميلاديين، وبقايا بازيليكا بيزنطية ذات أعمدة ومبنى للمعمودية.",
+      "historyStatus": ["ruined-settlement"], "sources": ["unesco-villages-eval-4", "odbl"]
+    },
+    {
+      "id": "historical-idlib-benasra", "ar": "خراب بنصرة", "en": "Benasra", "aliases": ["بنصرة", "بناصرة", "Binsira"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-jisr-al-shughur", "n": "sy-idlib-jisr-al-shughur-darkosh",
+      "lat": 36.0117768, "lon": 36.4136572, "approximateCoordinates": true, "mapSource": "https://www.openstreetmap.org/node/5659627698",
+      "summary": "أطلال تجمع على جرف فوق وادٍ غرب الفاسوق في الجبل الوسطاني. سجّل مسح سوريون من أجل التراث مغاور ذات وظائف دينية وكنيستين متجاورتين من مرحلتين مختلفتين تتشاركان ساحةً.",
+      "historyStatus": ["ruined-settlement"], "sources": ["unesco-villages-eval-4", "wastani-park-eight", "odbl"]
+    },
+    {
+      "id": "historical-idlib-fassouq", "ar": "الفاسوق الأثري", "en": "Al-Fassouq", "aliases": ["الفاسوق", "الفسوق"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-harem", "n": "sy-idlib-harem-armanaz",
+      "lat": 36.0202214, "lon": 36.451295, "approximateCoordinates": true, "mapSource": "https://www.openstreetmap.org/node/5659627699",
+      "summary": "قرية قديمة جنوب كفر عقارب ضمن المتنزه الثامن، وفيها كنيستان متجاورتان ومساكن حجرية ومدافن ومعاصر. يوثّق مسح سوريون من أجل التراث استعمال سكان محليين بعض الأبنية والمغاور خلال الفترة التي رصدها.",
+      "habitation": "وثّق المسح تجمعًا سكنيًا صغيرًا داخل الموضع في وقت الزيارة.",
+      "sources": ["unesco-villages-eval-4", "wastani-park-eight", "odbl"]
+    },
+    {
+      "id": "historical-idlib-kafr-aqareb", "ar": "كفر عقارب الأثرية", "en": "Kafr Aqareb", "aliases": ["كفر عقارب", "كفر عقاب"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-harem", "n": "sy-idlib-harem-armanaz",
+      "lat": 36.0342734, "lon": 36.4419934, "approximateCoordinates": true, "mapSource": "https://www.openstreetmap.org/node/2609456173",
+      "summary": "أطلال قرية في الجبل الوسطاني تُعرف في توثيق سوريون من أجل التراث باسم كفر عقاب. يسجّل إيكوموس آثار مبنى إداري روماني وبازيليكا بيزنطية وخزان مياه جماعي، وبقايا الطريق الروماني الذي كان يمتد نحو أنطاكية.",
+      "historyStatus": ["ruined-settlement"], "sources": ["unesco-villages-eval-4", "wastani-park-eight", "odbl"]
+    },
+    {
+      "id": "historical-idlib-tell-hazarin", "ar": "تل حزارين الأثري", "en": "Tell Hazarin", "aliases": ["تل القناطر"],
+      "type": "historical", "g": "sy-idlib", "d": "sy-idlib-maarrat-al-numan", "n": "sy-idlib-maarrat-al-numan-kafr-nobol",
+      "summary": "تل أثري شرقي قرية حزارين، يُعرف محليًا بتل القناطر. أفرد المعجم مدخلًا للتل وذكر لقى فخارية ومنحوتات. وتوثّق مبادرة حماية التراث الموضع تحت اسمه المحلي في تقرير صدر في نيسان ٢٠١٨.",
+      "habitation": "إحداثيات التل قيد التحقق.",
+      "sources": ["national-gazetteer-3", "hazarine-site-monitor"]
     },
     {
       "id": "historical-baouda", "ar": "باعودا", "en": "Ba'uda", "aliases": ["باعودة"],

@@ -682,7 +682,7 @@ function renderCoverage() {
   get('place-count').textContent = number.format(metadata.count);
   const table = element('table', undefined, 'coverage-table');
   const head = table.createTHead().insertRow();
-  for (const label of ['المحافظة', 'جغرافية', 'منها خرائطية', 'منها بنبذة', 'تاريخية', 'بلا اسم عربي']) {
+  for (const label of ['المحافظة', 'جغرافية', 'منها على الخريطة', 'منها بنبذة', 'تاريخية', 'بلا اسم عربي']) {
     const header = element('th', label);
     header.scope = 'col';
     head.append(header);
