@@ -329,7 +329,7 @@ function openDetails(row) {
       element('p', 'المسافة التقريبية بخط مستقيم إلى النقطة المرجعية للمعلم. يصف الرابط الموقع الأثري ومصدره.'), nearby);
   }
   pane.append(element('h3', 'المراجع'), sourceList([
-    ...(row.type === 'historical' ? [] : ['opensyria']),
+    ...(row.type === 'historical' || (row.mapSource && !row.code) ? [] : ['opensyria']),
     ...(row.sources || []), ...(row.population?.sourceIds || []), ...(row.area?.sourceIds || []),
     ...(Number.isInteger(row.census2004) ? [censusSource] : []),
     ...(row.elevationModel ? ['terrain'] : [])
@@ -340,10 +340,18 @@ function openDetails(row) {
     pane.append(reference);
   }
   if (row.mapSource) {
-    pane.append(element('p', 'التصنيف من سجل خرائطي مفتوح، ولم يُطابق في دليل التجمعات السكانية.'));
     const reference = element('a', 'عرض السجل في OpenStreetMap');
     reference.href = row.mapSource;
-    pane.append(reference);
+    const paragraph = element('p');
+    paragraph.append(reference);
+    pane.append(paragraph);
+  }
+  if (row.censusMapSource) {
+    const reference = element('a', 'المرجع الخرائطي لمطابقة اسم التعداد');
+    reference.href = row.censusMapSource;
+    const paragraph = element('p');
+    paragraph.append(reference);
+    pane.append(paragraph);
   }
   get('place-close').textContent = map && hasPoint(row) ? 'العودة إلى الخريطة' : 'إغلاق البطاقة';
   if (dialog.open) {

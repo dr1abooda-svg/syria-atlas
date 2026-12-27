@@ -31,6 +31,9 @@ LINKS = {
     "geoboundaries-syr": ["geoBoundaries، الحدود الإدارية", "https://www.geoboundaries.org/"],
     "uscb-syria-population": ["البيانات الإدارية والسكانية المؤرخة، HDX", "https://data.humdata.org/dataset/syria-subnational-boundaries-and-tabular-data"],
     CENSUS_SOURCE: ["المكتب المركزي للإحصاء السوري، تعداد السكان والمساكن ٢٠٠٤، جداول نشرها تيم بيسبياتوف", "https://pop-stat.mashke.org/syria-census-2004.htm"],
+    "tirej-kurdo": ["تيريج عفرين، قرى ناحية بلبل، كردو، ٢٠١٣", "https://www.tirejafrin.com/site/kura%20afrin%20%20%20bilbile%20-%20Kurdo.htm"],
+    "daraa-press-jubeiliye": ["درعا برس، توثيق قرية الجبيلية في ريف نوى", "https://daraapress.com/%D9%86%D9%88%D8%A7%D8%AD%D9%8A-%D9%88%D9%82%D8%B1%D9%89-%D8%AF%D8%B1%D8%B9%D8%A7/%D8%A7%D9%84%D8%AC%D8%A8%D9%8A%D9%84%D9%8A%D8%A9/"],
+    "north-press-afnan-cotton": ["نورث برس، زراعة القطن في ريف الرقة الجنوبي، ٢٠٢٠", "https://npasyria.com/39606/"],
     "syria-census-2004-ariha": ["المكتب المركزي للإحصاء السوري، الجدول الأصلي لناحية مركز أريحا، تعداد ٢٠٠٤", "https://web.archive.org/web/20130206104040id_/http://www.cbssyr.org/new%20web%20site/General_census/census_2004/NH/TAB07-24-2004.htm"],
     "jihat": ["جهات سورية، دليل مقارن للأسماء والتبعية", "https://jihat.org/settlements"],
     "odbl": ["مساهمو OpenStreetMap، رخصة قاعدة البيانات المفتوحة ODbL 1.0", "https://www.openstreetmap.org/copyright"],
@@ -772,10 +775,31 @@ def audit_ocha_codes(localities, locations, neighbourhoods):
     return audit
 
 
-def add_census_counts(units, rows, locations, neighbourhoods, reviewed, supplemental):
+def add_census_counts(units, rows, locations, neighbourhoods, reviewed, supplemental, verified_map_links):
     census_path = INPUT / "population-statistics-census-2004.htm"
-    matched, audit, _ = matching_counts(census_path, locations, neighbourhoods, units, rows, reviewed,
-                                        supplemental=supplemental)
+    matched, audit, unresolved = matching_counts(census_path, locations, neighbourhoods, units, rows, reviewed,
+                                                 supplemental=supplemental)
+    census_keys = {(place.province, place.district, place.subdistrict, place.city, place.name, place.population): place
+                   for _, place, _ in unresolved}
+    atlas_rows = {row.get("code") or row["id"]: row for row in rows}
+    for entry in verified_map_links:
+        reference = entry.get("reference") or entry["settlement"]["id"]
+        row = atlas_rows.get(reference)
+        if reference in matched or not row or row["n"] != entry["scope"]:
+            raise ValueError(f"Invalid or already matched census reference: {reference}")
+        try:
+            place = census_keys.pop(tuple(entry["census"]))
+        except KeyError as error:
+            raise ValueError(f"Missing or already matched census row for {reference}") from error
+        evidence = f"https://www.openstreetmap.org/node/{entry['node']}"
+        if row.get("mapSource") != evidence:
+            row["censusMapSource"] = evidence
+            row["sources"] = list(dict.fromkeys([*row.get("sources", []), "odbl"]))
+        if place.name not in (row.get("ar"), *row.get("aliases", ())):
+            row.setdefault("aliases", []).append(place.name)
+        matched[reference] = place
+        audit["neighbourhoods" if place.city else "localities"] += 1
+        audit["unmatched"] -= 1
     links = {}
     replaced = 0
     for row in rows:
@@ -1050,7 +1074,10 @@ def main():
     afrin_references = json.loads((ROOT / "scripts" / "afrin-references.json").read_text(encoding="utf-8"))
     afrin_reference_count = add_afrin_references(localities, admin, afrin_references)
     kasab_places = json.loads((ROOT / "scripts" / "kasab-places.json").read_text(encoding="utf-8"))
-    add_reviewed_settlements(localities, admin, args.boundaries, kasab_places + editorial["reviewedSettlements"])
+    verified_map_links = json.loads((ROOT / "scripts" / "census-map-references.json").read_text(encoding="utf-8"))
+    census_settlements = [entry["settlement"] for entry in verified_map_links if "settlement" in entry]
+    add_reviewed_settlements(localities, admin, args.boundaries,
+                             kasab_places + editorial["reviewedSettlements"] + census_settlements)
     add_editorial_details(localities, editorial["enrichment"])
     apply_reviewed_positions(localities, admin, args.boundaries, editorial["positionReview"])
     add_administrative_history(localities, editorial["administrativeHistory"])
@@ -1103,7 +1130,7 @@ def main():
     supplemental_census.update({entry["id"]: entry["censusName"] for entry in editorial["reviewedSettlements"]
                                 if entry.get("censusName")})
     census_audit = add_census_counts(admin, localities, locations, neighbourhoods, editorial["censusReviewedNames"],
-                                    supplemental_census)
+                                    supplemental_census, verified_map_links)
     administrative_references = json.loads((ROOT / "scripts" / "administrative-references-1952.json").read_text(encoding="utf-8"))
     add_administrative_history(localities, administrative_references)
     administrative_decisions = json.loads((ROOT / "scripts" / "administrative-decisions-1952.json").read_text(encoding="utf-8"))
