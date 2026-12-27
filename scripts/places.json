@@ -348,11 +348,57 @@
       "ar": "قرقبيزة",
       "aliases": ["قرق بيزة", "كرك بيزة", "قرقبيزه"],
       "summary": "موضع أثري في جبل الأعلى بريف إدلب. ظلت فيه بقايا كنيسة بيزنطية، إلى جانب آثار أبنية ريفية ومعاصر.",
+      "historyStatus": ["ruined-settlement"],
       "landmarks": ["بقايا الكنيسة البيزنطية"],
-      "sources": ["qarqbizeh-ar", "unesco-villages"]
+      "sources": ["qarqbizeh-ar", "qarqbizeh-archnet", "unesco-villages"]
     }
   },
   "historical": [
+    {
+      "id": "historic-geonames-12208730",
+      "ar": "خربة الشريك",
+      "en": "Khirbat ash Sharik",
+      "aliases": ["شريك الجيزة", "الشريّك"],
+      "type": "historical",
+      "g": "sy-daraa",
+      "lat": 32.57650,
+      "lon": 36.28519,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "موضع قرية قديمة بين الجيزة والطيبة والمسيفرة شرقي درعا. يصف التوثيق المحلي مراحل أعيد فيها السكن ثم هُجرت القرية. يسجّلها دليل الأسماء الجغرافية اليوم باسم خربة الشريك.",
+      "referenceUrl": "https://www.geonames.org/12208730/khirbat-ash-sharik.html",
+      "sources": ["geonames-sy", "sharik-history", "sharik-hawran"]
+    },
+    {
+      "id": "historic-geonames-164668",
+      "ar": "سرجيلا",
+      "en": "Serjilla",
+      "aliases": ["سرجيلا الأثرية", "خربة سرجيلا", "Sergilla"],
+      "type": "historical",
+      "g": "sy-idlib",
+      "lat": 35.67119,
+      "lon": 36.58433,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "أطلال قرية في وادٍ من جبل الزاوية قرب البارة. يميّز ملف الترشيح للتراث العالمي بين مساكن رومانية بسيطة في قاع الوادي ومبانٍ بيزنطية أكبر في أعلاه.",
+      "landmarks": ["الحمّام العام", "الكنيسة", "معاصر الزيتون", "المدافن"],
+      "events": [{"label": "أُدرجت ضمن قرى شمال سوريا القديمة على قائمة التراث العالمي", "year": 2011, "source": "unesco-villages"}],
+      "referenceUrl": "https://www.geonames.org/164668/khirbat-sirjilla.html",
+      "sources": ["geonames-sy", "serjilla-unesco", "serjilla-tsukuba", "unesco-villages"]
+    },
+    {
+      "id": "historical-baqirha",
+      "ar": "باقرحا",
+      "en": "Baqirha",
+      "aliases": ["بقيرحا", "باقرحا الأثرية"],
+      "type": "historical",
+      "g": "sy-idlib",
+      "lat": 36.206055,
+      "lon": 36.659449,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "قرية أثرية على جبل باريشا، تشرف على سهل سرمدا. تحوي بقايا من العصرين الروماني والبيزنطي، وتشير المعاصر المنحوتة في الصخر إلى دور الزيتون والكرمة في اقتصادها القديم.",
+      "landmarks": ["آثار المعبد الروماني", "الكنيستان الغربية والشرقية", "معاصر منحوتة في الصخر"],
+      "events": [{"label": "تؤرّخ الكتابات اليونانية انتهاء أعمال بناء المعبد الروماني", "year": 161, "source": "baqirha-encyclopedia"}],
+      "sources": ["baqirha-pleiades", "baqirha-encyclopedia", "unesco-villages"]
+    },
     {
       "id": "historical-fiq",
       "ar": "فيق",
