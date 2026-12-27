@@ -948,7 +948,9 @@ async function start() {
         }
         applySearch();
         const unit = byId.get(get('subdistrict').value || get('district').value || get('governorate').value);
-        if (unit && map && hasPoint(unit)) map.setView([unit.lat, unit.lon], unit.type === 'subdistrict' ? 10 : 8);
+        if (unit && map && hasPoint(unit)) {
+          map.setView([unit.lat, unit.lon], unit.type === 'subdistrict' ? 10 : 8, {animate:false});
+        }
       });
     }
     for (const [id, step] of [['previous', -1], ['next', 1]]) {
