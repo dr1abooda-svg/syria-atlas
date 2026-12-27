@@ -112,6 +112,12 @@
   },
   "reviewedSettlements": [
     {
+      "id": "sy-tartus-ain-al-jurn", "ar": "عين الجرن", "en": "Ayn al Jurn", "type": "village", "n": "sy-tartus-safita-sisniyyeh",
+      "lat": 34.77337, "lon": 36.15149, "approximateCoordinates": true,
+      "summary": "تجمّع في ريف صافيتا قرب السيسنية وعين دابش. يضع مسح عاصور وبجمعاش التجمع الأثري في أراضي عين الجرن، ويذكر استمرار تداول اسم عاصور لدى أهل المنطقة. تحدد النقطة موضع القرية في دليل الأسماء الجغرافية.",
+      "referenceUrl": "https://www.geonames.org/172209/ayn-al-jurn.html", "sources": ["geonames-sy","safita-field-survey"]
+    },
+    {
       "id": "sy-khabur-tell-bureij", "ar": "تل بريج", "en": "Tell Bureij",
       "n": "sy-al-hasakah-al-hasakah-tal-tamer", "type": "village",
       "lat": 36.5700784, "lon": 40.5441187, "mapSource": "https://www.openstreetmap.org/node/3459317572",
@@ -175,6 +181,11 @@
     "historic-geonames-165897": "historical-qawas-flooded"
   },
   "settlementLinks": [
+    ["historical-safita-tower", "C5472", ["مدينة صافيتا", "البرج داخل المدينة"]],
+    ["historical-hosn-suleiman-temple", "C7809", ["القرية المجاورة للمعبد", "مجمع بيتوكايكيه الأثري"]],
+    ["historical-ayn-qadib-old", "C5422", ["قرية عين قضيب في الدليل الحديث", "القرية القديمة في الدراسة الأثرية"]],
+    ["historical-asur", "sy-tartus-ain-al-jurn", ["قرية عين الجرن", "موضع عاصور ومسح البرج"]],
+    ["historical-bjamash", "C5472", ["مدينة صافيتا جنوب الموضع", "موضع برج بجمعاش"]],
     ["historical-shaara-old", "C6067", ["قرية شعارة الحديثة", "موضع شعارة الأثري"]],
     ["historical-buraq-castle", "C6072", ["قرية براق المجاورة", "قلعة براق"]],
     ["historical-saanah-settlement", "C6178", ["قرية سعنا الحالية", "موضع سونثا الأثري"]],
@@ -406,6 +417,19 @@
     }
   ],
   "enrichment": {
+    "C5524": {
+      "summary": "سبة بلدة ومركز ناحية في ريف صافيتا. يضع المعجم الناحية على السفح الشرقي للجبال الساحلية، وتضم قرى منها عين التينة. ومن معالم محيط البلدة مغارة سبة، وهي مغارة تتدرج قاعاتها من المدخل نحو قاعة سفلية.",
+      "sources": ["national-gazetteer-3", "sibbeh-cave"]
+    },
+    "C5422": {
+      "summary": "تقع عين قضيب، وتُعرف أيضًا بعين القضيب، في ريف القدموس قرب حدود محافظة حماة. توثّق المراجع المحلية مدافن عائلية منحوتة في الصخر. وفي نطاقها سجّل المسح السوري المجري آثار قرية قديمة، تظهر في الدليل ببطاقة مستقلة.",
+      "aliases": ["عين القضيب"],
+      "sources": ["ayn-qadib-tombs", "safita-seismology"]
+    },
+    "C7809": {
+      "summary": "تقع قرية حصن سليمان شمال شرقي صافيتا في وادٍ قرب جبل النبي صالح. حملت القرية اسم المجمّع الأثري المجاور، الذي عُرف في نقوشه القديمة باسم بيتوكايكيه. يقع المعبد وحرمُه إلى الشرق من نواة العمران الحالي.",
+      "sources": ["hosn-suleiman-encyclopedia"]
+    },
     "sy-osm-node-4484322383": {
       "summary": "ترد القرية في تعداد ٢٠٠٤ باسم العالية. تقع على هضبة كلسية في ناحية بلبل، قرب نهر صابون والحدود السورية التركية. يوثّق وصف محلي منشور عام ٢٠١٣ قسميها الفوقاني والتحتاني، وبيوتها الحجرية الطينية، واعتماد سكانها على الزيتون والكرمة والزراعة المروية من الآبار.",
       "aliases": ["هاي أغلو", "هاي أوغلي"],
@@ -3221,6 +3245,53 @@
       "lat": 36.8266, "lon": 40.0396,
       "summary": "تل أثري على الخابور قرب رأس العين، حملت ثقافة حلف من العصر الحجري الحديث اسمه. شغلت الموقع لاحقًا مدينة غوزانا، وعُثر في أبنيتها على منحوتات من البازلت. جددت بعثة سورية ألمانية أعمال التنقيب بين عامي ٢٠٠٦ و٢٠١٠.",
       "sources": ["tell-halaf-berlin", "tell-halaf-tuebingen"]
+    },
+    {
+      "id": "historical-safita-tower", "ar": "برج صافيتا", "en": "Chastel Blanc", "aliases": ["القلعة البيضاء", "كنيسة مار ميخائيل في برج صافيتا", "Castrum Album"],
+      "type": "historical", "g": "sy-tartus", "d": "sy-tartus-safita", "n": "sy-tartus-safita-safita",
+      "lat": 34.820613, "lon": 36.117144,
+      "summary": "برج حجري باقٍ من حصن العصور الوسطى في وسط صافيتا، ويعلو نحو ٢٨ مترًا. يشغل الطابق الأرضيَ جزءٌ كنسي مكرّس لمار ميخائيل، وتعلوه قاعة مقبّبة. وثّقت دراسة ميدانية تشققات وإزاحات في حجارة البرج ورجّحت صلتها بزلزال عام ١٢٠٢.",
+      "habitation": "معلم قائم داخل مدينة صافيتا.",
+      "events": [{"label":"ترجّح الدراسة الأثرية تأثر البرج بالزلزال الموثّق في المنطقة","year":1202,"source":"safita-seismology"}],
+      "sources": ["safita-seismology","safita-tower-dainst"]
+    },
+    {
+      "id": "historical-hosn-suleiman-temple", "ar": "حصن سليمان الأثري (بيتوكايكيه)", "en": "Baitokaike sanctuary", "aliases": ["معبد حصن سليمان", "بيتوكايكي", "Baetocaece"],
+      "type": "historical", "g": "sy-tartus", "d": "sy-tartus-safita", "n": "sy-tartus-safita-sibbeh",
+      "lat": 34.93075, "lon": 36.24541, "approximateCoordinates": true,
+      "summary": "مجمع ديني قديم قرب قرية حصن سليمان، عُرف باسم بيتوكايكيه في النقوش. يضم حرمًا رئيسيًا فيه معبد كُرّس لزيوس وحرمًا أصغر تحيط به بقايا أبنية. وتدل النقوش على وجود قرية بالاسم نفسه خلال العصر الهلنستي.",
+      "habitation": "المعبد وحرمُه من الآثار القائمة قرب القرية الحديثة.",
+      "sources": ["hosn-suleiman-encyclopedia","hosn-suleiman-map","odbl"]
+    },
+    {
+      "id": "historical-ayn-qadib-old", "ar": "عين قضيب الأثرية", "en": "Ancient ‘Ayn-Qadīb", "aliases": ["عين القضيب القديمة", "Ayn Qadib ruins"],
+      "type": "historical", "g": "sy-tartus", "d": "sy-tartus-qadmous", "n": "sy-tartus-qadmous-qadmous",
+      "summary": "قرية أثرية متروكة قرب خط قمم الجبال الساحلية. وثّق المسح السوري المجري آثار مساكن حجرية وسقوط كتلة صخرية فوق أحدها. تشير لقى فخارية إلى السكن في العصور القديمة المتأخرة وفي القرن الثالث عشر، وتبقى سنة الحدث الذي أصابها غير مؤكدة.",
+      "historyStatus": ["abandoned","ruined-settlement"],
+      "habitation": "يصف مسح عام ٢٠١٠ الموضع الأثري بأنه متروك. إحداثيات الأطلال قيد التحقق.",
+      "sources": ["safita-seismology"]
+    },
+    {
+      "id": "historical-khirbet-al-qurshiyya", "ar": "خربة القرشية", "en": "Khirbat al-Qurshiyya", "aliases": ["القرشية الأثرية", "Khirbat al-Qurshiya"],
+      "type": "historical", "g": "sy-tartus",
+      "summary": "أطلال تجمع ريفي في الجبال الساحلية جنوب غربي عين قضيب الأثرية بحسب خريطة المسح. رصد الباحثان بيوتًا متباعدة ومعاصر وبقايا مبنى كنسي ومقالع للحجر الكلسي. وتشير اللقى الفخارية إلى مراحل سكن قديمة ووسيطة.",
+      "historyStatus": ["abandoned","ruined-settlement"],
+      "habitation": "يصف مسح عام ٢٠١٠ الموضع بأنه قرية أثرية متروكة. إحداثيات الأطلال قيد التحقق.",
+      "sources": ["safita-seismology"]
+    },
+    {
+      "id": "historical-asur", "ar": "عاصور الأثرية", "en": "‘Āṣūr", "aliases": ["برج عاصور", "Asur"],
+      "type": "historical", "g": "sy-tartus", "d": "sy-tartus-safita", "n": "sy-tartus-safita-sisniyyeh",
+      "summary": "موضع أثري في أراضي عين الجرن في ريف صافيتا. وثّق مسح ميداني بقايا برج من العصور الوسطى ومدافن وصهاريج ولقى فخارية من فترات قديمة ووسيطة. يوضح المسح مكان البرج ضمن منطقة العمل حول القرية.",
+      "habitation": "إحداثيات البرج قيد التحقق.",
+      "sources": ["safita-field-survey","safita-major-coast"]
+    },
+    {
+      "id": "historical-bjamash", "ar": "برج بجمعاش", "en": "Bjam‘āsh Tower", "aliases": ["رويسة بجمعاش", "Bjamash"],
+      "type": "historical", "g": "sy-tartus", "d": "sy-tartus-safita",
+      "summary": "بقايا برج دفاعي على رويسة بجمعاش شمال صافيتا. وثّقت البعثة السورية المجرية آثاره في مسح عام ٢٠٠٢، ومنها أجزاء مقبّبة، وأفرد المسح اللاحق له موضعًا إلى جانب عاصور. يرجّح الباحثون أنه برج من العصور الوسطى أُعيد استعمال بنائه في فترات لاحقة.",
+      "habitation": "إحداثيات البرج قيد التحقق.",
+      "sources": ["safita-field-survey","safita-major-coast"]
     },
     {
       "id": "historical-marqab", "ar": "قلعة المرقب", "en": "Al-Marqab Castle (Margat)", "aliases": ["مارغات", "حصن المرقب"],
