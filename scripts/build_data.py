@@ -233,6 +233,10 @@ LINKS = {
     "tishrin-halula-excavations": ["جامعة برشلونة، حفريات العصر الحجري الحديث في تل حالولة", "https://diposit.ub.edu/server/api/core/bitstreams/5d4aad28-2606-45bb-a6d3-ba89a4ecf813/content#page=1"],
     "tishrin-halula-location": ["دراسة أثرية منشورة عن تل حالولة وإحداثياته", "https://doi.org/10.1007/s12520-023-01730-7"],
     "najm-archnet": ["أرك نت، قلعة نجم وتوثيق مراحل ترميمها التاريخية", "https://www.archnet.org/sites/17022"],
+    "androna-oxford": ["جامعة أكسفورد، حفريات أندرونا ودراسة إدارة المياه", "https://www.arch.ox.ac.uk/androna-andarin-oxford-project"],
+    "androna-heidelberg": ["جامعة هايدلبرغ، بعثة التنقيب في الأندرين الأثرية", "https://www.arch.uni-heidelberg.de/de/grabungen-in-al-andarin-androna-1997-2007-2010"],
+    "androna-location": ["دليل المعهد الألماني للآثار، موقع الأندرين", "https://gazetteer.dainst.org/doc/2296221.html"],
+    "ras-maarra-history": ["تعريف بموقع رأس المعرة واسمها التاريخي", "https://www.alkawthartv.ir/news/240855"],
     "mushrifat-abu-jabbar-gazetteer": ["GeoNames، سجل مشرفة أبو جبار", "https://www.geonames.org/167117/"],
     "tall-kawran-gazetteer": ["GeoNames، سجل تل كوران وأسمائه", "https://www.geonames.org/163479/"],
     "jabburin-gazetteer": ["GeoNames، سجل التجمع السكني جبورين (تل جبورين)", "https://www.geonames.org/11432612/"],
@@ -759,6 +763,36 @@ def add_gazetteer_attestations(rows, pages_by_place, source, label, year=None, p
         row["sources"] = list(dict.fromkeys([*row.get("sources", []), source]))
 
 
+def add_1945_gazetteer(rows, references):
+    by_reference = {row.get("code") or row["id"]: row for row in rows}
+    source = "syria-gazetteer-1945"
+    population_count = 0
+    for reference, entry in references.items():
+        row = by_reference[reference]
+        page = entry["page"]
+        label = "ورد الموضع في دليل أسماء أماكن سوريا"
+        if name := entry.get("name"):
+            label = f"ورد الموضع باسم «{name}» في دليل أسماء أماكن سوريا"
+            if name != row.get("ar") and name not in row.get("aliases", []):
+                row.setdefault("aliases", []).append(name)
+        if "population" in entry:
+            population = entry["population"]
+            if not isinstance(population, int) or population < 0:
+                raise ValueError(f"Invalid population figure in the 1945 gazetteer: {reference}")
+            number = f"{population:,}".replace(",", "٬").translate(ARABIC_DIGITS)
+            if name:
+                label += f"، الذي أورد له عدد سكان قدره {number} نسمة"
+            else:
+                label = f"نشر دليل أسماء أماكن سوريا عدد سكان الموضع وقدره {number} نسمة"
+            population_count += 1
+        row.setdefault("events", []).append({
+            "label": label, "source": source, "year": 1945,
+            "documentPage": page, "url": f"{LINKS[source][1]}#page={page}",
+        })
+        row["sources"] = list(dict.fromkeys([*row["sources"], source]))
+    return population_count
+
+
 def add_national_gazetteer_profiles(rows, profiles):
     by_reference = {row.get("code") or row["id"]: row for row in rows}
     for reference, (volume, page, summary) in profiles.items():
@@ -795,13 +829,14 @@ def add_resettlement_references(rows, references):
 
 def add_settlement_links(rows, pairs):
     by_reference = {row.get("code") or row["id"]: row for row in rows}
-    for past, present in pairs:
+    for past, present, *labels in pairs:
         former = by_reference[past]
         destination = by_reference[present]
         if former["type"] != "historical" or destination["type"] == "historical":
             raise ValueError(f"Invalid historic settlement pair: {past}, {present}")
-        former.setdefault("relatedPlaces", []).append({"id": destination["id"], "label": "تجمّع مرتبط بعد الغمر"})
-        destination.setdefault("relatedPlaces", []).append({"id": former["id"], "label": "الموضع القديم"})
+        to_present, to_past = labels[0] if labels else ("تجمّع مرتبط بعد الغمر", "الموضع القديم")
+        former.setdefault("relatedPlaces", []).append({"id": destination["id"], "label": to_present})
+        destination.setdefault("relatedPlaces", []).append({"id": former["id"], "label": to_past})
 
 
 def add_displacement_references(rows, pages):
@@ -869,8 +904,8 @@ def main():
         assert not record.get("code") and historical in historical_ids
         localities.remove(record)
     add_golan_documentation(localities, editorial["golanDocumentation"])
-    add_gazetteer_attestations(localities, {code: [page] for code, page in editorial["gazetteer1945"].items()},
-                              "syria-gazetteer-1945", "ورد الموضع في دليل أسماء أماكن سوريا", 1945)
+    gazetteer_1945 = json.loads((ROOT / "scripts" / "gazetteer-1945.json").read_text(encoding="utf-8"))
+    gazetteer_1945_population_count = add_1945_gazetteer(localities, gazetteer_1945)
     syriac_name_references = json.loads((ROOT / "scripts" / "syriac-name-references.json").read_text(encoding="utf-8"))
     add_gazetteer_attestations(localities, syriac_name_references, "ayyub-syriac-names",
                               "ورد اسم الموضع في كتاب برصوم أيوب", 2000)
@@ -919,7 +954,8 @@ def main():
         "administrativeHistoryCount": sum(bool(row.get("administrativeHistory")) for row in localities),
         "administrativeDecisionCount": administrative_decision_count,
         "golanDocumentationCount": len(editorial["golanDocumentation"]),
-        "gazetteer1945Count": len(editorial["gazetteer1945"]),
+        "gazetteer1945Count": len(gazetteer_1945),
+        "gazetteer1945PopulationCount": gazetteer_1945_population_count,
         "syriacNameReferenceCount": len(syriac_name_references),
         "nationalGazetteerCount": len({reference for volume in national_gazetteer.values() for reference in volume}),
         "displacementStudyCount": displacement_count,

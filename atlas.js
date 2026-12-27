@@ -1,5 +1,6 @@
 const get = id => document.getElementById(id);
 const number = new Intl.NumberFormat('ar-SY-u-nu-arab');
+const yearNumber = new Intl.NumberFormat('ar-SY-u-nu-arab', {useGrouping:false});
 const date = new Intl.DateTimeFormat('ar-SY-u-ca-gregory-nu-arab', {dateStyle: 'long', timeZone: 'UTC'});
 const sortArabic = new Intl.Collator('ar');
 const kind = {
@@ -140,7 +141,7 @@ function summaryCard(row) {
   const path = hierarchy(row).join(' / ');
   if (path) card.append(element('p', path));
   if (row.population && !['governorate', 'district', 'subdistrict'].includes(row.type)) {
-    card.append(element('p', `${number.format(row.population.value)} نسمة (${number.format(row.population.year)})`));
+    card.append(element('p', `${number.format(row.population.value)} نسمة (${yearNumber.format(row.population.year)})`));
   }
   if (row.summary) card.append(element('p', row.summary));
   const more = element('button', 'عرض التفاصيل الكاملة');
@@ -190,7 +191,7 @@ function openDetails(row) {
   const population = row.population;
   const censusOnly = population?.sourceIds?.includes(censusSource);
   const datedPopulation = population
-    ? `${number.format(population.value)} (${number.format(population.year)})${population.note ? '، ' + population.note : ''}`
+    ? `${number.format(population.value)} (${yearNumber.format(population.year)})${population.note ? '، ' + population.note : ''}`
     : 'لا يتوفر إحصاء مؤرّخ في الدليل';
   const description = [
     ['المحافظة', name(byId.get(row.g))], ['المنطقة', name(byId.get(row.d))],
@@ -260,7 +261,7 @@ function openDetails(row) {
       if (entry.parent) parts.push(`تابع لـ${entry.parent}`);
       const link = element('a', entry.page ? `ص. ${number.format(entry.page)}` : `صفحة الملف ${number.format(entry.documentPage)}`);
       link.href = entry.url;
-      item.append(document.createTextNode(`${parts.join('، ')} (${number.format(entry.year)}). `), link);
+      item.append(document.createTextNode(`${parts.join('، ')} (${yearNumber.format(entry.year)}). `), link);
       history.append(item);
     }
     pane.append(element('h3', 'التبعية الإدارية تاريخيًا'), history);
@@ -270,7 +271,7 @@ function openDetails(row) {
     for (const event of row.events) {
       const item = element('li');
       const source = metadata.sources[event.source];
-      const eventDate = event.date ? date.format(new Date(event.date)) : event.year && number.format(event.year);
+      const eventDate = event.date ? date.format(new Date(event.date)) : event.year && yearNumber.format(event.year);
       const page = event.documentPage ? ` · صفحة الملف ${number.format(event.documentPage)}` : '';
       const label = `${event.label}${eventDate ? ` (${eventDate})` : ''}${page}`;
       if (event.url || source) {
@@ -596,7 +597,10 @@ function renderCoverage() {
     extras.push(`تتضمّن ${number.format(metadata.golanDocumentationCount)} بطاقة روابط لصفحات توثّق تجمعات هُدمت بعد احتلال الجولان عام ١٩٦٧.`);
   }
   if (metadata.gazetteer1945Count) {
-    extras.push(`وُثّق ورود ${number.format(metadata.gazetteer1945Count)} موضعًا في دليل أسماء أماكن سوريا لعام ١٩٤٥، بعد مطابقة الاسم والموقع.`);
+    const populationFigures = metadata.gazetteer1945PopulationCount
+      ? `، بينها ${number.format(metadata.gazetteer1945PopulationCount)} موضعًا يعرض عدد السكان كما نُشر في الدليل`
+      : '';
+    extras.push(`وُثّق ورود ${number.format(metadata.gazetteer1945Count)} موضعًا في دليل أسماء أماكن سوريا لعام ١٩٤٥ بعد مطابقة الاسم والموقع${populationFigures}.`);
   }
   if (metadata.syriacNameReferenceCount) {
     extras.push(`تحيل ${number.format(metadata.syriacNameReferenceCount)} بطاقة إلى مدخلها في كتاب الأصول السريانية في أسماء المدن والقرى السورية، طبعة ٢٠٠٠.`);
