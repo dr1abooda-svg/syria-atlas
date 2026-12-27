@@ -232,7 +232,9 @@ function openDetails(row) {
     const summary = element('p', row.summary);
     if (row.summaryReference) {
       const source = metadata.sources[row.summaryReference.source];
-      const link = element('a', 'صفحة المعجم الجغرافي');
+      const linkText = row.summaryReference.source.startsWith('national-gazetteer-')
+        ? 'صفحة المعجم الجغرافي' : 'مرجع النبذة';
+      const link = element('a', linkText);
       link.href = row.summaryReference.url;
       if (source) link.title = source[0];
       summary.append(document.createTextNode(' '), link);

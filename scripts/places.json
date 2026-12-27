@@ -181,6 +181,9 @@
     "historic-geonames-165897": "historical-qawas-flooded"
   },
   "settlementLinks": [
+    ["historical-afrin-mala-hebiba", "C1452", ["تجمع انتقل إليه معظم السكان", "أحد التجمعات السابقة"]],
+    ["historical-afrin-hawar-castle", "C1475", ["قرية الجبلية القريبة", "بقايا القلعة قرب القرية"]],
+    ["historical-afrin-gemruk-old", "C1544", ["الجمركية في موقعها القائم", "موضع القرية القديم قرب نهر عفرين"]],
     ["historical-aleppo-sarrin-tombs", "C2074", ["بلدة صرّين اليوم", "مدافن صرّين البرجية شرق البلدة"]],
     ["historical-aleppo-qara-qozak", "C2070", ["تجمّع جولان (قره قوزاق) اليوم", "تل قره قوزاق الذي كشفت تنقيباته طبقات من العصر البرونزي"]],
     ["historical-aleppo-old-qara-qozak", "C2070", ["تجمّع جولان (قره قوزاق) اليوم", "قرية قره قوزاق السابقة للغمر"]],
@@ -2276,7 +2279,30 @@
       "sources": ["urkesh-excavations", "urkesh-field-guide"]
     },
     "C1551": {"aliases": ["الجزرونية فوقاني", "كوكان فوقاني"], "summary": "الجزرونية الفوقانية، المعروفة أيضًا بكوكان فوقاني، قرية على السفح الجنوبي لجبل هواري في ناحية معبطلي. تقع كوكان تحتاني أسفل المرتفع.", "sources": ["afrin-archive", "tirej-kokane"]},
-    "C8220": {"aliases": ["الظاهرة التحتانية", "الظاهرة الدنيا", "كوركان تحتاني"], "sources": ["afrin-archive"]},
+    "C8220": {"ar": "الظاهرة الدنيا", "aliases": ["الظاهرة الدنبا", "الظاهرة التحتانية", "كوركان تحتاني"], "sources": ["afrin-archive"]},
+    "C1484": {"aliases": ["Reca"], "summary": "تقوم بلدة راجو على مرتفع وسط سهل باليا شمال غربي مدينة عفرين، وهي مركز الناحية. ازدهرت حولها زراعة الزيتون والأسواق المحلية، ويوثّق محمد عبدو علي محطة قطار من العهد العثماني على خط راجو وميدان أكبس.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=83"}, "sources": ["afrin-toponymy-book"], "type": "town"},
+    "C1469": {"aliases": ["سمالك راجو", "سملك"], "summary": "الثلاثية، المعروفة بسمالك راجو، شمال بلدة راجو على سفح من جبل قره بيل وتشرف على سهل ميدانلي. يذكر الوصف المحلي بساتين الزيتون والتين والكرمة، وصناعة البسطيق من العنب.", "summaryReference": {"source": "tirej-samala-raju", "url": "https://www.tirejafrin.com/site/kura%20afrin%20%20%20Reco%20-%20samalek.htm"}, "sources": ["tirej-samala-raju"]},
+    "C1552": {"aliases": ["معبطي"], "summary": "تقع بلدة المعبطلي على هضبة كلسية شمال غربي مدينة عفرين، وتتصل من الغرب بقرية القنطرة. يذكر محمد عبدو علي أنها كانت مركز قضاء كرد داغ في بداية الانتداب الفرنسي، ويوثّق الزيتون والكرمة في الوصف الزراعي للبلدة.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=71"}, "sources": ["afrin-toponymy-book"], "type": "town"},
+    "sy-osm-node-4503379502": {"summary": "تقع داليانلي، أو الدالية، جنوب غربي المعبطلي على هضبة كلسية تعلو وادي جرجم. تحف بالهضبة أودية موسمية ومغاور، ويصف المصدر المحلي بيوت الحجر والطين القديمة والزراعة البعلية للزيتون والحبوب.", "summaryReference": {"source": "tirej-dela", "url": "https://www.tirejafrin.com/wordpress/village/kura-afrin-mebetli-dela/"}, "sources": ["tirej-dela"]},
+    "C1555": {"aliases": ["إيكي آخور", "إيكي أخور"], "summary": "ياخور، وتُعرف محلياً باسم إيكي آخور، على السفح الشمالي لهضبة كلسية جنوب غربي المعبطلي. يوثّق المصدر المحلي معاصر الزيتون واستعمال الصهاريج والآبار، ويذكر إنشاء بلدية للقرية عام ٢٠٠٣.", "summaryReference": {"source": "tirej-kaxre", "url": "https://www.tirejafrin.com/wordpress/village/kura-afrin-mebetli-kaxre/"}, "sources": ["tirej-kaxre"]},
+    "C1545": {"aliases": ["سيويا", "سه ويه"], "summary": "تقع اليتيمة، أو أوكسوزلي، على امتداد صخري من جبل هوارة شمال المعبطلي. يقسمها وادٍ إلى جزء مرتفع وآخر منخفض، ويظهر في السهل إلى الغرب منها خط حديد حلب وميدان أكبس.", "summaryReference": {"source": "tirej-sewiya", "url": "https://www.tirejafrin.com/site/kura%20afrin%20%20%20mebetli%20-%20oksazle.htm"}, "sources": ["tirej-sewiya"]},
+    "C8257": {"aliases": ["القاديرية", "هوپكلي", "Hopka"], "summary": "تقع هوبكان، التي ترد في دراسة عفرين باسم القاديرية، على السفح الشرقي لجبل حراجي. يفصل بينها وبين بلدة راجو سهل باليا.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=83"}, "sources": ["afrin-toponymy-book"]},
+    "C1465": {"aliases": ["بريند"], "summary": "تقع بربند قرب المدخل الجنوبي لوادي الشباب، وتمتد بيوتها أسفل جرف صخري. يوثّق محمد عبدو علي مجاورة خط القطار للقرية من الغرب.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=84"}, "sources": ["afrin-toponymy-book"]},
+    "C1473": {"aliases": ["بعندني"], "summary": "تقع بيت عدين، أو بعدنلي، عند سفح جبل بيلنك الجنوبي. يمر خط حلب وميدان أكبس شرقها باتجاه وادي الشباب، وسجّلت دراسة عفرين إقامة سوق أسبوعية فيها منذ عام ٢٠٠٨.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=84"}, "sources": ["afrin-toponymy-book"]},
+    "C1471": {"aliases": ["جتل قيو", "جتال قيو", "غندي قاسم"], "summary": "أُقيمت البئرين على قمة هضبة كلسية في ناحية راجو. يربط محمد عبدو علي اسمها المتداول «جتل قيو» بوجود بئرين قديمتين قرب القرية.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=84"}, "sources": ["afrin-toponymy-book"]},
+    "sy-osm-node-4484324437": {"aliases": ["جرخوتا", "المسنة"], "summary": "تقع جرختلي على السفح الجنوبي لجبل بلال في ناحية راجو. ويذكر محمد عبدو علي أن اسم المسنة استُخدم للقرية إلى جانب اسمها المحلي جرخوتا.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=84"}, "sources": ["afrin-toponymy-book"]},
+    "C1470": {"aliases": ["جقماق صغير"], "summary": "يقع الصوان الصغير على السفح الشمالي لجبل بلال في ناحية راجو. وتميّز دراسة عفرين بينه وبين الصوان الكبير، وتربط تسمية جقماق بحجر الصوان.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=85"}, "sources": ["afrin-toponymy-book"]},
+    "C1477": {"aliases": ["جقلمة"], "summary": "تقع جلقمة على السفح الغربي لمرتفع أبو بكر الكلسي. يسجّل محمد عبدو علي الصيغة المحلية جقلمة ويورد رواية عن أصلها تربط الاسم بضيفان القرية وتقديم اللبن.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=85"}, "sources": ["afrin-toponymy-book"]},
+    "C1476": {"aliases": ["جنجلي"], "summary": "تقع جنجلة على الجانب الشمالي الغربي من جبل بلال، حيث تنتشر الأحراج. ويسجّل كتاب جغرافية عفرين صيغة جنجلي إلى جانب اسم جنجلة في السجلات.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=85"}, "sources": ["afrin-toponymy-book"]},
+    "C1452": {"aliases": ["حمشلك", "قوبي"], "summary": "تقع حمشتلك، المعروفة أيضاً بحمشو وقوبي، عند مدخل وادي الشباب الجنوبي في محيط جبل بيلنك. يربط محمد عبدو علي نشأتها بانتقال أهالٍ من علي بالو ووادي زفنك وبيت حبيب من أعلى الجبل إلى السفح.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=86"}, "sources": ["afrin-toponymy-book", "tirej-qope"], "relatedPlaces": [{"id": "historical-afrin-ali-palo", "label": "أحد التجمعات السابقة"},{"id": "historical-afrin-ziving-valley", "label": "أحد التجمعات السابقة"}]},
+    "C1455": {"aliases": ["خج خليل"], "summary": "تقع حاج خليل على هضبة كلسية قرب راجو. ويوثّق محمد عبدو علي تداول صيغة خج خليل محلياً، ويورد رواية تربط الاسم بخديجة وخليل من سكان القرية الأوائل.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=87"}, "sources": ["afrin-toponymy-book"]},
+    "C1486": {"aliases": ["دوميلي"], "summary": "تقع الأمسية، التي يسجّل محمد عبدو علي اسمها المحلي دوميلي، عند أسفل منحدر جبلي في ريف راجو. تجاور بيت عدين من جهة الغرب.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=87"}, "sources": ["afrin-toponymy-book"]},
+    "C1475": {"aliases": ["جيه"], "summary": "تقع الجبلية، أو طاغ أوبه سي، في نطاق القمم الحراجية لجبل هاوار. أشار محمد عبدو علي إلى بقايا أساسات قلعة قديمة على قمة قريبة من القرية.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=88"}, "sources": ["afrin-toponymy-book"]},
+    "sy-osm-node-4503379499": {"aliases": ["خزيان تحتاني"], "summary": "تقع خازيان تحتاني على هضبة جبلية من ناحية المعبطلي تتجاور فيها أحراج وحقول زيتون. تفصلها دراسة عفرين عن تجمع خزيان فوقاني القريب.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=73"}, "sources": ["afrin-toponymy-book"], "relatedPlaces": [{"id": "sy-aleppo-afrin-ma-btali-upper-khazian", "label": "التجمع الفوقاني القريب"}]},
+    "C1540": {"aliases": ["شيتكا"], "summary": "تقع شيركان على المنحدر الغربي من هضبة كلسية في ناحية المعبطلي. يسجّل كتاب جغرافية عفرين اسم شيتكا المحلي إلى جانب شيركان وشيركانلي.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=76"}, "sources": ["afrin-toponymy-book"]},
+    "C7522": {"aliases": ["قنطرة"], "summary": "تتصل القنطرة ببلدة المعبطلي من الشرق، فيما تنحدر الأرض من جهاتها الثلاث الأخرى. وتربط رواية ينقلها محمد عبدو علي اسم القرية ببقايا قوس بناء قديم.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=78"}, "sources": ["afrin-toponymy-book"]},
+    "C8200": {"aliases": ["البلوطية", "جومزاني"], "summary": "تنتشر بيوت جومازانلي، أو البلوطية، على السفوح الجنوبية من مرتفعات خاسيتا. ويذكر المعجم الجغرافي البلوطية ضمن مزارع المعصرة في ناحية المعبطلي.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=80"}, "sources": ["afrin-toponymy-book"]},
+    "C1543": {"aliases": ["ميركان", "ميركانلي"], "summary": "تقع الأميرية، أو ميركان، فوق هضبة قرب بداية وادي خاسيتا. يذكر محمد عبدو علي مسجدها ضمن مباني القرية القديمة ويرجّح بناءه في مطلع القرن العشرين.", "summaryReference": {"source": "afrin-toponymy-book", "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=80"}, "sources": ["afrin-toponymy-book"]},
     "C8116": {"summary": "تقع قاطورة في نطاق متنزه جبل سمعان الأول. يشير تقييم إيكوموس إلى شواهد من مرحلة سبقت الحكم الروماني، وإلى بقايا أبنية مرتبطة بالعبادات القديمة.", "sources": ["unesco-villages-eval-3"]},
     "C3955": {"summary": "تضم جرادة في جبل الزاوية آثار برج حجري وكنيسة ترجع إلى القرن الخامس الميلادي. وتربط آثار تقسيم الحقول القديمة بين جرادة ورويحة في المتنزه الأثري الخامس.", "sources": ["unesco-villages-eval-4"]},
     "C6607": {"summary": "رويحة من مواقع المتنزه الأثري الخامس في جبل الزاوية. في القرية القديمة منازل بيزنطية وقبور وكنيسة بيزوس، التي درست بوصفها مثالًا مبكرًا على تدعيم البهو بأضلاع مستعرضة.", "sources": ["unesco-villages-eval-4"]},
@@ -4027,6 +4053,114 @@
       "relatedPlaces": [{"id": "sy-aleppo-afrin-raju-hamshu-hamashtlak", "label": "حمشتلك، القرية التي يشرف عليها الموضع"}],
       "events": [{"label": "وثّق محمد عبدو علي هذا الموضع في دراسته الجغرافية عن عفرين", "documentPage": 125, "source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=125"}],
       "sources": ["afrin-geography"]
+    },
+    {
+      "id": "historical-afrin-mala-hebiba",
+      "ar": "بيت حبيب",
+      "en": "Mala Hêbîba",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-raju",
+      "summary": "أحد ثلاثة تجمعات سكنية قديمة قرب قمة الجبل المشرف على حمشتلك. يذكر محمد عبدو علي أن أهالي هذه التجمعات غادروا في الربع الثاني من القرن العشرين بسبب صعوبة الوصول، وأن معظمهم استقر في حمشتلك.",
+      "historyStatus": [
+        "abandoned"
+      ],
+      "sources": [
+        "afrin-toponymy-book",
+        "tirej-qope"
+      ],
+      "events": [
+        {
+          "label": "وصف الموضع في دراسة محمد عبدو علي عن جغرافية عفرين",
+          "source": "afrin-toponymy-book",
+          "documentPage": 86,
+          "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=86"
+        }
+      ]
+    },
+    {
+      "id": "historical-afrin-hawar-castle",
+      "ar": "قلعة هاوار",
+      "en": "Hawar Castle",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-raju",
+      "summary": "بقايا قلعة على جبل هاوار قرب قرية الجبلية في ريف عفرين. سجّل محمد عبدو علي بقايا أساسات على قمة حراجية، وتحدد الخريطة موضعاً مرجعياً باسم قلعة هاوار.",
+      "lat": 36.6531835,
+      "lon": 36.7746894,
+      "approximateCoordinates": true,
+      "mapSource": "https://www.openstreetmap.org/node/5674997521",
+      "sources": [
+        "afrin-toponymy-book",
+        "hawar-castle-osm",
+        "odbl"
+      ],
+      "events": [
+        {
+          "label": "وصف الموضع في دراسة محمد عبدو علي عن جغرافية عفرين",
+          "source": "afrin-toponymy-book",
+          "documentPage": 88,
+          "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=88"
+        }
+      ]
+    },
+    {
+      "id": "historical-afrin-gemruk-old",
+      "ar": "كمروك القديمة",
+      "en": "Qûçkê",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-ma-btali",
+      "summary": "موضع سكن سابق على مقربة من نهر عفرين كان يُعرف باسم قوجكي. يذكر محمد عبدو علي أن الأهالي صعدوا من الموضع النهري إلى المرتفع الذي تقوم عليه الجمركية المعاصرة.",
+      "aliases": [
+        "الجمركية القديمة",
+        "قوجكي"
+      ],
+      "historyStatus": [
+        "abandoned"
+      ],
+      "sources": [
+        "afrin-toponymy-book"
+      ],
+      "events": [
+        {
+          "label": "وصف الموضع في دراسة محمد عبدو علي عن جغرافية عفرين",
+          "source": "afrin-toponymy-book",
+          "documentPage": 78,
+          "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=78"
+        }
+      ]
+    },
+    {
+      "id": "historical-afrin-xirabi-rute",
+      "ar": "روتو القديمة",
+      "en": "Xirabî Rûtê",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-ma-btali",
+      "summary": "موضع قرية على السفح الجنوبي لجبل هاوار. يوثّق محمد عبدو علي تدمير القرية في بداية عشرينيات القرن العشرين، ويصف مساكن بنيت في الموضع لاحقاً.",
+      "aliases": [
+        "المنزلة",
+        "خربة روتو"
+      ],
+      "historyStatus": [
+        "destroyed"
+      ],
+      "sources": [
+        "afrin-toponymy-book"
+      ],
+      "events": [
+        {
+          "label": "وصف الموضع في دراسة محمد عبدو علي عن جغرافية عفرين",
+          "source": "afrin-toponymy-book",
+          "documentPage": 72,
+          "url": "https://www.tirejafrin.com/pdf/jagrfya%20f3.pdf#page=72"
+        }
+      ]
     },
     {
       "id": "historical-afrin-seleke",
