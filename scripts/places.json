@@ -79,6 +79,11 @@
     }
   },
   "positionReview": {
+    "C1524": {
+      "coordinates": [36.59244, 36.96123], "source": "geonames-sy",
+      "url": "https://www.geonames.org/165921/",
+      "label": "الموضع التقريبي لتجمع قطمة على السفح، شمال غربي محطة القطار"
+    },
     "C6405": {
       "coordinates": [36.57955, 36.6438], "source": "geonames-sy",
       "url": "https://www.geonames.org/8235870/",
@@ -187,6 +192,14 @@
     "historic-geonames-165897": "historical-qawas-flooded"
   },
   "settlementLinks": [
+    ["historical-afrin-cyrrhus", "C1410", ["قرية شيخ خورز في الناحية المجاورة", "مدينة سيروس الأثرية في الناحية المجاورة"]],
+    ["historical-afrin-ain-dara-tell", "C1370", ["قرية عين دارة الحديثة شرق التل", "التل والمعبد الأثريان غربي القرية"]],
+    ["historical-afrin-dederiyeh-cave", "C1377", ["برج عبد الله شمال الموقع", "مغارة الديدرية في الوادي جنوبي القرية"]],
+    ["historical-afrin-qatma-station", "C1524", ["قرية قطمة شمال غربي المحطة", "محطة قطمة إلى الجنوب الشرقي"]],
+    ["historical-afrin-qatma-tell", "C1524", ["قرية قطمة شمال الموقع", "التل الأثري جنوبي القرية"]],
+    ["historical-afrin-old-maydanki-waterworks", "C1505", ["ميدانكي على ضفة البحيرة", "الشلال والطاحونة والجسر قبل الغمر"]],
+    ["historical-afrin-old-sharan", "C1497", ["بلدة شران الحديثة شمال النواة القديمة", "نواة شران القديمة جنوب الوادي"]],
+    ["historical-afrin-qote-ruins", "C1415", ["قوطان قرب المرتفع", "الخربة الأثرية المجاورة"]],
     ["historical-afrin-tell-jarnaz", "C1529", ["سنارة إلى الشمال الشرقي", "تل جرناز غرب القرية"]],
     ["historical-afrin-tell-salur", "C1433", ["قرية تل سلور القائمة عند التل", "التل الأثري المجاور للقرية"]],
     ["historical-afrin-western-muhammadiya", "C8135", ["القسم الشرقي من المحمدية", "القسم الغربي في الروايات والمراجع"]],
@@ -557,6 +570,104 @@
     }
   ],
   "enrichment": {
+    "C8123": {
+      "summary": "يقع برج سليمان على السفح الجنوبي من جبل سمعان، جنوب باصوفان وغربي فافرتين. يذكر الوصف المحلي بقايا برج وجدران كنيسة وسط المباني، ويؤرّخ عمران المساكن الأحدث إلى استقرار أسر قدمت من فافرتين.",
+      "summaryReference": {"source": "tirej-burj-sulayman", "url": "https://www.tirejafrin.com/wordpress/village/kura-afrin-markaz-barj-suleman/"},
+      "sources": ["tirej-burj-sulayman"]
+    },
+    "C1364": {
+      "summary": "تقع خالدية عفرين، أو خالتا، في القسم الروباري من جبل ليلون. يذكرها محمد عبدو علي بوصفها تجمعًا صغيرًا، ويربط تاريخ أراضيها بأسرة غباري.",
+      "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=43"},
+      "sources": ["afrin-geography"]
+    },
+    "sy-osm-node-571213808": {
+      "aliases": ["شيخ أوباسي", "Shaykh Ūbāsī"],
+      "summary": "يقع موضع شيخ وباسي شمال عبودان في ناحية بلبل. يورده دليل الأسماء الجغرافية بصيغة شيخ أوباسي ويحدد له نقطة تقريبية تختلف عن موضع شيخ خورز إلى الجنوب الغربي.",
+      "summaryReference": {"source": "afrin-ubasi-geonames", "url": "https://www.geonames.org/164315/"},
+      "sources": ["afrin-ubasi-geonames"],
+      "approximateCoordinates": true
+    },
+    "C1366": {
+      "ar": "عفرين",
+      "type": "city",
+      "aliases": ["عفرين - مركز عفرين"],
+      "sources": ["afrin-geography"],
+      "events": [{"label": "وصف تطوّر نواة المدينة وأحيائها في دراسة محمد عبدو علي", "source": "afrin-geography", "documentPage": 28, "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=28"}]
+    },
+    "C1394": {
+      "aliases": ["خضريانلي"],
+      "relatedPlaces": [{"id": "sy-osm-node-4503195085", "label": "قسطل خضريانلي، التجمع الذي انتقل إليه بعض الأهالي"}]
+    },
+    "C1391": {"aliases": ["Bilbilê"], "summary": "تقع بلدة بلبل عند امتداد السفوح الجنوبية لجبل گر الكبير شمال غربي مدينة عفرين، وهي مركز الناحية. يذكر محمد عبدو علي دورها الإداري في العهد العثماني، ويصف معاصر الزيتون والحرف الزراعية التي نشأت حول حقولها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=99"}, "sources": ["afrin-geography"], "type": "town"},
+    "C1397": {"aliases": ["آبل", "آبل أوشاغي", "أوبل أوشاغي"], "summary": "تقع آبل على السفح الجنوبي لجبل آبل أوشاغي ضمن ناحية بلبل. يوثّق محمد عبدو علي تداول اسم أوبل أوشاغي إلى جانب آبل، ويربط الاسم بعمران القرية القديم.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=100"}, "sources": ["afrin-geography"]},
+    "C1408": {"aliases": ["عليكار", "علي كار"], "summary": "تقع علي الأطرش، المعروفة محليًا بعليكار، على السفح الشرقي من جبل گر الصغير. يذكر محمد عبدو علي كثرة الينابيع حولها، ويميّزها باسمها عن قرية علي جارو في الناحية نفسها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=105"}, "sources": ["afrin-geography"]},
+    "C8286": {"aliases": ["مال جاره", "Gundî Jarê"], "summary": "تقع علي جارو في ناحية بلبل فوق مرتفع كلسي يطل على بساتين الزيتون، شرق عوكان. تذكر دراسة عفرين اسم مالِ جارِه للقرية، وتؤكد تيريج عفرين موقعها في حوض بلبل.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=106"}, "sources": ["afrin-geography", "tirej-ali-jaru-bulbul"]},
+    "C8263": {"aliases": ["بيلان كوي", "بيله"], "summary": "تقع بيلان على هضبة مرتفعة جنوب شرقي بلبل. يورد محمد عبدو علي اسم بيلان كوي إلى جانب صيغة بيله المحلية، ويربط الاسم بشكل المرتفع المتطاول الذي يحمل القرية.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=101"}, "sources": ["afrin-geography"]},
+    "C1399": {"aliases": ["حسن ديرلي", "حسن دير"], "summary": "تقع دير حسن عند أسفل السفح الشرقي لجبل هاوار، ويفصلها عن امتداد الجبل وادي عشونة. يذكر محمد عبدو علي مغاور ونقوشًا صخرية وآثارًا قديمة في محيط القرية.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=101"}, "sources": ["afrin-geography"]},
+    "C1398": {"aliases": ["ديك أوبه سي", "ديك أوباسي"], "summary": "تقوم قرية الديك على كتف مرتفع حراجي ينتهي بجرف ممتد من الغرب إلى الشرق. يذكر محمد عبدو علي اسم ديك أوبه سي للقرية ويربطه بإحدى العائلات التي سكنت الموضع.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=102"}, "sources": ["afrin-geography"]},
+    "C8285": {"aliases": ["دبير", "دوبيرو", "دبيرو"], "summary": "يصف محمد عبدو علي دوبيرة بوصفها تجمعين قديمين عند السفح الشمالي الشرقي لجبل سماق جنوب خضر. ويربط فهرس القرى التاريخي انتقال أهالي أحد المواضع القديمة بإنشاء قسطل خضريانلي.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=102"}, "sources": ["afrin-geography"]},
+    "C8293": {"aliases": ["النور", "هياملي"], "summary": "تقع هياملي، المعروفة أيضًا باسم النور، على السفح الشرقي من جبل گر الصغير. يميّزها كتاب جغرافية عفرين عن مزرعة السعرة التي تبعد عنها باتجاه الجنوب الغربي.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=109"}, "sources": ["afrin-geography"]},
+    "C1417": {"aliases": ["قورتا", "قورت أوشاغي"], "summary": "تقع هوزان، أو قورت أوشاغي، في وسط السفح الشمالي الشرقي لهضبة كلسية من ناحية بلبل. يوثّق محمد عبدو علي تداول قورتا اسمًا محليًا، ويضع القرية في سياق تاريخ المريدية خلال القرن العشرين.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=106"}, "sources": ["afrin-geography"]},
+    "C1404": {"aliases": ["خليلاك", "خليلاك أوشاغي"], "summary": "تقع الخليل، المعروفة باسم خليلاك أوشاغي، على سفح ينحدر جنوبًا بمواجهة جبل هاوار. يصف محمد عبدو علي قسمًا سفليًا أقدم وقسمًا علويًا أحدث من القرية، يفصل محيطَهما عن جبل هاوار وادي عشونة.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=102"}, "sources": ["afrin-geography"]},
+    "C8278": {"aliases": ["كورزيلي", "السعيدة"], "summary": "تقع قورزلي على سفح غربي من جبل سماق تتجه مسيلاته نحو وادي جرقة. يورد محمد عبدو علي اسم السعيدة إلى جانب كورزيلي، ويميّز الموضع عن قرزيحل في ناحية مركز عفرين.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=108"}, "sources": ["afrin-geography"]},
+    "C1413": {"aliases": ["المدللة", "كوتانلي"], "summary": "يذكر محمد عبدو علي أن المدللة، المعروفة بكوتانلي، تتألف من قسمين على مرتفعين متجاورين يمر طريق بلبل بينهما. يشرف عمرانها على وادي شاي، وتوجد في محيطه حجارة من أبنية أقدم.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=108"}, "sources": ["afrin-geography"]},
+    "C1393": {"aliases": ["بك أوبه سي", "بيك أوبه سي", "بكه"], "summary": "تقع أوبة، أو بك أوبه سي، على السفح الشمالي من جبل گر الصغير حيث تنتشر حراج السنديان. يورد محمد عبدو علي صيغة قرية بكه المحلية ويذكر صلتها بالتسمية العثمانية.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=101"}, "sources": ["afrin-geography"]},
+    "C1395": {"aliases": ["عبودان"], "summary": "تقع عبودان على السفح الجنوبي الشرقي لهضبة تتخلل أطرافها أودية موسمية. يذكر محمد عبدو علي وادي الأحمر إلى الجنوب والسنديان في محيط القرية.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=105"}, "sources": ["afrin-geography"]},
+    "C1405": {"aliases": ["صاغر", "صاغر أوبه سي", "Gundî Kerê"], "summary": "تقع صاغر على السفح الجنوبي الشرقي من مرتفع جبلي في ناحية بلبل، ويجري جنوبيها وادي جقار. يسجّل محمد عبدو علي اسم صاغر أوبه سي والصيغة المحلية گندي كره.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=104"}, "sources": ["afrin-geography"]},
+    "C1392": {"aliases": ["السمحة", "كيلانلي"], "summary": "تقع السمحة، المعروفة أيضًا بكيلانلي، على السفح الجنوبي لأحد مرتفعات جبل سماق. يميّز محمد عبدو علي في وصفها بين قسم علوي وقسم سفلي.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=108"}, "sources": ["afrin-geography"]},
+    "C1410": {"aliases": ["شيخ خروز", "شيخورز"], "summary": "تتوزع أقسام شيخ خورز على نتوءات متجاورة من سفح جبلي قريب من أطلال سيروس. يربط محمد عبدو علي اسم القرية بالمزار القريب، ويصفها ضمن المراكز الريفية التي برزت فيها المريدية في ثلاثينيات القرن العشرين.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=104"}, "sources": ["afrin-geography"]},
+    "C1412": {"aliases": ["الطفلة", "بيباكا", "بيبك أوشاغي"], "summary": "تقوم الطفلة، أو بيباكا، على هضبة تحيط بها الأودية في ناحية بلبل. يورد محمد عبدو علي «بيك أوشاغي» اسمًا للقرية في العهد العثماني ويعرض الأسماء المحلية المتداولة معها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=101"}, "sources": ["afrin-geography"]},
+    "C1401": {"aliases": ["اليابسة", "قوري كول"], "summary": "تنتشر مساكن اليابسة، المسماة قوري كول، على قمتين بين حراج السنديان. يميّز محمد عبدو علي بين القسم الشرقي الأقدم والقسم الغربي الأحدث.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=107"}, "sources": ["afrin-geography"]},
+    "C6396": {"aliases": ["مزرعة عشوني", "زڤنك بلبل"], "summary": "تقع زفنك على السفح الشرقي لجبل هاوار جنوب عشونة، ويمر وادي جرقة غربها. يذكر محمد عبدو علي اسم مزرعة عشوني أيضًا لهذا المكان، وهو موضع يختلف عن وادي زفنك في ناحية راجو.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=105"}, "sources": ["afrin-geography"]},
+    "sy-osm-node-4484324390": {"aliases": ["بركشلي"], "summary": "تقع بركشة عند السفح الجنوبي الشديد الميل من جبل سماق، شرق شرقان. يربط محمد عبدو علي الاسم المحلي بركشلي بموضع القرية عند المنحدر.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=103"}, "sources": ["afrin-geography"]},
+    "sy-osm-node-571213739": {"aliases": ["المحمودية", "محمود أوباسي"], "summary": "تقع محمود أوبه سي، أو المحمودية، على منبسط تحيط به الصخور وحراج السنديان. يذكر محمد عبدو علي بيتًا قديمًا يحمل تاريخًا منقوشًا، ويوثّق اسم الموضع المحلي إلى جانب التسمية المتداولة في العهد العثماني.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=107"}, "sources": ["afrin-geography"]},
+    "C1497": {"aliases": ["شران"], "summary": "تقع بلدة شران على السفح الغربي لهضبة كلسية شمال شرقي عفرين. يذكر محمد عبدو علي مدافن وآبارًا منحوتة في الصخر من شواهد عمرانها القديم، ويصف امتداد البلدة جنوبًا باتجاه نواتها السابقة، خربة شران.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=111"}, "sources": ["afrin-geography"]},
+    "C1505": {"aliases": ["ميدانكي", "الميدان"], "summary": "تجمّعت ميدانكي من قسمين علوي وسفلي على وادي عفرين. تغيّر محيط القرية بعد إنشاء البحيرة، ويوثّق محمد عبدو علي غمر شلال وطاحونة مائية وجسر حجري كان قائمًا في الوادي قبل السد.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=117"}, "sources": ["afrin-geography"]},
+    "C1507": {"aliases": ["بافلون"], "summary": "تقع بافليون على مرتفع شرقي قطمة. يذكر محمد عبدو علي طريقًا حجريًا ارتبط بأعمال التنقيب عن النفط في أربعينيات القرن العشرين، ويصف القرية بوصفها مصيفًا محليًا في الفترة السابقة.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=112"}, "sources": ["afrin-geography"]},
+    "C1503": {"aliases": ["ويركان", "ويركن"], "summary": "تقع البياعة، المعروفة أيضًا بويركان، على سفح ينحدر غربًا باتجاه نهر عفرين. يذكر محمد عبدو علي بقايا أبنية قربها وتل تليلاق الأثري إلى الجنوب.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=120"}, "sources": ["afrin-geography"]},
+    "C1504": {"aliases": ["حلوبي يركب", "Gundî 'Elkê"], "summary": "تقع حلوبي كبير، أو قرية عَلَك بحسب الرواية المحلية، على الجانب الجنوبي من وادٍ في ناحية شران. يذكر محمد عبدو علي وجود أشجار صفصاف عند التل القديم بجوار مجموعة قرى حلوبية.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=113"}, "sources": ["afrin-geography"]},
+    "C1495": {"aliases": ["دامة", "إيكي دام"], "summary": "تقع دامة، المعروفة باسم إيكي دام، في شمال ناحية شران على مسافة قصيرة من الحدود السورية التركية. ترتبط جغرافيًا بمنطقة سيروس، ويذكرها محمد عبدو علي بين التجمعات القريبة من سيروس.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=117"}, "sources": ["afrin-geography"]},
+    "C1494": {"aliases": ["دير صوان"], "summary": "تقع دير صوان في ريف شران، ويربط اسمها في المصادر المحلية بموقع دير قديم. يذكر محمد عبدو علي جسرين قديمين غربي القرية، ويوثّق ارتباطهما بالطرق التي تخدم القرى المجاورة.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=118"}, "sources": ["afrin-geography"]},
+    "C1506": {"aliases": ["دوراق", "دوراقلي"], "summary": "تقع دوراقا على الضفة الغربية لنهر عفرين في ناحية شران. يورد محمد عبدو علي دوراق ودوراقلي ضمن صيغ اسم القرية، ويربطها بصيغة دورا قلي المحلية.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=117"}, "sources": ["afrin-geography"]},
+    "C1518": {"aliases": ["كفرجنة", "سري كانيه", "رأس النبع"], "summary": "تقع كفر جنة، المعروفة محليًا بسري كانيه، عند أسفل سفح جبل منان. يمر قربها خط القطار، ويذكر محمد عبدو علي أن نبعها كان يزوّد جزءًا من مدينة عفرين بمياه الشرب.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=116"}, "sources": ["afrin-geography"]},
+    "C1522": {"aliases": ["كفر روم", "كفروم"], "summary": "تقع كفرروم على سفح عند الجانب الشرقي من نهر عفرين. تصفها دراسة محمد عبدو علي على جرف يشرف على الوادي، وتورد كفروم صيغة محلية للاسم.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=112"}, "sources": ["afrin-geography"]},
+    "C1516": {"aliases": ["قورت قلاق صغير"], "summary": "يقع الديب الصغير على الضفة الشرقية لنهر عفرين في ناحية شران. تميّزه دراسة عفرين عن الديب الكبير باسم قورت قلاق الصغير، وتذكر القرية بوصفها تجمعًا مستقلًا على الضفة نفسها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=115"}, "sources": ["afrin-geography"]},
+    "C1501": {"aliases": ["حلوبي الصغير"], "summary": "يقع حلوبي صغير جنوب بحيرة ميدانكي في ناحية شران. يميّز محمد عبدو علي هذا التجمع عن حلوبي كبير، ويذكر تل حلوبية وشواهد العمران القديم في محيط القريتين.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=113"}, "sources": ["afrin-geography"]},
+    "C1520": {"summary": "تقع مشعلة على الجانب الشمالي من وادي كفر جنة. يذكر محمد عبدو علي مجاورة خط السكة الحديدية ونفق مشعلة للقرية، ووجود آثار بناء وفخار إلى الغرب منها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=116"}, "sources": ["afrin-geography"]},
+    "C1521": {"aliases": ["قسطل جندو", "قسطل علي جندو"], "summary": "تقع قسطل جند، المعروفة أيضًا بقسطل علي جندو، على السفح الجنوبي الغربي لجبل بارسه الكلسي. يسجّل محمد عبدو علي حضور الإيزيديين في تاريخ القرية، ويذكر تجمع قسطل جندو الجديدة إلى الجنوب الغربي منها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=119"}, "sources": ["afrin-geography"]},
+    "C1524": {"aliases": ["قاطمة", "قاطمة عفرين", "قطمه", "Qitmê"], "summary": "تقع قطمة على السفح الجنوبي من هضبة كلسية شرق شران. يذكر محمد عبدو علي محطة القطار التي تحمل اسمها، وتلاً أثريًا جنوبي القرية تظهر فيه أساسات مبانٍ وقطع فخار.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=115"}, "sources": ["afrin-geography"], "ar": "قطمة", "localName": "Qitmê"},
+    "C8292": {"aliases": ["شيلتاح"], "summary": "تقع شلتاح فوق هضبة تنحدر شرقًا إلى وادي عفرين وقرب الحدود السورية التركية. يسجّل محمد عبدو علي كهوفًا وخرائب قديمة حول القرية ويربط اسمها بلون بعض صخور الوادي.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=118"}, "sources": ["afrin-geography"]},
+    "C8235": {"aliases": ["سنكرلي", "سنكانلي"], "summary": "تقع سينكة على هضبة كلسية في ناحية شران. يذكر محمد عبدو علي مغاور منحوتة في سفح الهضبة من شواهد عمران الموضع قديمًا، ويسجّل سنكرلي وسنكانلي من أسماء القرية.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=113"}, "sources": ["afrin-geography"]},
+    "C1500": {"aliases": ["آليجي", "اليجيا"], "summary": "تقوم اليجي، التي تذكر أيضًا باسم آليجي، فوق تل صغير من تلال شران. يعدّ محمد عبدو علي التل موقع استيطان أقدم من القرية القائمة.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=117"}, "sources": ["afrin-geography"]},
+    "C1499": {"aliases": ["زيتوناك", "زيتونك"], "summary": "تقع زيتونة غرب نهر عفرين في ناحية شران، وتعرف محليًا باسم زيتوناك. يذكر محمد عبدو علي بيوتًا قديمة لآل شيخ إسماعيل زاده في وصف تاريخ عمرانها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=118"}, "sources": ["afrin-geography"]},
+    "sy-osm-node-4512606983": {"aliases": ["الحفرة"], "summary": "يقع كورتك، أو الحفرة، على الحافة الشرقية لمنخفض واسع غربي شران. يربط محمد عبدو علي الاسم بشكل المنخفض، ويربط بعض مباني التجمع بتاريخ أسرة جلوسي.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=113"}, "sources": ["afrin-geography"]},
+    "C1351": {"summary": "تقع بابليت على الجانب الشمالي من وادي معراتة في ناحية مركز عفرين. يذكر محمد عبدو علي سكن أسرة الشيخ عبد القادر الرفاعي فيها في أوائل القرن العشرين.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=30"}, "sources": ["afrin-geography"]},
+    "C1369": {"aliases": ["صوغانه", "صوغانة"], "summary": "تقع البصلية، المعروفة أيضًا بصوغانه، في جبل ليلون. يسجّل محمد عبدو علي جدرانًا وآبارًا ومدافن وبقايا كنائس من عمراني المنطقة الروماني والبيزنطي، ويسجّل اسم صوغانه المحلي.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=41"}, "sources": ["afrin-geography"]},
+    "C1372": {"aliases": ["بتيته"], "summary": "تقع بتيتة عند الطرف الشمالي من سفح جبل بوزيك غرب نهر عفرين. يورد محمد عبدو علي تفسيرات مختلفة للاسم ويثبت بتيته صيغةً محليةً للموضع.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=32"}, "sources": ["afrin-geography"]},
+    "C1377": {"aliases": ["برج عبدالو", "برج عبدلو"], "summary": "يقع برج عبد الله على السفح الغربي لجبل ليلون قرب منعطف نهر عفرين. يذكر محمد عبدو علي بقايا برج قديم وأعمدة في القرية، ويحدد مغارة الديدرية في الوادي إلى الجنوب منها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=32"}, "sources": ["afrin-geography"]},
+    "C8178": {"summary": "يقع دير مشمش غرب باصلحايا في جبل ليلون. يصفه محمد عبدو علي موقعًا أثريًا واسعًا يضم بقايا كنيسة ودير ومدفن وواجهات مساكن ومقلعًا للحجارة.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=43"}, "sources": ["afrin-geography"]},
+    "C1370": {"aliases": ["عينداره"], "summary": "تقع قرية عين دارة عند طرف هضبة كلسية إلى الشرق من التل الأثري. يميّز محمد عبدو علي القرية القائمة عن المعبد والتل اللذين يحملان الاسم نفسه، ويذكر النبع بوصفه من موارد مياه الوادي.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=36"}, "sources": ["afrin-geography"]},
+    "C1363": {"aliases": ["طورندة", "ترندة"], "summary": "تقع الظريفة، المعروفة محليًا بترندة أو طورندة، على مرتفع قرب وادي عفرين. يذكر محمد عبدو علي نبعًا عند نهاية وادٍ جنوبي القرية، ويصف حجارة مبانٍ قديمة ظهرت قرب بيادرها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=35"}, "sources": ["afrin-geography"]},
+    "C1378": {"aliases": ["الغزاوية"], "summary": "تقع الغزاوية على سفح شمالي من جبل ليلون قرب وادي عفرين. يسجّل محمد عبدو علي امتداد المساكن على الطريق الواصل بين القرى، ويذكر الغزاوية بين مواضع الاستيطان الإيزيدي في الريف.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=36"}, "sources": ["afrin-geography"]},
+    "C1362": {"aliases": ["عرشقيبار", "عرش قيبار"], "summary": "يقع الهوى، المعروف باسم عرشقيبار، في سهل جومه، ويقسمه وادٍ إلى قيبار وعرشي. يسجّل محمد عبدو علي وجود مغاور جنوب القرية وبقايا حصن غربيها، ودورها في التاريخ المحلي للإيزيديين.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=46"}, "sources": ["afrin-geography"]},
+    "C1380": {"summary": "تقع كباشين ضمن قرى جبل شيروان. يذكر محمد عبدو علي بقايا جدران كنيسة وأعمدة وآبارًا محفورة في الصخر من شواهد عمرانها في العهدين الروماني والبيزنطي.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=47"}, "sources": ["afrin-geography"]},
+    "C1390": {"summary": "يقع كفير على الضفة اليمنى لنهر عفرين عند نهاية السفح الجنوبي لجبل بوزيك. وتضعه دراسة محمد عبدو علي بين تجمعات السفوح المنخفضة المتصلة بسهل النهر.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=38"}, "sources": ["afrin-geography"]},
+    "C6395": {"aliases": ["كفرمز", "كفر ميز"], "summary": "تقع كفرميز على سفح جبلي شمالي في ناحية مركز عفرين. يورد محمد عبدو علي صيغة كفرمز للاسم، ويصف الموقع ضمن قرى المرتفعات المطلة على وادي عفرين.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=46"}, "sources": ["afrin-geography"]},
+    "C1385": {"aliases": ["كفر شيل"], "summary": "تقع كفرشيل في ناحية مركز عفرين قرب طريق الوادي. يورد محمد عبدو علي اسم كفرشيل وصيغته المحلية، ويصف اتصال عمرانها بمحور الطريق الذي يمر فيها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=38"}, "sources": ["afrin-geography"]},
+    "C7465": {"aliases": ["كفرنبو"], "summary": "تقع كفر نبو في نطاق المواقع الأثرية من جبل شيروان. يذكر محمد عبدو علي بقايا مبانٍ دينية ومنشآت سكن وخدمات قديمة في جوار القرية، ويربط ذكر نبو بالموروث الديني في المنطقة.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=41"}, "sources": ["afrin-geography"]},
+    "C1381": {"aliases": ["كوكبة"], "summary": "تقع كوكبة على الجانب الجنوبي من جبل بوزيك في ناحية مركز عفرين. يسجّل محمد عبدو علي صغر التجمع وتناثر مساكنه على السفح المشرف على السهل.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=39"}, "sources": ["afrin-geography"]},
+    "C1386": {"aliases": ["مريمين"], "summary": "تقع مريمين في جبل ليلون بجوار أناب. يذكر محمد عبدو علي جدرانًا قديمة ومقابر منحوتة من الفترتين الرومانية والبيزنطية، ويشير إلى ذكر مريمين في معجم البلدان.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=40"}, "sources": ["afrin-geography"]},
+    "C6394": {"aliases": ["معرسة الخطيب", "معرستة الخطيب"], "summary": "تقع معرستة الخطيب في ريف عفرين، ويذكر محمد عبدو علي العثور فيها على أرضية فسيفساء. ويوثّق وجود تاج حجري وأجزاء معمارية قريبة من مكان العثور عليها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=45"}, "sources": ["afrin-geography"]},
+    "C1368": {"aliases": ["خلنير"], "summary": "تقع النيرة، المعروفة باسم خلنير، على سفح جبل حشتيان قرب وادٍ ينحدر شرقًا. يذكر محمد عبدو علي انتقال عدد من أهاليها إلى مدينة عفرين في النصف الثاني من القرن العشرين.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=34"}, "sources": ["afrin-geography"]},
+    "C1361": {"summary": "تقع عقيبة وسط سطح متموج ذي تربة طينية في جبل ليلون. يربط محمد عبدو علي اسم القرية بالمزار الموجود ضمن مقبرتها، ويذكر الزيتون والحبوب من زراعتها.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=46"}, "sources": ["afrin-geography"]},
+    "C1387": {"aliases": ["كورزيل جومه"], "summary": "تقع قرزيحل في نطاق سهل جومه ومرتفعات وادي عفرين، ويورد محمد عبدو علي اسمها المحلي كورزيل جومه. تميّزها هذه التسمية عن كورزيلي أو السعيدة في ناحية بلبل.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=37"}, "sources": ["afrin-geography"]},
+    "C1356": {"aliases": ["مزرعة شوارغة"], "summary": "تقع شوارغة الجوز في ناحية مركز عفرين. يذكر محمد عبدو علي تداول اسم المزرعة لها، ويوثّق تغيّر ملكية القرية في مطلع القرن العشرين.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=45"}, "sources": ["afrin-geography"]},
+    "C1359": {"aliases": ["الشيح دير"], "summary": "يقع شيخ الدير على مرتفع كلسي قرب الغزاوية. يذكر محمد عبدو علي نبعًا صغيرًا إلى الجنوب، وواديًا ينحدر إلى الشرق من الموضع.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=35"}, "sources": ["afrin-geography"]},
+    "C6333": {"aliases": ["تل طويل"], "summary": "يقع تل طويل على السفح الشمالي من مرتفع قريب من مدينة عفرين. يصف محمد عبدو علي تدرّج مساكنه على السفح ومجاورته نهر عفرين من الجهة الغربية.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=33"}, "sources": ["afrin-geography"]},
+    "C1355": {"aliases": ["تل لف"], "summary": "يقع تللف على السفح الغربي من مرتفع قراج في ناحية مركز عفرين، وسط نطاق زراعي تغلب عليه أشجار الزيتون. يسجّل محمد عبدو علي نشاطًا محليًا لصناعة مستلزمات زراعية في زمن الدراسة.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=33"}, "sources": ["afrin-geography"]},
+    "C1358": {"aliases": ["جتل زيارة"], "summary": "تقع الزيارة على السفح الشرقي لجبل ليلون. يذكر محمد عبدو علي تداول اسم جتل زيارة ويصف ارتباطه بمزارين في القرية، من بينهما مزار الشيخ يوسف في المقبرة.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=42"}, "sources": ["afrin-geography"]},
+    "C6393": {"aliases": ["زريقات"], "summary": "تقع الزريقات غربي باصلحايا بين سفوح صخرية في جبل ليلون. يوثّق محمد عبدو علي مساكن صغيرة ارتبطت بتربية الماشية، وشواهد أبنية أقدم حول التجمع.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=43"}, "sources": ["afrin-geography"]},
+    "sy-osm-node-571214242": {"aliases": ["جديدة"], "summary": "تقع جديدة على الضفة الغربية لنهر عفرين، وسط أراضٍ زراعية استفادت من مياه النهر في الري. يصفها محمد عبدو علي تجمعًا صغيرًا يضم عدة مساكن.", "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=30"}, "sources": ["afrin-geography"]},
     "C6405": {
       "aliases": ["الوردية عفرين", "خليل كولكو"],
       "relatedPlaces": [{"id": "sy-aleppo-afrin-sheikh-el-hadid-as-sati", "label": "الصاتي على السفح المجاور غربًا"}]
@@ -2367,7 +2478,12 @@
     "C8321": {"aliases": ["الهرم", "Heremê Reş"], "sources": ["qamishli-telhamis-names"]},
     "C8501": {"aliases": ["دبس"]},
     "C8594": {"aliases": ["تل الحصان", "Tel Gidîş"], "sources": ["darbasiyah-names"]},
-    "C8716": {"aliases": ["بقجة", "Bêxçe"], "sources": ["bexce-archive"]},
+    "C8716": {
+      "aliases": ["بقجة", "Bêxçe", "باقجة قوناق"],
+      "summary": "تقع بخجة، التي يُكتب اسمها أيضًا بقجة، غرب بلبل قرب نهاية السفح الجنوبي لجبل گر الصغير. تصف دراسة عفرين الصخور البركانية في محيطها وكثرة الينابيع الصغيرة.",
+      "summaryReference": {"source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=100"},
+      "sources": ["bexce-archive", "afrin-geography"]
+    },
     "historic-geonames-171402": {"ar": "بئر كنة", "aliases": ["بئر كنّة"], "sources": ["bir-kannah-osm"]},
     "historic-geonames-165110": {"ar": "صيدا القديمة (الفاخوري)", "aliases": ["صيدا", "الفاخوري"], "sources": ["marsad-communities-ar"]},
     "C1947": {"aliases": ["طاشلي هيوك التحتاني"], "sources": ["geonames-tall-al-hajar"]},
@@ -4108,6 +4224,278 @@
       "relatedPlaces": [{"id": "sy-aleppo-afrin-raju-hamshu-hamashtlak", "label": "حمشتلك، القرية التي يشرف عليها الموضع"}],
       "events": [{"label": "وثّق محمد عبدو علي هذا الموضع في دراسته الجغرافية عن عفرين", "documentPage": 125, "source": "afrin-geography", "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=125"}],
       "sources": ["afrin-geography"]
+    },
+    {
+      "id": "historical-afrin-ain-dara-tell",
+      "ar": "تل عين دارة الأثري",
+      "en": "Ain Dara archaeological mound",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-afrin",
+      "aliases": [
+        "معبد عين دارة",
+        "مدينة عين دارة القديمة"
+      ],
+      "summary": "تل أثري إلى الغرب من قرية عين دارة الحديثة. كشفت الحفريات عن معبد ذي منحوتات بازلتية ومدينة سفلى من العصر الحديدي. وثّقت لجنة التحقيق الدولية في ٢٠٢٠ تغيّرات واسعة في أرض الموقع ومحيط المعبد بالصور الفضائية.",
+      "events": [
+        {
+          "label": "مسح المدينة السفلى وتوثيق شواهد الاستيطان في العصر الحديدي",
+          "year": 1999,
+          "source": "afrin-ain-dara-survey"
+        },
+        {
+          "label": "وثّقت صور الأقمار الصناعية تغيّرات واسعة في موقع التل ومحيط معبده",
+          "year": 2020,
+          "source": "afrin-ain-dara-unes"
+        }
+      ],
+      "lat": 36.459543,
+      "lon": 36.85256,
+      "approximateCoordinates": true,
+      "historyStatus": [
+        "ruined-settlement"
+      ],
+      "sources": [
+        "afrin-ain-dara-dainst",
+        "afrin-ain-dara-survey",
+        "afrin-ain-dara-unes"
+      ]
+    },
+    {
+      "id": "historical-afrin-cyrrhus",
+      "ar": "سيروس (النبي هوري)",
+      "en": "Cyrrhus (Nabi Huri)",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-sharan",
+      "aliases": [
+        "النبي هوري",
+        "قورش",
+        "قورس",
+        "Cyrrus",
+        "Hagioupolis"
+      ],
+      "summary": "مدينة أثرية قرب نهر عفرين عُرفت باسم سيروس وقورس والنبي هوري. أُسست في العصر السلوقي، ثم شهدت عمرانًا رومانيًا وبيزنطيًا شمل مسرحًا وكنائس وأسوارًا. توثّق البعثة الأثرية أجزاء من شبكة شوارع المدينة وقلعتها وبقايا منزل روماني ذي فسيفساء.",
+      "referenceUrl": "https://pleiades.stoa.org/places/658446",
+      "events": [
+        {
+          "label": "درست البعثة مخطط القلعة والمدينة السفلى وعصور الاستيطان",
+          "source": "afrin-cyrrhus-arscan"
+        }
+      ],
+      "relatedPlaces": [
+        {
+          "id": "historical-afrin-cyrrhus-theatre",
+          "label": "المسرح داخل المدينة الأثرية"
+        }
+      ],
+      "lat": 36.745069,
+      "lon": 36.959713,
+      "approximateCoordinates": true,
+      "historyStatus": [
+        "ruined-settlement"
+      ],
+      "sources": [
+        "afrin-cyrrhus-arscan",
+        "afrin-cyrrhus-wmf",
+        "afrin-cyrrhus-pleiades"
+      ]
+    },
+    {
+      "id": "historical-afrin-cyrrhus-theatre",
+      "ar": "مسرح سيروس الروماني",
+      "en": "Theatre of Cyrrhus",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-sharan",
+      "aliases": [
+        "مسرح النبي هوري"
+      ],
+      "summary": "مسرح حجري من مرحلة العمران الروماني في سيروس، يقع على منحدر داخل المدينة الأثرية. يصفه صندوق الآثار العالمي ضمن أبرز مباني المدينة القديمة التي بقيت معالمها.",
+      "mapSource": "https://www.openstreetmap.org/way/183192439",
+      "events": [
+        {
+          "label": "وثّق صندوق الآثار العالمي المسرح ضمن معالم سيروس الرومانية",
+          "source": "afrin-cyrrhus-wmf"
+        }
+      ],
+      "relatedPlaces": [
+        {
+          "id": "historical-afrin-cyrrhus",
+          "label": "المدينة الأثرية المحيطة بالمسرح"
+        }
+      ],
+      "lat": 36.744198,
+      "lon": 36.959091,
+      "approximateCoordinates": true,
+      "sources": [
+        "afrin-cyrrhus-wmf",
+        "afrin-cyrrhus-theatre-map",
+        "odbl"
+      ]
+    },
+    {
+      "id": "historical-afrin-dederiyeh-cave",
+      "ar": "مغارة الديدرية",
+      "en": "Dederiyeh Cave",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-afrin",
+      "aliases": [
+        "مغارة ديدرية",
+        "مغارة دودريه",
+        "Houdeiriyeh II"
+      ],
+      "summary": "مغارة أثرية في وادٍ على السفح الغربي لجبل سمعان. عثرت البعثة السورية اليابانية فيها عام ١٩٩٣ على هيكل طفل من النياندرتال ضمن طبقة من العصر الحجري الأوسط، ووثّقت بقايا دفن ثانٍ في تنقيبات لاحقة. الموضع على الخريطة تقريبي بحسب الإحداثيات المنشورة بالدقائق.",
+      "events": [
+        {
+          "label": "عُثر على بقايا دفن طفل من النياندرتال في إحدى طبقات المغارة",
+          "year": 1993,
+          "source": "afrin-dederiyeh-excavation"
+        }
+      ],
+      "lat": 36.4,
+      "lon": 36.866667,
+      "approximateCoordinates": true,
+      "sources": [
+        "afrin-dederiyeh-excavation",
+        "afrin-geography"
+      ]
+    },
+    {
+      "id": "historical-afrin-qatma-station",
+      "ar": "محطة قطمة التاريخية",
+      "en": "Qatma Railway Station",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-sharan",
+      "aliases": [
+        "محطة قاطمة",
+        "محطة قطمة"
+      ],
+      "summary": "محطة قطار تحمل اسم قرية قطمة في ناحية شران. يوردها محمد عبدو علي في وصف عمران القرية ومرافقها، وتفصلها الإحداثيات الجغرافية عن نواة القرية على السفح.",
+      "lat": 36.58409,
+      "lon": 36.97569,
+      "approximateCoordinates": true,
+      "sources": [
+        "afrin-geography",
+        "afrin-qatma-station"
+      ],
+      "events": [
+        {
+          "label": "وصف الموضع في دراسة محمد عبدو علي عن جغرافية عفرين",
+          "source": "afrin-geography",
+          "documentPage": 115,
+          "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=115"
+        }
+      ]
+    },
+    {
+      "id": "historical-afrin-qatma-tell",
+      "ar": "تل قطمة الأثري",
+      "en": "Qatma archaeological mound",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-sharan",
+      "summary": "تل قديم جنوبي قطمة. يسجّل محمد عبدو علي ظهور أساسات من حجارة مشذبة كبيرة وقطع فخار متناثرة على سطحه ضمن شواهد الاستيطان السابق للقرية القائمة.",
+      "sources": [
+        "afrin-geography"
+      ],
+      "events": [
+        {
+          "label": "وصف الموضع في دراسة محمد عبدو علي عن جغرافية عفرين",
+          "source": "afrin-geography",
+          "documentPage": 115,
+          "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=115"
+        }
+      ]
+    },
+    {
+      "id": "historical-afrin-old-maydanki-waterworks",
+      "ar": "شلال ميدانكي وطاحونته قبل الغمر",
+      "en": "Former Meydanki waterfall and watermill",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-sharan",
+      "aliases": [
+        "شلالات ميدانكي",
+        "طاحونة ميدانكي",
+        "جسر ميدانكي القديم"
+      ],
+      "habitation": "غمرت مياه بحيرة ميدانكي الشلال والطاحونة والجسر المجاور وفق الدراسة الجغرافية.",
+      "summary": "مجموعة معالم ارتبطت بمجرى نهر عفرين قبل إنشاء بحيرة ميدانكي. وصف المعجم شلالًا عند اختلاف منسوب القاع الصخري وقناة تدير طاحونة، ووثّق محمد عبدو علي غمر الشلال والطاحونة والجسر الحجري القريب.",
+      "historyStatus": [
+        "submerged"
+      ],
+      "sources": [
+        "afrin-geography"
+      ],
+      "events": [
+        {
+          "label": "وصف الموضع في دراسة محمد عبدو علي عن جغرافية عفرين",
+          "source": "afrin-geography",
+          "documentPage": 117,
+          "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=117"
+        }
+      ]
+    },
+    {
+      "id": "historical-afrin-old-sharan",
+      "ar": "خربة شران",
+      "en": "Xirabî Şera",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-sharan",
+      "aliases": [
+        "خرابة شران",
+        "شران القديمة"
+      ],
+      "habitation": "تصف الدراسة الموضع القديم جزءًا من عمران شران الممتد جنوبًا.",
+      "summary": "نواة قديمة تقع إلى الجنوب من مركز شران ويفصلها عنه وادي عنترز. يسجّل محمد عبدو علي موضعها على سفح هضبة كلسية، ويذكر أن عمرانها اتصل تدريجيًا ببلدة شران.",
+      "sources": [
+        "afrin-geography"
+      ],
+      "events": [
+        {
+          "label": "وصف الموضع في دراسة محمد عبدو علي عن جغرافية عفرين",
+          "source": "afrin-geography",
+          "documentPage": 111,
+          "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "id": "historical-afrin-qote-ruins",
+      "ar": "خربة قوتي",
+      "en": "Qotê ruins",
+      "type": "historical",
+      "g": "sy-aleppo",
+      "d": "sy-aleppo-afrin",
+      "n": "sy-aleppo-afrin-bulbul",
+      "aliases": [
+        "خربة قوطان",
+        "خربة قوتي"
+      ],
+      "summary": "خربة أثرية على مرتفع مجاور لقوطان في ناحية بلبل. يذكرها محمد عبدو علي باسم قوتي، ويورد في وصف قوطان بقايا طاحونة مائية ضمن الشواهد التاريخية للمنطقة.",
+      "sources": [
+        "afrin-geography"
+      ],
+      "events": [
+        {
+          "label": "وصف الموضع في دراسة محمد عبدو علي عن جغرافية عفرين",
+          "source": "afrin-geography",
+          "documentPage": 107,
+          "url": "https://www.tirejafrin.com/wordpress/wp-content/uploads/tirej-archive/73/7304595f44568209875111368ed3e364afcac8f0dd13b2184894b4032590b46d.pdf#page=107"
+        }
+      ]
     },
     {
       "id": "historical-afrin-mala-hebiba",
