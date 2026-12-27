@@ -31,6 +31,9 @@ LINKS = {
     "geofabrik": ["Geofabrik، ملفات سوريا والمنطقة المجاورة للطرق والمياه", "https://download.geofabrik.de/asia/syria/index.html"],
     "aleppo-admin": ["محافظة حلب، المناطق الإدارية", "https://news.aleppo.gov.sy/regions/"],
     "marsad": ["المرصد، خريطة الجولان السوري المحتل", "https://golan-marsad.org/wp-content/uploads/Map-arabic-24.1.pdf"],
+    "marsad-communities-en": ["المرصد ونزيه بريك، كتيّب توثيق التجمعات المدمّرة في الجولان", "https://golan-marsad.org/wp-content/uploads/2025/09/map-book-ENG-25092025.pdf"],
+    "marsad-communities-ar": ["المرصد ونزيه بريك، التجمعات السكنية التي هُدمت في الجولان، النسخة العربية", "https://golan-marsad.org/wp-content/uploads/2021/12/map-book-2.pdf"],
+    "syria-gazetteer-1945": ["دليل أسماء أماكن سوريا المأهولة، مصلحة الخرائط الفرنسية في المشرق، ١٩٤٥", "https://tpsalomonreinach.mom.fr/files/original/7fe0d2f82ee6a43ce8fff0d629c7b7b731203242.pdf"],
     "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
     "golan-encyclopedia": ["الموسوعة العربية، الجولان السوري المحتل", "https://arabica.dohainstitute.org/Pages/the-occupied-syrian-golan.aspx"],
     "golan-settlements": ["الموسوعة العربية، الجولان", "https://arab-ency.com.sy/details/9925"],
@@ -45,6 +48,10 @@ LINKS = {
     "iraq-faysh-khabur": ["المفوضية العليا المستقلة للانتخابات في العراق، مراكز محافظة دهوك", "https://ihec.iq/13743-2/"],
     "lebanon-kfar-nun": ["نقابة الطوبوغرافيين المجازين في لبنان، المناطق العقارية المعتمدة", "https://ogtl.org.lb/Details/1049/أسماء-المناطق-العقارية-المعتمدة"],
     "lebanon-morh": ["Falling Rain، مرح الوعرة في البقاع", "https://fallingrain.com/world/LE/08/Morh_el_Ouaarat.html"],
+    "lebanon-ain-jawzeh": ["طوني مفرج، موسوعة قرى ومدن لبنان، عين جوزة في الطفيل", "https://lib.rafed.net/view.php?b_id=2598&page=203&type=c_fbook"],
+    "geonames-tall-al-hajar": ["Mapcarta / GeoNames، تل الحجر تحتاني وأسماؤها البديلة", "https://mapcarta.com/ar/12672342"],
+    "osm-al-raqbah": ["OpenStreetMap، عرقوبة (الرقبة)", "https://www.openstreetmap.org/way/349109458"],
+    "osm-kharayih": ["OpenStreetMap، خرايح دحم", "https://www.openstreetmap.org/node/572541487"],
     "syria-admin-1952": ["مديرية الإحصاء السورية، التقسيمات الإدارية في الجمهورية السورية (١٩٥٢)", "https://sites.dlib.nyu.edu/viewer/api/embed/aub_aco004070"],
     "ibn-hani-memory": ["الذاكرة السورية، أحداث ١٨ آب ٢٠١٣ في ريف اللاذقية", "https://syrianmemory.org/daily-events/event/6314dc91678e1e0001044b18"],
     "arab-al-mulk-sana": ["سانا، زراعة القمح في سهل جبلة (٢٠٢٦)", "https://sana.sy/economy/syrian-economy/2498954/"],
@@ -375,6 +382,7 @@ def historical_geonames(admin, localities, curated):
         "PPLQ": "موضع مصنّف مهجورًا في دليل الأسماء",
         "PPLW": "موضع مصنّف مدمّرًا في دليل الأسماء",
     }
+    source_classifications = {"PPLQ": "abandoned", "PPLW": "destroyed"}
     seen = set()
     for country, filename in [("SY", "geonames.zip"), ("IL", "geonames-il.zip")]:
         with zipfile.ZipFile(INPUT / filename) as archive, archive.open(country + ".txt") as source:
@@ -410,6 +418,10 @@ def historical_geonames(admin, localities, curated):
                     elif existing["type"] != "historical":
                         existing["historicalNote"] = status[code] + " بحسب GeoNames. تُراجع الحالة الراهنة عند توفر مصدر أحدث."
                         existing["referenceUrl"] = url
+                    if code in source_classifications:
+                        classifications = existing.setdefault("historyStatus", [])
+                        if source_classifications[code] not in classifications:
+                            classifications.append(source_classifications[code])
                     continue
                 description = {
                     "id": "historic-geonames-" + fields[0], "type": "historical",
@@ -417,6 +429,8 @@ def historical_geonames(admin, localities, curated):
                     "g": gov, "summary": status[code] + " (GeoNames).",
                     "referenceUrl": url, "sources": ["geonames-sy"],
                 }
+                if code in source_classifications:
+                    description["historyStatus"] = [source_classifications[code]]
                 curated.append(description)
                 for label in (ar, fields[1]):
                     if label:
@@ -427,7 +441,7 @@ def add_editorial_details(rows, enrichment):
     for row in rows:
         additions = enrichment.get(row.get("code")) or enrichment.get(row["id"], {})
         for key, value in additions.items():
-            if key in {"sources", "aliases"}:
+            if key in {"sources", "aliases", "historyStatus"}:
                 row[key] = list(dict.fromkeys([*row.get(key, []), *value]))
             else:
                 row[key] = value
@@ -483,6 +497,35 @@ def add_administrative_history(rows, pages):
                 row["sources"].append("syria-admin-1952")
 
 
+def add_golan_documentation(rows, entries):
+    by_reference = {row.get("code") or row["id"]: row for row in rows}
+    for reference, entry in entries.items():
+        row = by_reference[reference]
+        source = "marsad-communities-" + entry.get("edition", "en")
+        url = f"{LINKS[source][1]}#page={entry['page']}"
+        row.setdefault("events", []).append({
+            "label": "أدرجه كتيّب المرصد ضمن التجمعات التي هُدمت بعد احتلال الجولان عام ١٩٦٧",
+            "source": source, "url": url,
+        })
+        row["sources"] = list(dict.fromkeys([*row.get("sources", []), source]))
+        row["historyStatus"] = list(dict.fromkeys([*row.get("historyStatus", []), "destroyed", "displaced"]))
+        if entry.get("population") and not row.get("population"):
+            row["population"] = {"value": entry["population"], "year": 1967, "sourceIds": [source],
+                                 "note": entry.get("populationNote", "تقدير كتيّب المرصد")}
+
+
+def add_gazetteer_attestations(rows, pages):
+    by_code = {row["code"]: row for row in rows if row.get("code")}
+    source = "syria-gazetteer-1945"
+    for code, page in pages.items():
+        row = by_code[code]
+        row.setdefault("events", []).append({
+            "label": "ورد الموضع في دليل أسماء أماكن سوريا", "year": 1945,
+            "source": source, "url": f"{LINKS[source][1]}#page={page}",
+        })
+        row["sources"] = list(dict.fromkeys([*row.get("sources", []), source]))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("boundaries", type=Path)
@@ -506,6 +549,8 @@ def main():
         assert not record.get("code") and historical in historical_ids
         localities.remove(record)
     localities.extend(editorial["historical"])
+    add_golan_documentation(localities, editorial["golanDocumentation"])
+    add_gazetteer_attestations(localities, editorial["gazetteer1945"])
     all_rows = admin + localities
     all_keys = {row["id"] for row in all_rows}
     assert len(all_keys) == len(all_rows)
@@ -524,6 +569,8 @@ def main():
         "count": sum(counts.values()),
         "historicalCount": sum(row["type"] == "historical" for row in localities),
         "administrativeHistoryCount": sum(bool(row.get("administrativeHistory")) for row in localities),
+        "golanDocumentationCount": len(editorial["golanDocumentation"]),
+        "gazetteer1945Count": len(editorial["gazetteer1945"]),
         "missingArabic": sum(not row.get("ar") for row in localities),
         "comparison": comparison,
         "pendingReview": pending_review,

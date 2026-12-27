@@ -85,13 +85,15 @@ function applySearch() {
   const d = get('district').value;
   const n = get('subdistrict').value;
   const category = get('category').value;
+  const historyStatus = category.startsWith('history:') ? category.slice('history:'.length) : '';
   const query = normalize(get('query').value);
   const tests = query.split(' ').filter(Boolean);
   const records = query && !category ? [...units, ...places] : places;
   state.query = query;
   state.matches = records.filter(row => {
     if ((g && (row.g || row.id) !== g) || (d && (row.d || row.id) !== d) ||
-        (n && (row.n || row.id) !== n) || (category && row.type !== category)) return false;
+        (n && (row.n || row.id) !== n) ||
+        (category && (historyStatus ? !row.historyStatus?.includes(historyStatus) : row.type !== category))) return false;
     if (!query) return true;
     const parts = row.search;
     return parts.some(part => part.includes(query)) ||
@@ -228,9 +230,9 @@ function openDetails(row) {
       const item = element('li');
       const source = metadata.sources[event.source];
       const label = event.label + (event.year ? ` (${number.format(event.year)})` : '');
-      if (source) {
+      if (event.url || source) {
         const link = element('a', label);
-        link.href = source[1];
+        link.href = event.url || source[1];
         item.append(link);
       } else {
         item.textContent = label;
@@ -299,7 +301,7 @@ function renderPlaces() {
   markers.clearLayers();
   const zoom = map.getZoom();
   const geographicBounds = map.getBounds().pad(.12);
-  const constrained = Boolean(state.query || get('district').value || get('subdistrict').value || get('governorate').value);
+  const constrained = Boolean(state.query || get('district').value || get('subdistrict').value || get('governorate').value || get('category').value);
   const showCurrent = controls.get('places')?.checked;
   const showHistory = controls.get('historical')?.checked;
   let drawn = 0;
@@ -504,6 +506,12 @@ function renderCoverage() {
   if (metadata.administrativeHistoryCount) {
     extras.push(`تتضمّن ${number.format(metadata.administrativeHistoryCount)} بطاقة أسماءً وتقسيماتٍ إداريةً من دليل عام ١٩٥٢، مع روابط الصفحات الأصلية.`);
   }
+  if (metadata.golanDocumentationCount) {
+    extras.push(`تتضمّن ${number.format(metadata.golanDocumentationCount)} بطاقة روابط لصفحات توثّق تجمعات هُدمت بعد احتلال الجولان عام ١٩٦٧.`);
+  }
+  if (metadata.gazetteer1945Count) {
+    extras.push(`وُثّق ورود ${number.format(metadata.gazetteer1945Count)} موضعًا في دليل أسماء أماكن سوريا لعام ١٩٤٥، بعد مطابقة الاسم والموقع.`);
+  }
   if (metadata.gazetteerLinks) {
     extras.push(`تتضمّن ${number.format(metadata.gazetteerLinks)} بطاقة روابط مباشرة لسجلاتها في الأدلة التاريخية.`);
   }
@@ -567,6 +575,10 @@ async function start() {
     for (const id of ['governorate', 'district', 'subdistrict', 'category']) {
       get(id).addEventListener('change', () => {
         adminOptions();
+        const category = get('category').value;
+        if (id === 'category' && (category === 'historical' || category.startsWith('history:')) && controls.has('historical')) {
+          controls.get('historical').checked = true;
+        }
         applySearch();
         const unit = byId.get(get('subdistrict').value || get('district').value || get('governorate').value);
         if (unit && map && hasPoint(unit)) map.setView([unit.lat, unit.lon], unit.type === 'subdistrict' ? 10 : 8);

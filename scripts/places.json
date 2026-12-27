@@ -6,10 +6,21 @@
       "SY-OSM-node-10049987925": "jordan-umm-jimal",
       "SY-OSM-node-9232503111": "iraq-faysh-khabur",
       "SY-OSM-node-6256676506": "lebanon-kfar-nun",
-      "SY-OSM-node-6505733731": "lebanon-morh"
+      "SY-OSM-node-6505733731": "lebanon-morh",
+      "SY-OSM-node-7593483242": "lebanon-ain-jawzeh"
     },
     "existing": {
-      "SY-OSM-node-12348880042": "C3571"
+      "SY-OSM-node-12348880042": "C3571",
+      "SY-OSM-way-326467750": "C1947",
+      "SY-OSM-node-572541487": "C6745",
+      "SY-OSM-node-571219846": "C7665",
+      "SY-OSM-node-572549360": "C2855",
+      "SY-OSM-node-12232172999": "C4723",
+      "SY-OSM-node-12318782762": "C4726",
+      "SY-OSM-way-351100813": "C7091",
+      "SY-OSM-node-3583895070": "C7091",
+      "SY-OSM-way-349109458": "C6510",
+      "SY-OSM-node-3583900551": "C6510"
     },
     "coastal": {
       "SY-OSM-node-572530503": "node/572530503",
@@ -18,6 +29,39 @@
   },
   "historicalDuplicates": {
     "sy-quneitra-quneitra-masaada-kufayrah": "historic-geonames-169448"
+  },
+  "gazetteer1945": {
+    "C1154": 18, "C1236": 40, "C1572": 69, "C2130": 6, "C2161": 33, "C2217": 27,
+    "C2302": 104, "C2368": 89, "C2525": 92, "C2726": 27, "C2811": 18, "C3050": 97,
+    "C3155": 6, "C3264": 7, "C3376": 6, "C3569": 28, "C3701": 6, "C3705": 12,
+    "C3826": 81, "C3915": 87, "C4075": 88, "C4155": 41, "C5407": 18, "C6175": 94,
+    "C6191": 5, "C6271": 101, "C6423": 28, "C7201": 89
+  },
+  "golanDocumentation": {
+    "historical-fiq": {"page": 14, "population": 2819, "edition": "ar", "populationNote": "تقدير كتيّب المرصد، ويذكر الكتيّب تقديرًا آخر قدره ٢٬١٢٠ نسمة"},
+    "historic-geonames-174524": {"page": 4, "population": 349},
+    "historic-geonames-171947": {"page": 4, "population": 390},
+    "historic-geonames-8663512": {"page": 5, "population": 520},
+    "historic-geonames-173898": {"page": 5, "population": 224},
+    "historic-geonames-8450067": {"page": 5, "population": 52},
+    "C6296": {"page": 7},
+    "historic-geonames-172008": {"page": 8, "population": 250},
+    "historic-geonames-171012": {"page": 9, "population": 648},
+    "historic-geonames-174263": {"page": 9, "population": 200},
+    "historic-geonames-1742": {"page": 9, "population": 86},
+    "historic-geonames-170484": {"page": 9, "population": 280},
+    "historic-geonames-173906": {"page": 9, "population": 308},
+    "historic-geonames-169085": {"page": 10, "population": 587},
+    "historic-geonames-168732": {"page": 10, "population": 859},
+    "historic-geonames-167758": {"page": 11, "population": 202},
+    "historic-geonames-172937": {"page": 14, "population": 536},
+    "historic-geonames-1740": {"page": 15, "population": 305},
+    "historic-geonames-163391": {"page": 16, "population": 959},
+    "historic-geonames-1743": {"page": 16, "population": 150},
+    "historic-geonames-162590": {"page": 16, "population": 429},
+    "historic-geonames-162724": {"page": 18, "population": 410},
+    "historic-geonames-162723": {"page": 18},
+    "historic-geonames-170433": {"page": 18}
   },
   "administrativeHistory": [
     {
@@ -124,7 +168,11 @@
     }
   ],
   "enrichment": {
+    "C1947": {"aliases": ["طاشلي هيوك التحتاني"], "sources": ["geonames-tall-al-hajar"]},
+    "C6510": {"aliases": ["عرقوبة"], "sources": ["osm-al-raqbah"]},
+    "C6745": {"aliases": ["خرايح دحم"], "sources": ["osm-kharayih"]},
     "C4260": {
+      "historyStatus": ["displaced"],
       "summary": "قرية في ناحية الجانودية بريف جسر الشغور. وثّقت تقارير محلية عودة عائلات إليها بعد سنوات من النزوح.",
       "events": [
         {"label": "شارك عائدون في احتفالات القرية بعد سنوات من الغياب", "year": 2025, "source": "idlib-villages-return"},
@@ -133,6 +181,7 @@
       "sources": ["idlib-villages-return", "idlib-school-reopening"]
     },
     "C4256": {
+      "historyStatus": ["displaced"],
       "summary": "قرية في ريف جسر الشغور الغربي. أخذت العائلات بالعودة تدريجيًا بعد النزوح خلال الحرب.",
       "events": [
         {"label": "وثّقت تقارير محلية عودة أهالٍ إلى القرية", "year": 2025, "source": "idlib-villages-return"},
@@ -141,6 +190,7 @@
       "sources": ["idlib-villages-return", "idlib-school-reopening"]
     },
     "C4203": {
+      "historyStatus": ["displaced"],
       "summary": "قرية في ريف جسر الشغور. وثّق تلفزيون سوريا عودة عدد من الأهالي بعد سنوات من النزوح وأضرارًا لحقت بكنائس القرية.",
       "events": [
         {"label": "أقيمت احتفالات بمناسبة عودة أهالٍ إلى القرية", "year": 2025, "source": "idlib-villages-return"}
@@ -148,6 +198,7 @@
       "sources": ["idlib-villages-return"]
     },
     "C3985": {
+      "historyStatus": ["displaced"],
       "summary": "مدينة على الطريق بين حلب ودمشق. وثّقت صور أقمار صناعية أضرارًا واسعة فيها بعد موجات نزوح، ثم رصدت أسوشيتد برس عودة بعض الأهالي إلى منازل متضررة.",
       "events": [
         {"label": "وثّقت الشبكة السورية لحقوق الإنسان تهجيرًا ودمارًا في أجزاء من المدينة", "year": 2020, "source": "maarret-damage"},
@@ -156,6 +207,7 @@
       "sources": ["maarret-damage", "idlib-return-damage"]
     },
     "C4068": {
+      "historyStatus": ["displaced"],
       "aliases": ["كفرنبل"],
       "summary": "بلدة في ريف معرة النعمان. رصدت أسوشيتد برس عودة بعض أهاليها بعد سنوات من النزوح، ووجد عدد منهم منازل متضررة.",
       "events": [
@@ -164,6 +216,7 @@
       "sources": ["idlib-return-damage"]
     },
     "historic-geonames-174081": {
+      "historyStatus": ["destroyed", "displaced"],
       "summary": "قرية سورية تاريخية قرب وادي السمك في جنوب الجولان المحتل، وكانت من أكبر تجمعات الجولان قبيل حرب حزيران ١٩٦٧.",
       "events": [
         {"label": "وثّق صالون الجولان تهجير السكان عقب احتلال القرية في حزيران والدمار الذي لحق بها", "year": 1967, "source": "al-aal-history"}
@@ -191,6 +244,18 @@
     "historic-geonames-162724": {
       "ar": "عيون حديد",
       "aliases": ["عيون الحديد", "عين حديد"],
+      "sources": ["marsad"]
+    },
+    "historic-geonames-167758": {
+      "ar": "كريز الواوي",
+      "aliases": ["كريز الوادي"],
+      "summary": "مزرعة تاريخية في جنوب الجولان. يطلق عليها كتيّب المرصد أيضًا اسم كريز الوادي.",
+      "sources": ["marsad"]
+    },
+    "historic-geonames-171947": {
+      "ar": "البغلة",
+      "aliases": ["البغالة"],
+      "summary": "قرية تاريخية في جنوب الجولان، تظهر في كتيّب المرصد باسمَي البغلة والبغالة.",
       "sources": ["marsad"]
     },
     "historic-geonames-163391": {
@@ -296,8 +361,8 @@
       "g": "sy-quneitra",
       "d": "sy-quneitra-fiq",
       "n": "sy-quneitra-fiq-fiq",
-      "lat": 32.77935,
-      "lon": 35.70032,
+      "lat": 32.77532,
+      "lon": 35.70257,
       "approximateCoordinates": true,
       "summary": "بلدة سورية تاريخية في جنوب الجولان. كانت مركز منطقة فيق، واحتُلّت ودُمّرت في حرب حزيران ١٩٦٧.",
       "events": [{"label": "دمار البلدة في حرب حزيران", "year": 1967, "source": "fiq-history"}],
@@ -309,6 +374,7 @@
       "ar": "سحيتا",
       "en": "Suhaita",
       "type": "historical",
+      "historyStatus": ["destroyed", "displaced"],
       "g": "sy-quneitra",
       "summary": "قرية سورية في الجولان. هُجّر سكانها إلى مسعدة سنة ١٩٧١، ثم دُمّرت القرية بحسب توثيق المرصد.",
       "events": [{"label": "التهجير إلى مسعدة", "year": 1971, "source": "marsad-suhaita"}, {"label": "دمار القرية بعد التهجير", "source": "marsad-suhaita"}],
