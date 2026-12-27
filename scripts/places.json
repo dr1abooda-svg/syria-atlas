@@ -57,7 +57,7 @@
       "SY-OSM-node-572534467": {"ref": "C7912", "alias": "قلعة مرزا", "source": "geonames-sy", "url": "https://www.geonames.org/166192/"},
       "SY-OSM-way-235077858": {"ref": "C3243", "alias": "الشيخ علي كاسون", "source": "dgams-ali-kasun", "url": "https://syrianmemory.org/archive/documents/6acbdc5acc35d05acbbd4649"},
       "SY-OSM-node-571192240": {"ref": "C4230", "alias": "كندة", "source": "syria-gazetteer-1945", "url": "https://tpsalomonreinach.mom.fr/files/original/7fe0d2f82ee6a43ce8fff0d629c7b7b731203242.pdf#page=57"},
-      "SY-OSM-node-567060262": {"ref": "C4697", "alias": "خانكي", "source": "hasakah-amuda-1971", "url": "https://www.kurdipedia.org/files/books/2018/174013.PDF?ver=132031480370000000#page=183"},
+      "SY-OSM-node-567060262": "C4697",
       "SY-OSM-node-12348880259": "C5903",
       "SY-OSM-node-12376712954": "C5918",
       "SY-OSM-node-571220382": "sy-osm-way-353069229"
@@ -361,9 +361,36 @@
       "summary": "موضع في ناحية تل الضمان بمحافظة حلب. يضعه دليل الأسماء الجغرافية على بعد نحو كيلومترين شمال شرقي أم سلاسل.",
       "events": [{"label": "موضع أم خان في دليل الأسماء الجغرافية", "source": "geonames-sy", "url": "https://www.geonames.org/162882/"}]
     },
-    "C4697": {
-      "aliases": ["خانيك"],
-      "summary": "قرية في ناحية عامودا. يورد قرار تبديل أسماء القرى المنشور في الجريدة الرسمية عام ١٩٧١ اسمها السابق خانكي، ويؤرّخ تعداد ٢٠٠٤ عدد سكانها بـ٣١٧ نسمة."
+    "C4697": {"aliases": ["خانيك", "خانكي"]},
+    "C4688": {
+      "summary": "مركز ناحية في الجزيرة العليا غرب القامشلي. يشق وادي خنزير عمران البلدة، ويقع تل كري شرمولا جنوبيها. أُنشئت بلديتها عام ١٩٢٧ في القرار نفسه الذي شكّل بلديتي القامشلي ورأس العين.",
+      "sources": ["syrmh-amuda", "jazira-municipalities-1927"],
+      "events": [{"date": "1927-07-25", "label": "تأليف بلدية عامودا بموجب القرار رقم ٦٩٨", "source": "jazira-municipalities-1927"}]
+    },
+    "C4727": {
+      "aliases": ["جولدارا"],
+      "summary": "قرية شرقي عامودا تحمل أيضًا اسم جولدارا. وثّق تقرير لوكالة الصحافة الفرنسية ظهور هذا الاسم على لافتة القرية عام ٢٠١٦، بعد عقود من اعتماد اسم شجرة رسميًا.",
+      "sources": ["amuda-shajra-afp"],
+      "events": [{"year": 2016, "label": "توثيق عودة اسم جولدارا إلى لافتة القرية", "source": "amuda-shajra-afp"}]
+    },
+    "C4722": {
+      "summary": "قرية جنوبي عامودا كان اسمها سنجقا سعدون قبل اعتماد راية غربي عام ١٩٧١. وتورد شهادة محلية وجود مدرسة ابتدائية فيها في خمسينيات القرن العشرين.",
+      "sources": ["amuda-sanjas-ark"]
+    },
+    "C4713": {
+      "summary": "قرية في سهل الجزيرة العليا جنوبي عامودا. ورد اسمها القديم «چوليسان فوقاني» في جدول قرى مخفر حطين لعام ١٩٧١، الذي نسب تسمية مستقلة إلى بستان تحتاني.",
+      "relatedPlaces": [{"id": "sy-al-hasakah-al-qamishli-amuda-lower-bustan", "label": "التجمع التحتاني"}]
+    },
+    "C4702": {
+      "relatedPlaces": [{"id": "sy-al-hasakah-al-qamishli-amuda-upper-bustan", "label": "التجمع الفوقاني"}]
+    },
+    "C8504": {
+      "summary": "تجمّع جنوب شرقي عامودا. يظهر في الجدول الإداري لعام ١٩٧١ باسم «سيمتك تختاني»، واعتمد القرار اسم أبو الهول. تقع سيميتك فوقاني إلى الشمال الشرقي.",
+      "relatedPlaces": [{"id": "sy-al-hasakah-al-qamishli-amuda-semetik-foqani", "label": "التجمع الفوقاني"}]
+    },
+    "C8513": {
+      "summary": "تجمّع جنوب شرقي عامودا. أقرّ القرار الصادر عام ١٩٧١ اسم البصرة لسيمتك فوقاني، وأفرد لأبو الهول، سيمتك تختاني، بندًا مستقلًا.",
+      "relatedPlaces": [{"id": "sy-al-hasakah-al-qamishli-amuda-semetik", "label": "التجمع التحتاني"}]
     },
     "C3243": {
       "summary": "قرية في ناحية مركز السلمية. يذكر دليل التقسيمات الإدارية لعام ١٩٥٢ اسمي علي كاسون والشيخ علي. وتوثّق المديرية العامة للآثار والمتاحف تل الشيخ علي ضمن محيطها."
@@ -1021,7 +1048,8 @@
     "C4564": {
       "aliases": ["قامشلو", "Qamişlo"],
       "summary": "مدينة حدودية على نهر جغجغ، إلى الجنوب من نصيبين. تشكّل مركزها التجاري والإداري الحديث في عشرينيات القرن العشرين مع ترسيم الحدود السورية التركية وتحول مسارات التجارة في الجزيرة العليا.",
-      "sources": ["upper-jazira-history", "syria-cities-encyclopedia"]
+      "sources": ["upper-jazira-history", "syria-cities-encyclopedia", "jazira-municipalities-1927"],
+      "events": [{"date": "1927-07-25", "label": "تأليف بلدية القامشلي بموجب القرار رقم ٦٩٨", "source": "jazira-municipalities-1927"}]
     },
     "C1202": {
       "aliases": ["باب بزاعة"],
@@ -1169,7 +1197,8 @@
     "C4988": {
       "aliases": ["سري كانيه", "Serê Kaniyê"],
       "summary": "تقع رأس العين على الحدود السورية التركية في الجزيرة العليا قرب ينابيع الخابور. يُعرف اسمها أيضًا بالسريانية «ريش عينو»، وأصبحت في القرن العشرين مركزًا إداريًا وتجاريًا للقرى المحيطة بها.",
-      "sources": ["ras-al-ayn-encyclopedia", "upper-jazira-history"]
+      "sources": ["ras-al-ayn-encyclopedia", "upper-jazira-history", "jazira-municipalities-1927"],
+      "events": [{"date": "1927-07-25", "label": "تأليف بلدية رأس العين بموجب القرار رقم ٦٩٨", "source": "jazira-municipalities-1927"}]
     },
     "C5257": {
       "aliases": ["أرادوس", "Arados"],
@@ -1282,11 +1311,11 @@
     "C8116": {"summary": "تقع قاطورة في نطاق متنزه جبل سمعان الأول. يشير تقييم إيكوموس إلى شواهد من مرحلة سبقت الحكم الروماني، وإلى بقايا أبنية مرتبطة بالعبادات القديمة.", "sources": ["unesco-villages-eval-3"]},
     "C3955": {"summary": "تضم جرادة في جبل الزاوية آثار برج حجري وكنيسة ترجع إلى القرن الخامس الميلادي. وتربط آثار تقسيم الحقول القديمة بين جرادة ورويحة في المتنزه الأثري الخامس.", "sources": ["unesco-villages-eval-4"]},
     "C6607": {"summary": "رويحة من مواقع المتنزه الأثري الخامس في جبل الزاوية. في القرية القديمة منازل بيزنطية وقبور وكنيسة بيزوس، التي درست بوصفها مثالًا مبكرًا على تدعيم البهو بأضلاع مستعرضة.", "sources": ["unesco-villages-eval-4"]},
-    "C4699": {"aliases": ["دوكر"], "events": [{"label": "أقرّ قرار إداري تسمية القرية «تليل» بدل «دوكر»", "year": 1971, "source": "hasakah-amuda-1971"}], "sources": ["hasakah-amuda-1971"]},
+    "C4699": {"aliases": ["دوكر"]},
     "C5065": {"aliases": ["بابا محمود", "Baba Mihmûd"], "sources": ["darbasiyah-names"]},
     "C6787": {"aliases": ["الحارة", "شويتي", "Şewitî"], "sources": ["qamishli-telhamis-names"]},
     "C8321": {"aliases": ["الهرم", "Heremê Reş"], "sources": ["qamishli-telhamis-names"]},
-    "C8501": {"aliases": ["دبس"], "events": [{"label": "أقرّ قرار إداري تسمية القرية «دبس» بدل «بكمزلو»", "year": 1971, "source": "hasakah-amuda-1971"}], "sources": ["hasakah-amuda-1971"]},
+    "C8501": {"aliases": ["دبس"]},
     "C8594": {"aliases": ["تل الحصان", "Tel Gidîş"], "sources": ["darbasiyah-names"]},
     "C8716": {"aliases": ["بقجة", "Bêxçe"], "sources": ["bexce-archive"]},
     "historic-geonames-171402": {"ar": "بئر كنة", "aliases": ["بئر كنّة"], "sources": ["bir-kannah-osm"]},
@@ -1478,6 +1507,80 @@
     }
   },
   "historical": [
+    {
+      "id": "historical-amuda-sabah", "ar": "صباح - عامودا", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "أدرجها قرار عام ١٩٧١ ضمن قرى مخفر حطين باسم صباح. ترد صباح وصباحية في قائمة قرى عامودا في سجلّين مستقلين.",
+      "sources": ["syrmh-amuda"]
+    },
+    {
+      "id": "historical-amuda-batin", "ar": "بطين - عامودا", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "قرية وردت في جدول عام ١٩٧١ ضمن قرى مخفر حطين. استُبدلت كتابة اسمها «بطني» بصيغة «بطين» التي تظهر في قائمة قرى عامودا.",
+      "sources": ["syrmh-amuda"]
+    },
+    {
+      "id": "historical-amuda-tall-al-bard", "ar": "تل البرد", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "اسمٌ اعتمده قرار عام ١٩٧١ لقرية بلة زورزانه تحتاني التابعة آنذاك لمخفر حطين. يورد القرار تجمعها الفوقاني في بند منفصل.",
+      "sources": ["syrmh-amuda"],
+      "relatedPlaces": [{"id": "historical-amuda-tall-al-masif", "label": "التجمع الفوقاني في قرار عام ١٩٧١"}]
+    },
+    {
+      "id": "historical-amuda-tall-al-masif", "ar": "تل المصيف", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "اسمٌ اعتمده قرار عام ١٩٧١ لقرية بلة زورزان فوقاني التابعة آنذاك لمخفر حطين. اتخذ تجمعها التحتاني اسم تل البرد.",
+      "sources": ["syrmh-amuda"],
+      "relatedPlaces": [{"id": "historical-amuda-tall-al-bard", "label": "التجمع التحتاني في قرار عام ١٩٧١"}]
+    },
+    {
+      "id": "historical-amuda-marra", "ar": "مرة - عامودا", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "قرية ظهرت في قائمة قرى عامودا باسم مرة. جمع قرار عام ١٩٧١ صيغتي شاوليه وصالحيه في بند واحد عند تغيير اسمها.",
+      "sources": ["syrmh-amuda"]
+    },
+    {
+      "id": "historical-amuda-jawza", "ar": "جوزة - عامودا", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "قرية يضعها دليل القرى في ناحية عامودا. يُثبت جدول عام ١٩٧١ اسمها السابق «چامرلو» واعتماد اسم جوزة.",
+      "sources": ["syrmh-amuda"]
+    },
+    {
+      "id": "historical-amuda-watar", "ar": "وتر - عامودا", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "وردت في قرار عام ١٩٧١ باسم جطل كابارا قبل اعتماد اسم وتر. ويضعها دليل القرى ضمن ناحية عامودا.",
+      "sources": ["syrmh-amuda"]
+    },
+    {
+      "id": "historical-amuda-jamila", "ar": "جميلة - عامودا", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "قرية في قائمة عامودا، عُرفت باسم جولي دقوريه قبل صدور قرار تسميتها جميلة عام ١٩٧١.",
+      "sources": ["syrmh-amuda"]
+    },
+    {
+      "id": "historical-amuda-haqqaniya", "ar": "حقانية - عامودا", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "اعتمد قرار عام ١٩٧١ اسم حقانية لقرية جوله تختاني. كانت تابعة لمخفر حطين، وورد تجمع جوله فوقاني في بند آخر بالجدول.",
+      "sources": ["syrmh-amuda"]
+    },
+    {
+      "id": "historical-amuda-shahba", "ar": "الشهباء - عامودا", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "قرية يوردها دليل عامودا باسم الشهباء. سجّل قرار عام ١٩٧١ اسمها السابق «چيله كي» ضمن قرى مخفر حطين.",
+      "sources": ["syrmh-amuda"]
+    },
+    {
+      "id": "historical-amuda-tall-al-zinar", "ar": "تل الزنار", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "اعتمد قرار عام ١٩٧١ اسم تل الزنار لتجمّع ورد فيه باسم زينار تحت مخفر حطين. تضعه قائمة المعجم الجغرافي ضمن قرى عامودا.",
+      "sources": ["syrmh-amuda"]
+    },
+    {
+      "id": "historical-amuda-umm-al-dajaj", "ar": "أم الدجاج - عامودا", "type": "historical",
+      "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "summary": "ظهر اسمها السابق مريشك في جدول عام ١٩٧١ ضمن القرى التابعة لمخفر حطين. يوردها دليل قرى عامودا باسم أم الدجاج.",
+      "sources": ["syrmh-amuda"]
+    },
     {
       "id": "historical-androna", "ar": "الأندرين الأثرية (أندرونا)", "en": "Ancient Androna", "aliases": ["أندرونا", "الأندرين", "خربة الأندرين"],
       "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-mount-simeon", "n": "sy-aleppo-mount-simeon-tall-ed-daman",

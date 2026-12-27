@@ -85,6 +85,10 @@ LINKS = {
     "golan-settlements": ["الموسوعة العربية، الجولان", "https://arab-ency.com.sy/details/9925"],
     "ezks-displacement": ["سيامند حاجو وإيفا سافيلسبرغ، دراسة مقارنة للسكان والنزوح بين ٢٠١٠ و٢٠٢٣", "https://power-sharing-syria.ezks.org/wp-content/uploads/2024/07/All_AR.pdf"],
     "hasakah-amuda-1971": ["تبديل أسماء قرى في عامودا والقامشلي، الجريدة الرسمية السورية، العدد ٥٠ لعام ١٩٧١، في نسخة وثائقية", "https://www.kurdipedia.org/files/books/2018/174013.PDF?ver=132031480370000000#page=182"],
+    "syrmh-amuda": ["التاريخ السوري المعاصر، عامودا وقائمة قرى الناحية في المعجم الجغرافي", "https://syrmh.com/2026/01/12/عامودة/"],
+    "jazira-municipalities-1927": ["قرار تشكيل بلديات القامشلي وعامودا ورأس العين رقم ٦٩٨ لعام ١٩٢٧، التاريخ السوري المعاصر", "https://syrmh.com/2019/01/19/قرار-تأسيس-بلدات-القامشلي-وعامودا-ورأس-العين/"],
+    "amuda-shajra-afp": ["وكالة الصحافة الفرنسية عبر البيان، شهادة من قرية شجرة عن اسم جولدارا", "https://www.albayan.ae/one-world/arabs/2016-10-24-1.2741208"],
+    "amuda-sanjas-ark": ["آرك نيوز، شهادة عن قريتي راية خليل وراية غربي واسميهما السابقين", "https://www.arknews.net/ar/node/18983"],
     "darbasiyah-names": ["مركز توثيق الانتهاكات في شمال سوريا، الأسماء السابقة واللاحقة لقرى الدرباسية", "https://vdc-nsy.com/تعريب-أسماء-المدن-والقرى-الكردية-في-شم/تعريب-أسماء-قرى-مركز-وناحية-ـ-دربيسيي-ـ"],
     "qamishli-telhamis-names": ["مركز توثيق الانتهاكات في شمال سوريا، الأسماء السابقة واللاحقة لقرى القامشلي وتل حميس", "https://vdc-nsy.com/تعريب-أسماء-المدن-والقرى-الكردية-في-شم/تعريب-أسماء-قرى-مركز-وناحية-ـ-قامشلو-ـ-ا"],
     "bexce-archive": ["أرشيف عفرين، بخجة وأسماؤها البديلة", "https://www.afrinarchive.com/village_sites/B%C3%AAx%C3%A7e.html"],
@@ -763,7 +767,8 @@ def add_administrative_history(rows, pages):
                     row["aliases"] = list(dict.fromkeys([*row.get("aliases", []), *aliases]))
 
 
-def add_administrative_decisions(rows, decisions):
+def add_administrative_decisions(rows, decisions, *, source=ADMINISTRATIVE_SOURCE,
+                                 issuer="وزارة الداخلية", document=ADMINISTRATIVE_SCAN):
     by_reference = {row["id"]: row for row in rows}
     by_reference.update((row["code"], row) for row in rows if row.get("code"))
     documented = set()
@@ -775,7 +780,7 @@ def add_administrative_decisions(rows, decisions):
             row = by_reference[reference]
             former = " و".join(f"«{name}»" for name in old_names)
             adopted = " و".join(f"«{name}»" for name in new_names)
-            labels[reference] = f"أقرّ قرار وزارة الداخلية رقم {number} تسمية {adopted} بدل {former}"
+            labels[reference] = f"أقرّ قرار {issuer} رقم {number} تسمية {adopted} بدل {former}"
             row["aliases"] = list(dict.fromkeys([
                 *row.get("aliases", []), *(name for name in old_names + new_names if name != row["ar"]),
             ]))
@@ -786,11 +791,11 @@ def add_administrative_decisions(rows, decisions):
             row.setdefault("events", []).append({
                 "label": label,
                 "date": decision["date"],
-                "source": ADMINISTRATIVE_SOURCE,
+                "source": source,
                 "documentPage": page,
-                "url": f"{ADMINISTRATIVE_SCAN}#page={page}",
+                "url": f"{document}#page={page}",
             })
-            row["sources"] = list(dict.fromkeys([*row["sources"], ADMINISTRATIVE_SOURCE]))
+            row["sources"] = list(dict.fromkeys([*row["sources"], source]))
             documented.add(reference)
     return len(documented)
 
@@ -1011,6 +1016,12 @@ def main():
     add_administrative_history(localities, administrative_references)
     administrative_decisions = json.loads((ROOT / "scripts" / "administrative-decisions-1952.json").read_text(encoding="utf-8"))
     administrative_decision_count = add_administrative_decisions(all_rows, administrative_decisions)
+    amuda_decisions = json.loads((ROOT / "scripts" / "administrative-decisions-1971.json").read_text(encoding="utf-8"))
+    amuda_source = "hasakah-amuda-1971"
+    amuda_decision_count = add_administrative_decisions(
+        all_rows, amuda_decisions, source=amuda_source, issuer="وزارة الإدارة المحلية",
+        document=LINKS[amuda_source][1].split("#", 1)[0],
+    )
     write("directory.json", {"units": admin, "places": localities})
     write("metadata.json", {
         "sources": LINKS,
@@ -1025,6 +1036,7 @@ def main():
         "historyStatusCounts": dict(Counter(status for row in localities for status in row.get("historyStatus", ()))),
         "administrativeHistoryCount": sum(bool(row.get("administrativeHistory")) for row in localities),
         "administrativeDecisionCount": administrative_decision_count,
+        "amuda1971DecisionCount": amuda_decision_count,
         "golanDocumentationCount": len(editorial["golanDocumentation"]),
         "gazetteer1945Count": len(gazetteer_1945),
         "gazetteer1945PopulationCount": gazetteer_1945_population_count,

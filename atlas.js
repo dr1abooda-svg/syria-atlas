@@ -718,6 +718,9 @@ function renderCoverage() {
   if (metadata.administrativeDecisionCount) {
     extras.push(`تربط ${number.format(metadata.administrativeDecisionCount)} بطاقة بقرارات إحداث القرى وتغيير الأسماء في ملحق دليل عام ١٩٥٢. يمكن البحث بالأسماء السابقة والواردة في القرارات.`);
   }
+  if (metadata.amuda1971DecisionCount) {
+    extras.push(`تربط ${number.format(metadata.amuda1971DecisionCount)} بطاقة بقرار تبديل أسماء قرى عامودا ومنطقة القامشلي الصادر عام ١٩٧١. تظهر الأسماء السابقة في البحث.`);
+  }
   if (metadata.golanDocumentationCount) {
     extras.push(`تتضمّن ${number.format(metadata.golanDocumentationCount)} بطاقة روابط لصفحات توثّق تجمعات هُدمت بعد احتلال الجولان عام ١٩٦٧.`);
   }
