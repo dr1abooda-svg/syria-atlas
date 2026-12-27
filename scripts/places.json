@@ -43,7 +43,16 @@
     ["historic-geonames-163859", "C5708"],
     ["historic-geonames-6884", "C5981"],
     ["historical-dibsi-faraj", "C5931"],
-    ["historic-geonames-166634", "C5977"]
+    ["historic-geonames-166634", "C5977"],
+    ["historic-geonames-171231", "C2014"],
+    ["historic-geonames-165712", "C1999"],
+    ["historical-tell-abr-village", "C2015"],
+    ["historical-tell-ahmar-village", "C2008"],
+    ["historical-tell-banat-flooded", "C2024"],
+    ["historical-jurn-kabir-flooded", "C1756"],
+    ["historic-geonames-174537", "C2083"],
+    ["historic-geonames-168234", "C2086"],
+    ["historic-geonames-168235", "C2085"]
   ],
   "censusReviewedNames": {
     "N0141": "السريان", "N0155": "اقيول", "N0159": "قارلق", "N0180": "صاجليخان", "N0442": "المينا",
@@ -256,6 +265,62 @@
     }
   ],
   "enrichment": {
+    "C1756": {
+      "summary": "تجمّع شرقي منبج على مقربة من الضفة الغربية لبحيرة تشرين. يحمل اسم قرية جرن كبير التي وثّق أرشيف التراث عمرانها قبل الغمر. وتكشف حفريات التل المجاور آثار استيطان من العصر الحديدي.",
+      "sources": ["jurn-before-dam", "jurn-archaeology"]
+    },
+    "C1777": {
+      "summary": "قرية شرق منبج عند قلعة نجم المطلة على الضفة اليمنى للفرات. احتل الموقع مرتفعًا عند أحد معابر النهر. جُدّدت القلعة في عهد نور الدين زنكي، وتذكر كتاباتها تجديدات أيوبية في عهد الملك الظاهر غازي في أوائل القرن الثالث عشر.",
+      "landmarks": ["قلعة نجم"],
+      "sources": ["najm-archnet"]
+    },
+    "C1800": {
+      "summary": "قرية في ريف منبج تتبع اليوم ناحية أبو قلقل. يسجّلها دليل ١٩٥٢ ضمن مركز قضاء منبج. وإلى جوارها تل حالولة، حيث كشفت الحفريات عن مساكن من العصر الحجري الحديث ودفنات تحت أرضيات بعض البيوت.",
+      "sources": ["tishrin-halula-excavations"]
+    },
+    "C1999": {
+      "aliases": ["قملق", "القوملغ", "قوملوك", "صوانية"],
+      "summary": "تجمّع على الضفة اليسرى لوادي الفرات ضمن ناحية الشيوخ التحتانية. يحمل الدليل اسمي صوانية وقملق. وترد قرية القوملغ القديمة بين القرى التي غمرت المياه أجزاء واديها عند إنشاء خزان تشرين.",
+      "sources": ["tishrin-flooded-villages", "euphrates-historic-map-north"]
+    },
+    "C2008": {
+      "summary": "تجمّع في ناحية الشيوخ التحتانية قرب الضفة اليسرى للفرات. توثق شهادات محلية غمر موضع القرية الأسبق، وتوثق حفريات جامعة ملبورن موقع تل أحمر الأثري القريب، المعروف تاريخيًا بتل برسيب.",
+      "sources": ["tishrin-flooded-villages", "tishrin-ahmar-melbourne"]
+    },
+    "C2014": {
+      "aliases": ["الشمالية", "بوراز أوغلي", "بوراز"],
+      "summary": "تجمّع في ناحية الشيوخ التحتانية غرب عين العرب. يورد الدليل اسمي الشمالية وبوراز أوغلي. وتشير شهادات أهالي بوراز القديمة إلى اعتمادها قبل الغمر على الحبوب والبساتين وتربية المواشي، وإلى انتقال عائلات منها إلى مدن وقرى عدة.",
+      "sources": ["boraz-village-life", "tishrin-flooded-villages"]
+    },
+    "C2015": {
+      "summary": "تجمّع ضمن ناحية الشيوخ التحتانية في وادي الفرات. يرتبط اسمه بقرية تل العبر الواردة في شهادات عن غمر سهل الفرات. وفي المنطقة موقع تل العبر ٣ الذي حفظ بقايا بيوت دائرية ومنشآت جماعية من العصر الحجري الحديث.",
+      "sources": ["tishrin-flooded-villages", "tishrin-abr-yartah"]
+    },
+    "C2024": {
+      "summary": "قرية ضمن ناحية صرين قرب الضفة الشرقية لبحيرة تشرين. تصف بعثة التنقيب قرية تل البنات السابقة فوق جزء من الموقع الأثري الذي غمرته مياه البحيرة. وتواصل سجلات التجمعات استخدام الاسم في موضع قريب.",
+      "sources": ["tishrin-banat-bazi", "tishrin-banat-coordinates"]
+    },
+    "C2039": {
+      "summary": "قرية في ناحية صرين شرقي المجرى القديم للفرات. يسجّلها دليل عام ١٩٥٢ باسم جعدة السمعوات، ويضع جعدة صغير ضمن التجمعات التابعة لها. وتذكر شهادة محلية غمر جزء من القرى المعروفة باسم الجعدة في سهل الفرات.",
+      "sources": ["syria-admin-1952", "tishrin-flooded-villages"]
+    },
+    "C2083": {
+      "aliases": ["أبو دعمة", "المسعودية"],
+      "summary": "تجمّع في ناحية صرين جنوب تل البنات. يورد الدليل اسمي أبو دعمة والمسعودية. وكان سجل ١٩٥٢ يذكر قرية أبو دعمة ضمن الناحية نفسها، ويقع موضعها المنشور في دليل الأسماء قرب الساحل المغمور للبحيرة.",
+      "sources": ["syria-admin-1952", "tishrin-reservoir-map", "tishrin-banat-bazi"]
+    },
+    "C2085": {
+      "summary": "قرية في ناحية صرين في المرتفعات شرقي بحيرة تشرين. يذكر سجل عام ١٩٥٢ خشخاش كبير ضمن الناحية. ويقع الموضع القديم الذي يسجله دليل الأسماء غرب التجمع الحالي داخل نطاق البحيرة.",
+      "sources": ["syria-admin-1952", "tishrin-reservoir-map"]
+    },
+    "C2086": {
+      "summary": "قرية في ناحية صرين قرب خشخاش كبير. ورد اسم خشخاش صغير في سجل ١٩٥٢، ويقع موضعه القديم وفق دليل الأسماء إلى شمال غربي التجمع الحالي في نطاق خزان تشرين.",
+      "sources": ["syria-admin-1952", "tishrin-reservoir-map"]
+    },
+    "C8259": {
+      "summary": "قرية في ناحية صرين تحمل اسم جعدة المغارة، كما ورد في سجلّ ١٩٥٢. وإلى جوار جسر قره قوزاق يقع تل جعدة المغارة الأثري، حيث كشفت البعثة المنقّبة بقايا بيوت من العصر الحجري الحديث واستيطانًا من العصر البرونزي القديم.",
+      "sources": ["syria-admin-1952", "tishrin-jaada-encyclopedia"]
+    },
     "C4641": {
       "summary": "تقع الحسينية في ناحية تل حميس بمحافظة الحسكة. وثّقت منظمة العفو الدولية نزوح أهالٍ وهدم معظم مباني القرية عام ٢٠١٥. وقارنت المنظمة صورًا التُقطت في حزيران من عامين متتاليين، فرصدت انخفاض عدد المباني القائمة من ٢٢٥ إلى ١٤.",
       "historyStatus": ["destroyed", "displaced"],
@@ -521,6 +586,50 @@
       "summary": "الموضع القديم لدبسي عفنان على الفرات. يذكر المعجم الجغرافي غمر القرية الأصلية بمياه بحيرة الأسد وانتقال قسم من سكانها إلى مزرعة الغجر في بادية الرصافة.",
       "historyStatus": ["submerged"],
       "sources": ["national-gazetteer-4"]
+    },
+    "historic-geonames-171231": {
+      "ar": "بوراز أوغلي القديمة", "aliases": ["بوراز", "بوراز أوغلي", "بوغاز أوغلو"],
+      "approximateCoordinates": true,
+      "summary": "قرية على الضفة الشرقية للفرات، وردت باسم بوراز أوغلي في سجلّ ١٩٥٢. وتذكر شهادات أهلها قرى وبلدات استقروا فيها بعد أن غمر خزان تشرين بيوتهم وأراضيهم. ظهرت بقايا من عمران القرية عند انخفاض المياه عام ٢٠٢١.",
+      "historicalNote": "تقابل النقطة التقريبية اسم القرية في دليل الأسماء وخريطة جرابلس السابقة للغمر.",
+      "historyStatus": ["submerged"], "sources": ["tishrin-flooded-villages", "boraz-village-life", "euphrates-historic-map-north"]
+    },
+    "historic-geonames-165712": {
+      "ar": "قوملوك القديمة", "aliases": ["القوملغ", "قملق", "قوملُق", "قوملوك"],
+      "approximateCoordinates": true,
+      "summary": "قرية في سهل الفرات غرب عين العرب، تظهر باسم Goumlouk على خريطة جرابلس من أربعينيات القرن العشرين. توثق شهادات محلية غمر عمرانها المنخفض عند امتلاء خزان تشرين.",
+      "historicalNote": "تعرض الخريطة الموضع المرجعي التقريبي في دليل الأسماء ضمن نطاق القرية القديمة.",
+      "historyStatus": ["submerged"], "sources": ["tishrin-flooded-villages", "euphrates-historic-map-north"]
+    },
+    "historic-geonames-169297": {
+      "aliases": ["جعدة صغير", "جعدة الصغيرة"], "approximateCoordinates": true,
+      "summary": "تجمّع صغير يذكره سجلّ ١٩٥٢ تابعًا لجعدة السمعوات في ناحية صرين. تقع نقطته المرجعية القديمة الآن داخل بحيرة تشرين، وتوثّق شهادة محلية غمر أجزاء من منطقة الجعدة.",
+      "historyStatus": ["submerged"], "sources": ["tishrin-reservoir-map", "tishrin-flooded-villages"]
+    },
+    "historic-geonames-169298": {
+      "aliases": ["جعدة كبير", "جعدة الكبيرة"], "approximateCoordinates": true,
+      "summary": "تجمّع قديم في سهل الجعدة على الفرات. يظهر اسمه في دليل الأسماء الجغرافية، وتقع نقطته المرجعية داخل بحيرة تشرين. وتورد شهادات محلية أن الغمر شمل جزءًا من قرى الجعدة.",
+      "historyStatus": ["submerged"], "sources": ["tishrin-reservoir-map", "tishrin-flooded-villages"]
+    },
+    "historic-geonames-174537": {
+      "ar": "أبو دعمة القديمة", "aliases": ["أبو دعمة", "ابو دعمة"], "approximateCoordinates": true,
+      "summary": "قرية على الضفة اليسرى للفرات وردت ضمن ناحية صرين في سجلّ ١٩٥٢. وتقع النقطة التاريخية التي يسجّلها دليل الأسماء قرب تل البنات داخل حدود بحيرة تشرين.",
+      "historyStatus": ["submerged"], "sources": ["tishrin-reservoir-map", "tishrin-banat-bazi"]
+    },
+    "historic-geonames-168234": {
+      "ar": "خشخاش صغير القديمة", "aliases": ["خشخاش صغير", "خشخاش الصغير"], "approximateCoordinates": true,
+      "summary": "تجمّع يذكره سجل ١٩٥٢ ضمن قرى ناحية صرين. يقع موضعه القديم المنشور في دليل الأسماء في نطاق بحيرة تشرين، شمال غربي التجمع الذي يحمل اسمه اليوم.",
+      "historyStatus": ["submerged"], "sources": ["tishrin-reservoir-map"]
+    },
+    "historic-geonames-168235": {
+      "ar": "خشخاش كبير القديمة", "aliases": ["خشخاش كبير", "خشخاش الكبير"], "approximateCoordinates": true,
+      "summary": "قرية قديمة تابعة لناحية صرين بحسب سجل عام ١٩٥٢. كانت في وادي الفرات، وتقع النقطة التاريخية المنشورة في دليل الأسماء داخل بحيرة تشرين غرب التجمع الذي يحمل الاسم نفسه.",
+      "historyStatus": ["submerged"], "sources": ["tishrin-reservoir-map"]
+    },
+    "historic-geonames-170013": {
+      "aliases": ["حما صغير"], "approximateCoordinates": true,
+      "summary": "قرية على جانب وادي الفرات قرب حما كبير، وردت في سجلّ عام ١٩٥٢ باسم حما صغير. وتظهر في خريطة جرابلس القديمة جنوب حما كبير. يقع موضعها المرجعي في نطاق بحيرة تشرين.",
+      "historyStatus": ["submerged"], "sources": ["euphrates-historic-map-north", "tishrin-reservoir-map"]
     },
     "historic-geonames-6884": {
       "ar": "جعبر القديمة", "aliases": ["جعبر", "جعبار"], "approximateCoordinates": true,
@@ -1332,11 +1441,83 @@
     },
     {
       "id": "historical-jurn-kabir-flooded", "ar": "جرن كبير القديمة", "en": "Old Jurn Kabir", "aliases": ["جرن كبير قبل الغمر"],
-      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-manbij",
-      "summary": "قرية على الفرات وثّق أرشيف التراث السوري صورتها قبل أن تغمر مياه خزان سد تشرين موضعها القديم.",
-      "habitation": "وثّق المصدر غمر الموضع القديم.",
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-manbij", "n": "sy-aleppo-manbij-menbij",
+      "summary": "قرية على الضفة اليمنى للفرات جنوب قلعة نجم. سجّلها دليل عام ١٩٥٢ ضمن قضاء منبج. وتوثّق صور أرشيف التراث السوري عمرانها والسهول المحيطة بها قبل غمرها ببحيرة تشرين.",
+      "habitation": "غمر خزان تشرين موضع القرية القديمة.",
+      "historyStatus": ["submerged"], "sources": ["jurn-before-dam"]
+    },
+    {
+      "id": "historical-tell-jurn-kabir", "ar": "تل جرن كبير الأثري", "en": "Tell Jurn Kabir", "aliases": ["تل جرن كبير"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-manbij", "n": "sy-aleppo-manbij-menbij",
+      "lat": 36.533925, "lon": 38.245965, "approximateCoordinates": true,
+      "summary": "تجمّع من العصر الحديدي على الضفة اليمنى للفرات، على بعد نحو كيلومترين إلى الجنوب من قلعة نجم. كشفت حفريات إنقاذ دنماركية في التسعينيات عن آثار حصن بسور مبني باللبن. ويؤكد أحد المنقّبين أن البحيرة غمرت الموقع بعد الحفريات.",
+      "historicalNote": "النقطة موضع مرجعي تقريبي للتل الأثري قرب الشاطئ، استنادًا إلى دليل المواقع ووصف البعثة.",
+      "historyStatus": ["submerged"], "sources": ["jurn-archaeology", "jurn-eidem", "jurn-tell-location"]
+    },
+    {
+      "id": "historical-tell-abr-village", "ar": "تل العبر القديمة", "en": "Old Tell al-Abr village", "aliases": ["تل العبر قبل الغمر", "Tell Ibr"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-ayn-al-arab", "n": "sy-aleppo-ayn-al-arab-lower-shyookh",
+      "summary": "قرية في سهل الفرات غرب عين العرب. تظهر باسم Tell Ibr في خريطة جرابلس من أربعينيات القرن العشرين. وتضعها شهادات محلية ضمن القرى التي غمرها خزان تشرين عند امتلائه.",
+      "historyStatus": ["submerged"], "sources": ["tishrin-flooded-villages", "euphrates-historic-map-north"]
+    },
+    {
+      "id": "historical-tell-abr-neolithic", "ar": "تل العبر ٣ الأثري", "en": "Tell Abr 3", "aliases": ["تل العبر 3", "تل عبر ٣"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-ayn-al-arab", "n": "sy-aleppo-ayn-al-arab-lower-shyookh",
+      "lat": 36.681944, "lon": 38.086389, "approximateCoordinates": true,
+      "summary": "مستوطنة مبكرة على الضفة اليسرى للفرات. توثّق حفريات العصر الحجري الحديث ما قبل الفخار في الموقع بيوتًا صغيرة دائرية ومباني جماعية أكبر منها. وتساعد المقارنة بمساكن المريبط وجرف الأحمر على دراسة ظهور هذه المباني على الفرات.",
+      "sources": ["tishrin-abr-yartah", "tishrin-abr-location"]
+    },
+    {
+      "id": "historical-tell-ahmar-village", "ar": "قرية تل أحمر القديمة", "en": "Old Tell Ahmar village", "aliases": ["تل أحمر قبل الغمر", "تل أحمر القديمة"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-ayn-al-arab", "n": "sy-aleppo-ayn-al-arab-lower-shyookh",
+      "summary": "قرية في السهل على الضفة اليسرى للفرات، غرب عين العرب. تشير شهادات من المنطقة إلى غمر موضع القرية الأقدم بعد إنشاء خزان تشرين. وإلى الشمال من التجمع المعاصر يقع تل أحمر الأثري المعروف بتل برسيب.",
+      "historyStatus": ["submerged"], "sources": ["tishrin-flooded-villages", "tishrin-ahmar-encyclopedia"]
+    },
+    {
+      "id": "historical-til-barsip", "ar": "تل أحمر الأثري (تل برسيب)", "en": "Til Barsip (Tell Ahmar)", "aliases": ["تل برسيب", "تل بارسيب", "ماسواري", "تل أحمر الأثري"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-ayn-al-arab", "n": "sy-aleppo-ayn-al-arab-lower-shyookh",
+      "lat": 36.688611, "lon": 38.122778, "approximateCoordinates": true,
+      "summary": "مدينة أثرية قامت عند معبر للفرات. تُعرف في النصوص الآرامية والآشورية باسم تل برسيب، وفي النقوش اللوية باسم ماسواري. كشفت الحفريات عن طبقات من العصرين البرونزي والحديدي، وعن عمران المدينة الآشورية. غمرت البحيرة المدينة السفلى وبقي التل المرتفع فوق المياه.",
+      "historyStatus": ["partly-submerged"],
+      "sources": ["tishrin-ahmar-encyclopedia", "tishrin-ahmar-melbourne", "tishrin-ahmar-lower-town"]
+    },
+    {
+      "id": "historical-tell-banat-flooded", "ar": "تل البنات القديمة", "en": "Old Tell Banat settlement", "aliases": ["تل البنات الأثري", "تل البنات الشمالي", "الصرح الأبيض"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-ayn-al-arab", "n": "sy-aleppo-ayn-al-arab-sarin",
+      "lat": 36.43993, "lon": 38.2881, "approximateCoordinates": true,
+      "summary": "كانت القرية تقوم فوق جزء من تجمع من العصر البرونزي القديم قرب الضفة اليسرى للفرات. كشفت حفريات الإنقاذ عن مبانٍ ومدافن، منها الصرح الأبيض في تل البنات الشمالي. غمرت بحيرة تشرين القرية والموقع الأثري المنخفض.",
+      "events": [{"label": "بدأت بعثة جامعة شيكاغو أعمال الحفريات في تل البنات", "year": 1989, "source": "tishrin-banat-encyclopedia"}],
       "historyStatus": ["submerged"],
-      "sources": ["jurn-before-dam"]
+      "sources": ["tishrin-banat-bazi", "tishrin-banat-coordinates", "tishrin-banat-encyclopedia", "tishrin-banat-burials"]
+    },
+    {
+      "id": "historical-tell-bazi", "ar": "تل البازي", "en": "Tell Bazi", "aliases": ["جبل البازي", "قلعة تل البازي"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-ayn-al-arab", "n": "sy-aleppo-ayn-al-arab-sarin",
+      "lat": 36.427306, "lon": 38.2765, "approximateCoordinates": true,
+      "summary": "موقع على الضفة اليسرى للفرات ضمن تجمع تل البنات. كشفت أعمال الإنقاذ في المدينة السفلى عن بيوت من العصر البرونزي. غمرت بحيرة تشرين المدينة السفلى، وبقيت القلعة ومعها بقايا معبد على مرتفع صخري يشرف على الوادي.",
+      "historicalNote": "تشير الخريطة إلى موضع القلعة المرتفعة.",
+      "historyStatus": ["partly-submerged"], "sources": ["tishrin-banat-bazi", "tishrin-bazi-location"]
+    },
+    {
+      "id": "historical-tell-qumluq", "ar": "تل قوملُق الأثري", "en": "Tell Qumluq", "aliases": ["تل قوملوك", "تل قملق", "تل زروك"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-ayn-al-arab", "n": "sy-aleppo-ayn-al-arab-lower-shyookh",
+      "lat": 36.70178, "lon": 38.08576, "approximateCoordinates": true,
+      "summary": "تل أثري يعلو السهل الفيضي شمال غربي تل برسيب. كشفت المسوح والسبر عن آثار من العصر البرونزي الأوسط والعهد الآشوري الحديث والفترات الهلنستية وما تلاها.",
+      "sources": ["tishrin-qumluq-archaeology", "tishrin-qumluq-location"]
+    },
+    {
+      "id": "historical-tell-halula", "ar": "تل حالولة الأثري", "en": "Tell Halula", "aliases": ["تل حالولة", "تل حالولا"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-manbij", "n": "sy-aleppo-manbij-abu-qalqal",
+      "lat": 36.416667, "lon": 38.166667, "approximateCoordinates": true,
+      "summary": "قرية أثرية في وادي الفرات تضم طبقات من العصر الحجري الحديث. كشفت بعثة التنقيب الإسبانية عن مساكن مستطيلة متعددة الغرف ودفنات داخل البيوت، وأتاحت دراسة الفخار وبقايا النبات تتبع تغير الحياة اليومية بين مراحل الاستيطان.",
+      "sources": ["tishrin-halula-excavations", "tishrin-halula-location"]
+    },
+    {
+      "id": "historical-disha-tishrin", "ar": "ديشة القديمة", "en": "Old Disha village", "aliases": ["ديشة", "ديشة قبل الغمر"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-ayn-al-arab",
+      "summary": "تذكر الشهادات المحلية ديشة ضمن قرى سهل الفرات غربي عين العرب التي غمرتها المياه بعد إنشاء سد تشرين. وتحفظ الشهادات اسمها في سياق القرى التي ظهرت بعض بقاياها عند انخفاض منسوب البحيرة.",
+      "historicalNote": "إحداثيات موضع القرية قيد التوثيق.",
+      "historyStatus": ["submerged"], "sources": ["tishrin-flooded-villages"]
     },
     {
       "id": "historical-dura-europos", "ar": "دورا أوروبوس", "en": "Dura-Europos", "aliases": ["دورا أوروبس", "الصالحية الأثرية"],

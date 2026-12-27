@@ -1330,6 +1330,36 @@
       },
       "C2001": {
         "name": "خربة عطو"
+      },
+      "historic-geonames-171231": {
+        "name": "بوراز أوغلي"
+      },
+      "historic-geonames-174537": {
+        "name": "ابو دعمة"
+      }
+    }
+  },
+  {
+    "documentPage": 218,
+    "governorate": "حلب",
+    "district": "عين العرب",
+    "subdistrict": "صرين",
+    "places": {
+      "historical-tell-banat-flooded": {
+        "name": "تل البنات"
+      },
+      "C2039": {
+        "name": "جعدة السمعوات"
+      },
+      "historic-geonames-169297": {
+        "name": "جعدة صغير",
+        "parent": "جعدة السمعوات"
+      },
+      "C8259": {
+        "name": "جعدة المغارة"
+      },
+      "historic-geonames-168234": {
+        "name": "خشخاش صغير"
       }
     }
   },
@@ -1344,6 +1374,9 @@
       },
       "C6408": {
         "name": "زور مغار"
+      },
+      "historic-geonames-168235": {
+        "name": "خشخاش كبير"
       }
     }
   },
@@ -1487,8 +1520,14 @@
       "C1761": {
         "name": "جرن صغير"
       },
+      "historical-jurn-kabir-flooded": {
+        "name": "جرن كبير"
+      },
       "C1800": {
         "name": "حالولة"
+      },
+      "historic-geonames-170013": {
+        "name": "حما صغير"
       },
       "C1821": {
         "name": "خربة خالد"

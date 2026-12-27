@@ -434,9 +434,17 @@ async function showLayer(entry, checked) {
     return;
   }
   if (!layerPromises.has(key) && checked) {
-    const pending = key === 'terrain'
-      ? json('data/terrain.json').then(data => L.imageOverlay('data/terrain.png', data.bounds, {pane, opacity: .78}))
-      : json(`data/${file}.json`).then(data => addFeatures(data, key, pane));
+    let pending;
+    if (key === 'terrain') {
+      pending = json('data/terrain.json')
+        .then(data => L.imageOverlay('data/terrain.png', data.bounds, {pane, opacity: .78}));
+    } else if (key === 'lakes') {
+      pending = Promise.all([json(`data/${file}.json`), json('data/osm/lakes-overview.json')])
+        .then(datasets => ({type: 'FeatureCollection', features: datasets.flatMap(data => data.features)}))
+        .then(data => addFeatures(data, key, pane));
+    } else {
+      pending = json(`data/${file}.json`).then(data => addFeatures(data, key, pane));
+    }
     layerPromises.set(key, pending);
   }
   if (!layerPromises.has(key)) return;
@@ -500,7 +508,7 @@ async function startMap() {
   map = L.map('map', {minZoom:5, maxZoom:14, zoomSnap:.25, scrollWheelZoom:false, zoomControl:false, attributionControl:false, preferCanvas:true});
   L.control.zoom({position:'topleft', zoomInTitle:'تكبير', zoomOutTitle:'تصغير'}).addTo(map);
   L.control.attribution({prefix:false, position:'bottomright'}).addTo(map)
-    .addAttribution('<a href="#sources">بيانات الخريطة ومصادرها</a>');
+    .addAttribution('<span>بيانات من <a href="https://www.openstreetmap.org/copyright" lang="en" dir="ltr">OpenStreetMap</a></span>');
   for (const [name, z] of [['terrain',210],['governorates',230],['districts',250],['subdistricts',260],['physical',290],['places',350]]) {
     map.createPane(name).style.zIndex = z;
   }

@@ -1,10 +1,11 @@
-"""Clip OSM ways to the reference atlas boundary and pack one-degree map tiles."""
+"""Clip OSM roads and waters to the atlas boundary and pack one-degree map tiles."""
 from collections import Counter, defaultdict
 import json
 import math
 import os
 
 import osmium
+from shapely import set_precision
 from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 from shapely.validation import make_valid
@@ -15,6 +16,7 @@ ROADS = {"motorway", "trunk", "primary", "secondary", "tertiary",
          "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link", "unclassified"}
 WATER = {"river", "canal", "stream"}
 LAKES = {"lake", "reservoir", "lagoon", "pond"}
+AREA_FACTORY = osmium.geom.GeoJSONFactory()
 
 
 def rounded(coordinates):
@@ -29,6 +31,8 @@ class Extract(osmium.SimpleHandler):
         self.country = country
         self.tiles = defaultdict(list)
         self.seen = set()
+        self.seen_lake_relations = set()
+        self.major_lakes = []
         self.count = Counter()
         self.bbox = country.bounds
 
@@ -43,6 +47,8 @@ class Extract(osmium.SimpleHandler):
             geometry = geometry.intersection(self.country)
         if geometry.is_empty:
             return False
+        if layer == "lakes" and geometry.area >= .002:
+            self.major_lakes.append((geometry, props))
         geometry = geometry.simplify(.00025, preserve_topology=True)
         dimensions = {"rivers": {"LineString", "MultiLineString"},
                       "roads": {"LineString", "MultiLineString"},
@@ -55,6 +61,8 @@ class Extract(osmium.SimpleHandler):
                 segment = geometry if bounds.covers(geometry) else geometry.intersection(bounds)
                 chunks = list(segment.geoms) if segment.geom_type == "GeometryCollection" else [segment]
                 for part in chunks:
+                    if layer == "lakes" and "url" in props and part.geom_type in dimensions[layer]:
+                        part = set_precision(part, .00001)
                     if part.is_empty or part.geom_type not in dimensions[layer]:
                         continue
                     coordinates = mapping(part)["coordinates"]
@@ -92,6 +100,45 @@ class Extract(osmium.SimpleHandler):
             self.seen.add(way.id)
             self.count[layer] += 1
 
+    def area(self, area):
+        if area.from_way() or area.orig_id() in self.seen_lake_relations:
+            return
+        tags = area.tags
+        category = tags.get("water")
+        if category not in LAKES and tags.get("landuse") != "reservoir":
+            return
+        geometry = shape(json.loads(AREA_FACTORY.create_multipolygon(area)))
+        relation_id = area.orig_id()
+        props = {"category": category if category in LAKES else "reservoir",
+                 "url": f"https://www.openstreetmap.org/relation/{relation_id}",
+                 "source": "مساهمو OpenStreetMap · ODbL"}
+        name = tags.get("name:ar") or tags.get("name")
+        if name:
+            props["name"] = name
+        if self.add(geometry, "lakes", props):
+            self.seen_lake_relations.add(relation_id)
+            self.count["lakes"] += 1
+
+
+def write_overview_lakes(lakes):
+    overview = json.loads((DATA / "lakes.json").read_text(encoding="utf-8"))
+    existing = unary_union([shape(row["geometry"]) for row in overview["features"]])
+    features = []
+    for geometry, props in sorted(lakes, key=lambda row: -row[0].area):
+        if geometry.intersection(existing).area >= geometry.area / 2:
+            continue
+        simplified = geometry.simplify(.001, preserve_topology=True)
+        parts = list(simplified.geoms) if simplified.geom_type == "GeometryCollection" else [simplified]
+        for part in parts:
+            if part.geom_type in {"Polygon", "MultiPolygon"}:
+                part = set_precision(part, .00001)
+                if not part.is_empty:
+                    coordinates = rounded(mapping(part)["coordinates"])
+                    features.append({"type": "Feature", "properties": props,
+                                     "geometry": {"type": part.geom_type, "coordinates": coordinates}})
+        existing = existing.union(geometry)
+    write("osm/lakes-overview.json", {"type": "FeatureCollection", "features": features})
+
 
 def main():
     country = json.loads((DATA / "adm0.json").read_text(encoding="utf-8"))
@@ -110,6 +157,7 @@ def main():
         write(f"osm/{tile}.json", {"type": "FeatureCollection", "features": features})
         manifest[layer].append([x, y, tile])
     write("osm/manifest.json", manifest)
+    write_overview_lakes(processor.major_lakes)
     print(len(processor.tiles), "tiles", flush=True)
 
 
