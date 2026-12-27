@@ -12,9 +12,11 @@ const pageSize = 12;
 const censusSource = 'syria-census-2004';
 const state = {page: 0, selected: null, matches: [], query: ''};
 let map, units, places, byId, metadata, markers, fitBounds, selectedPin;
+let nameLabels, labelFrame, visiblePlaces = [];
 const layerPromises = new Map();
 const controls = new Map();
 const osmTiles = new Map();
+const namedFeatures = new Map();
 let osmManifest;
 
 function element(tag, content, className) {
@@ -159,6 +161,7 @@ function selectPlace(row, scroll = false) {
   selectedPin?.remove();
   if (!map || !hasPoint(row)) {
     get('map-selection').hidden = true;
+    scheduleMapNames();
     openDetails(row);
     return;
   }
@@ -172,6 +175,7 @@ function selectPlace(row, scroll = false) {
   const selection = get('map-selection');
   selection.replaceChildren(summaryCard(row));
   selection.hidden = false;
+  scheduleMapNames();
   if (get('place-dialog').open) openDetails(row);
 }
 
@@ -351,9 +355,115 @@ function openDetails(row) {
   }
 }
 
+const placeNameZoom = {city: 0, town: 8, village: 10, historical: 9, hamlet: 11, locality: 11, neighbourhood: 12};
+const placeNamePriority = {city: 80, town: 60, historical: 55, village: 50, hamlet: 40, locality: 35, neighbourhood: 30};
+const adminNames = {
+  governorate: ['governorates', 0, 90],
+  district: ['districts', 8, 65],
+  subdistrict: ['subdistricts', 10, 44]
+};
+const featureNameZoom = {rivers: 8, lakes: 8, mountains: 10, heritage: 10, roads: 11};
+
+function scheduleMapNames() {
+  if (!nameLabels || labelFrame) return;
+  labelFrame = requestAnimationFrame(() => {
+    labelFrame = null;
+    renderMapNames();
+  });
+}
+
+function renderMapNames() {
+  nameLabels.clearLayers();
+  const zoom = map.getZoom();
+  const viewport = map.getSize();
+  const bounds = map.getBounds();
+  const candidates = [];
+  const selected = state.selected;
+
+  function addCandidate(text, position, style, priority, population = 0) {
+    if (text && bounds.contains(position)) candidates.push({text, position, style, priority, population});
+  }
+
+  if (selected && hasPoint(selected)) {
+    addCandidate(name(selected), [selected.lat, selected.lon], 'selected', 120);
+  }
+  for (const row of units) {
+    const [key, minZoom, priority] = adminNames[row.type];
+    if (row !== selected && controls.get(key)?.checked && zoom >= minZoom && hasPoint(row)) {
+      addCandidate(name(row), [row.lat, row.lon], row.type === 'governorate' ? 'province' : 'admin', priority);
+    }
+  }
+  for (const row of visiblePlaces) {
+    if (row === selected || (zoom < (placeNameZoom[row.type] ?? 11) && !state.query)) continue;
+    const priority = (placeNamePriority[row.type] ?? 35) + (state.query ? 45 : 0);
+    const style = row.type === 'city' || row.type === 'town' ? 'city' : row.type === 'historical' ? 'historic' : 'place';
+    addCandidate(name(row), [row.lat, row.lon], style, priority, row.population?.value);
+  }
+  for (const {key, text, layer} of namedFeatures.values()) {
+    if (zoom < featureNameZoom[key]) continue;
+    const point = layer.getLatLng?.();
+    if (!point && !bounds.intersects(layer.getBounds())) continue;
+    addCandidate(text, point || layer.getCenter(), key === 'rivers' || key === 'lakes' ? 'water' : 'feature',
+                 key === 'heritage' ? 48 : 25);
+  }
+  candidates.sort((a, b) => b.priority - a.priority || b.population - a.population);
+
+  const root = map.getContainer();
+  const origin = root.getBoundingClientRect();
+  const occupied = [];
+  for (const overlay of [root.querySelector('.leaflet-control-zoom'),
+    root.querySelector('.leaflet-control-attribution'), get('map-selection')]) {
+    if (!overlay) continue;
+    const rect = overlay.getBoundingClientRect();
+    if (rect.width && rect.top < origin.bottom) {
+      occupied.push(L.bounds([rect.left - origin.left - 3, rect.top - origin.top - 3],
+                             [rect.right - origin.left + 3, rect.bottom - origin.top + 3]));
+    }
+  }
+  const canvas = document.createElement('canvas').getContext('2d');
+  const family = getComputedStyle(root).getPropertyValue('--body');
+  const view = L.bounds([3, 3], [viewport.x - 3, viewport.y - 3]);
+  const usedNames = new Map();
+  const maxLabels = Math.min(100, Math.round(viewport.x * viewport.y / 3400));
+  let drawn = 0;
+  for (const {text, position, style} of candidates) {
+    if (drawn >= maxLabels) break;
+    const point = map.latLngToContainerPoint(position);
+    const previous = usedNames.get(text) || [];
+    if (previous.some(other => other.point.distanceTo(point) < 115 ||
+      (zoom < 8 && style === 'city' && other.style === 'province'))) continue;
+    const size = style === 'province' || style === 'selected' ? 14 : 12;
+    canvas.font = `700 ${size}px ${family}`;
+    const width = Math.ceil(canvas.measureText(text).width) + 6;
+    const height = 21;
+    const pad = style === 'selected' ? 10 : 6;
+    const offsets = [[pad, -height / 2], [-width - pad, -height / 2], [-width / 2, -height - pad], [-width / 2, pad]];
+    if (style === 'province') {
+      offsets.unshift([-width / 2, -height / 2]);
+      offsets.push([pad, -height - pad], [-width - pad, -height - pad], [pad, pad], [-width - pad, pad]);
+    }
+    for (const [x, y] of offsets) {
+      const box = L.bounds([point.x + x - 2, point.y + y - 1],
+                           [point.x + x + width + 2, point.y + y + height + 1]);
+      if (!view.contains(box) || occupied.some(other => other.intersects(box))) continue;
+      const label = element('span', text);
+      label.dir = 'auto';
+      label.setAttribute('aria-hidden', 'true');
+      const icon = L.divIcon({className: `map-name map-name-${style}`, html: label,
+        iconSize: [width, height], iconAnchor: [-x, -y]});
+      L.marker(position, {icon, pane: 'mapNames', interactive: false, keyboard: false}).addTo(nameLabels);
+      occupied.push(box);
+      usedNames.set(text, [...previous, {point, style}]);
+      drawn++;
+      break;
+    }
+  }
+}
+
 function renderPlaces() {
   if (!markers) return;
   markers.clearLayers();
+  visiblePlaces = [];
   const zoom = map.getZoom();
   const geographicBounds = map.getBounds().pad(.12);
   const constrained = Boolean(state.query || get('district').value || get('subdistrict').value || get('governorate').value || get('category').value);
@@ -377,8 +487,10 @@ function renderPlaces() {
     marker.bindTooltip(element('span', name(row)));
     marker.on('click', () => selectPlace(row));
     marker.addTo(markers);
+    visiblePlaces.push(row);
     drawn[layer]++;
   }
+  scheduleMapNames();
 }
 
 const layers = [
@@ -414,6 +526,16 @@ function addFeatures(data, key, pane) {
     onEachFeature(feature, layer) {
       const p = feature.properties || {};
       if (p.name) layer.bindTooltip(element('span', p.name), {className: key === 'governorates' ? 'gov-label' : ''});
+      if (p.name && featureNameZoom[key] && (layer.getLatLng || layer.getCenter)) {
+        layer.on('add', () => {
+          namedFeatures.set(layer, {key, text: p.name, layer});
+          scheduleMapNames();
+        });
+        layer.on('remove', () => {
+          namedFeatures.delete(layer);
+          scheduleMapNames();
+        });
+      }
       if (p.id && byId.has(p.id)) layer.on('click', () => selectPlace(byId.get(p.id), true));
       else if (p.url) {
         const link = element('a', p.name || 'المصدر');
@@ -453,6 +575,7 @@ async function showLayer(entry, checked) {
     const layer = await layerPromises.get(key);
     if (controls.get(key).checked && (!detailedLayers.has(key) || map.getZoom() < 9)) layer.addTo(map);
     else layer.remove();
+    scheduleMapNames();
   } catch {
     layerPromises.delete(key);
     controls.get(key).checked = false;
@@ -510,7 +633,7 @@ async function startMap() {
   L.control.zoom({position:'topleft', zoomInTitle:'تكبير', zoomOutTitle:'تصغير'}).addTo(map);
   L.control.attribution({prefix:false, position:'bottomright'}).addTo(map)
     .addAttribution('<span>بيانات من <a href="https://www.openstreetmap.org/copyright" lang="en" dir="ltr">OpenStreetMap</a></span>');
-  for (const [name, z] of [['terrain',210],['governorates',230],['districts',250],['subdistricts',260],['physical',290],['places',350]]) {
+  for (const [name, z] of [['terrain',210],['governorates',230],['districts',250],['subdistricts',260],['physical',290],['places',350],['mapNames',410]]) {
     map.createPane(name).style.zIndex = z;
   }
   const background = L.geoJSON(country, {interactive:false, style:{color:'#386b64', weight:2.1, fillColor:'#f4f0d8', fillOpacity:1}});
@@ -522,6 +645,8 @@ async function startMap() {
   get('fit').disabled = false;
   get('fit').addEventListener('click', fit);
   markers = L.layerGroup().addTo(map);
+  nameLabels = L.layerGroup().addTo(map);
+  document.fonts.ready.then(scheduleMapNames);
   map.on('moveend', () => {
     renderPlaces();
     for (const entry of layers) {

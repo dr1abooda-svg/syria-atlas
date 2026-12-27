@@ -62,6 +62,15 @@ input[type=checkbox]{accent-color:var(--green);width:1.14rem;height:1.14rem}
 .map-card button{font-size:.82rem;padding:.2rem .55rem}
 .leaflet-tooltip.gov-label{box-shadow:none;border:0;background:transparent;color:#183e47;font:700 .82rem var(--body);text-shadow:0 0 3px white,0 1px 2px white}
 .leaflet-tooltip.gov-label:before{display:none}
+.leaflet-mapNames-pane{pointer-events:none}
+.leaflet-zoom-anim .leaflet-mapNames-pane{visibility:hidden}
+.map-name{display:flex;align-items:center;justify-content:center;pointer-events:none!important;color:#153b34;font:700 12px/20px var(--body);white-space:nowrap;text-shadow:1px 0 1px #fff,-1px 0 1px #fff,0 1px 1px #fff,0 -1px 1px #fff}
+.map-name-province,.map-name-selected{font-size:14px}
+.map-name-province,.map-name-admin{color:#163d52}
+.map-name-city{color:#104c3e}
+.map-name-historic,.map-name-selected{color:#733910}
+.map-name-water{color:#174b79}
+.map-name-feature{color:#4c3961}
 .directory,.sources{padding-block:2.5rem}
 .section-title{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.2rem}
 .section-title p,#results-status,.directory-summary p{color:var(--muted)}
