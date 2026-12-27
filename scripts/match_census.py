@@ -134,7 +134,7 @@ def match_subdistrict(place, province, subdistricts):
     return None
 
 
-def matching_counts(census_path, locations, neighbourhoods, units, rows, reviewed=None):
+def matching_counts(census_path, locations, neighbourhoods, units, rows, reviewed=None, *, supplemental=None):
     census = read_census(census_path)
     official = {row["code"]: row for row in rows if row.get("code")}
     provinces = {admin_key(unit["ar"]): unit["code"] for unit in units if unit["type"] == "governorate"}
@@ -178,6 +178,13 @@ def matching_counts(census_path, locations, neighbourhoods, units, rows, reviewe
             for variant in place_keys(label):
                 neighbourhood_index[geo["admin4Pcode"], variant].add(code)
         index_alternatives(geo["admin4Pcode"], code, labels)
+
+    if supplemental:
+        unit_codes = {unit["id"]: unit["code"] for unit in units if unit["type"] == "subdistrict" and unit.get("code")}
+        mapped_places = {row["id"]: row for row in rows if row["id"] in supplemental and not row.get("code")}
+        for reference, name in supplemental.items():
+            scope = unit_codes[mapped_places[reference]["n"]]
+            direct_index[scope, key(name)].add(reference)
 
     counts, unresolved, city_codes, unmatched_names = defaultdict(list), [], {}, []
     for place in census:
@@ -223,6 +230,8 @@ def matching_counts(census_path, locations, neighbourhoods, units, rows, reviewe
             unresolved.extend(("collision", place, (code,)) for place in possible)
             continue
         matched[code] = possible[0]
+    if supplemental and (missing := supplemental.keys() - matched.keys()):
+        raise ValueError(f"Reviewed census places could not be matched: {sorted(missing)}")
     audit = Counter("neighbourhoods" if place.city else "localities" for place in matched.values())
     audit["unmatched"] = len(unresolved)
     return matched, dict(audit), unresolved

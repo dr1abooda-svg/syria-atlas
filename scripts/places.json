@@ -8,7 +8,11 @@
       "SY-OSM-node-9232503111": "iraq-faysh-khabur",
       "SY-OSM-node-6256676506": "lebanon-kfar-nun",
       "SY-OSM-node-6505733731": "lebanon-morh",
-      "SY-OSM-node-7593483242": "lebanon-ain-jawzeh"
+      "SY-OSM-node-7593483242": "lebanon-ain-jawzeh",
+      "SY-OSM-node-2286574811": "turkiye-reyhanli",
+      "SY-OSM-node-2286574824": "turkiye-reyhanli",
+      "SY-OSM-node-2488075718": "iraq-rutba-walid",
+      "SY-OSM-node-567214908": "iraq-zummar-walid"
     },
     "existing": {
       "SY-OSM-node-12348880042": "C3571",
@@ -22,7 +26,32 @@
       "SY-OSM-node-3583895070": "C7091",
       "SY-OSM-way-349109458": "C6510",
       "SY-OSM-node-3583900551": "C6510",
-      "SY-OSM-node-4503379494": "C1551"
+      "SY-OSM-node-4503379494": "C1551",
+      "SY-OSM-node-4484324402": {"ref": "C7640", "alias": "جولاقلي", "source": "afrin-archive", "url": "https://www.afrinarchive.com/village_sites/%C3%87olaqa%20-%20Bilbil%C3%AA.html"},
+      "SY-OSM-node-3586671446": {"ref": "C6688", "alias": "جقور"},
+      "SY-OSM-way-306288699": "C6688",
+      "SY-OSM-node-3586671458": {"ref": "C1948", "alias": "زورآفا"},
+      "SY-OSM-way-307106956": {"ref": "C1953", "alias": "كورك"},
+      "SY-OSM-node-571221450": {"ref": "sy-osm-way-326447127", "alias": "كير مومان", "source": "geonames-sy", "url": "https://www.geonames.org/167832/"},
+      "SY-OSM-node-572555428": {"ref": "C7780", "alias": "أم صهيريج", "source": "geonames-sy", "url": "https://www.geonames.org/162834/"},
+      "SY-OSM-node-572553288": {"ref": "C7148", "alias": "ضبعة الملي", "source": "geonames-sy", "url": "https://www.geonames.org/171027/"},
+      "SY-OSM-node-572535820": {"ref": "C7954", "alias": "ميدان جوق", "source": "geonames-sy", "url": "https://www.geonames.org/167016/"},
+      "SY-OSM-node-12284943758": "C3887",
+      "SY-OSM-node-572554444": {"ref": "C7881", "alias": "سوكياتة", "source": "geonames-sy", "url": "https://www.geonames.org/164041/"},
+      "SY-OSM-node-571192305": {"ref": "C7247", "alias": "رؤايسات علي بغا", "source": "geonames-sy", "url": "https://www.geonames.org/165281/"},
+      "SY-OSM-node-571192284": {"ref": "C4207", "alias": "كفر وتار", "source": "geonames-sy", "url": "https://www.geonames.org/4647/kafr-witar.html"},
+      "SY-OSM-node-12187090089": {"ref": "C4641", "alias": "الحسنية"},
+      "SY-OSM-node-567216080": {"ref": "C8473", "alias": "دريسيات العزو"},
+      "SY-OSM-node-3471391489": {"ref": "C8572", "alias": "المتنبي"},
+      "SY-OSM-node-4059597431": {"ref": "C7439", "alias": "براكع"},
+      "SY-OSM-node-3740893287": {"ref": "C7012", "alias": "قينطري"},
+      "SY-OSM-node-4875350956": {"ref": "C7749", "alias": "بنات بعير"}
+    },
+    "distinct": {
+      "SY-OSM-node-12332356057": {"sources": ["syria-census-2004"], "censusName": "شغور تحتاني"}
+    },
+    "historical": {
+      "SY-OSM-node-573516116": "historic-geonames-173647"
     },
     "coastal": {
       "SY-OSM-node-572530503": "node/572530503",
@@ -242,6 +271,15 @@
     }
   ],
   "enrichment": {
+    "sy-osm-node-12332356057": {
+      "summary": "قرية في ناحية مركز جسر الشغور في وادي العاصي، قرب شغور فوقاني وموضع الشغور وبكاس التاريخي. أفرد تعداد ٢٠٠٤ سجلًا لكل من القريتين."
+    },
+    "historic-geonames-173647": {
+      "d": "sy-daraa-daraa",
+      "n": "sy-daraa-daraa-ash-shajara",
+      "approximateCoordinates": true,
+      "summary": "يضع دليل الأسماء الجغرافية موضع الكازية في نطاق ناحية الشجرة، قرب وادي اليرموك، ويصنّفه ضمن التجمعات المهجورة. تشير الخريطة إلى الموضع التقريبي المنشور في الدليل."
+    },
     "C2413": {
       "summary": "بلدة جبلية في القلمون الأعلى تحيط بها المرتفعات، ونشأت نواتها في وادٍ ضيق حول مورد للماء. ظهرت باسم معرة الباش في دليل عام ١٩٤٥، وأقرّ قرار وزارة الداخلية الصادر عام ١٩٥٢ اسم رأس المعرة.",
       "sources": ["ras-maarra-history", "syria-gazetteer-1945", "syria-admin-1952"]

@@ -99,6 +99,9 @@ LINKS = {
     "maarret-damage": ["الشبكة السورية لحقوق الإنسان، توثيق الدمار والنزوح في معرة النعمان (٢٠٢٠)", "https://snhr.org/wp-content/pdf/english/The_destruction_of_the_cities_of_Maarat_al_Numan_and_the_observation_and_displacement_of_residents_is_a_clear_example_of_the_Syrian_regimes_en.pdf#page=11"],
     "jordan-sarhan": ["وزارة الداخلية الأردنية، قرى قضاء سما السرحان", "https://moi.gov.jo/AR/Pages/قضاء_السرحان"],
     "jordan-umm-jimal": ["وزارة الداخلية الأردنية، نظام التقسيمات الإدارية، قضاء أم الجمال", "https://moi.gov.jo/ebv4.0/root_storage/ar/eb_list_page/نظام_التقسيمات_الادارية-0.pdf#page=42"],
+    "turkiye-reyhanli": ["قائمقامية الريحانية في هاتاي، دليل أحياء المقاطعة", "https://reyhanli.gov.tr/muhtarlar"],
+    "iraq-rutba-walid": ["هيئة الإحصاء العراقية، التقديرات السكانية لناحية الوليد في قضاء الرطبة", "https://cosit.gov.iq/documents/AAS2020/1.pdf#page=12"],
+    "iraq-zummar-walid": ["السومرية، توثيق اسم قرية الوليد في ناحية زمار بنينوى", "https://www.alsumaria.tv/news/65729"],
     "iraq-faysh-khabur": ["المفوضية العليا المستقلة للانتخابات في العراق، مراكز محافظة دهوك", "https://ihec.iq/13743-2/"],
     "lebanon-kfar-nun": ["نقابة الطوبوغرافيين المجازين في لبنان، المناطق العقارية المعتمدة", "https://ogtl.org.lb/Details/1049/أسماء-المناطق-العقارية-المعتمدة"],
     "lebanon-morh": ["Falling Rain، مرح الوعرة في البقاع", "https://fallingrain.com/world/LE/08/Morh_el_Ouaarat.html"],
@@ -319,7 +322,7 @@ def candidate_names(record):
             if (name := clean(variant))}
 
 
-def candidate_review(item, objects, by_governorate, actual_governorate, coastal_records):
+def candidate_review(item, objects, by_governorate, actual_governorate, coastal_records, *, distinct=False):
     lat, lon = item["latitude"], item["longitude"]
     gcode = item["governorate_pcode"]
     labels = candidate_names({"ar": item.get("name_ar"), "en": item.get("name_en"),
@@ -339,7 +342,7 @@ def candidate_review(item, objects, by_governorate, actual_governorate, coastal_
             return "candidate_duplicate", None
         if distance < .22:
             near_existing = True
-    if near_existing:
+    if near_existing and not distinct:
         return "near_existing", None
     source_ids = [r["source_id"] for r in item["sources"] if r["source"] == "OpenStreetMap (HOT/HDX)"]
     for key in source_ids:
@@ -363,17 +366,21 @@ def candidate_review(item, objects, by_governorate, actual_governorate, coastal_
     return "source_disagreement", None
 
 
-def integrate_jihat(admin, localities, boundary_path, reviews):
-    from shapely.geometry import Point, shape
+def read_governorate_boundaries(boundary_path):
+    from shapely.geometry import shape
     from shapely.validation import make_valid
 
     with zipfile.ZipFile(boundary_path) as archive:
         layer = json.loads(archive.read("syr_admin1.geojson"))["features"]
-    provinces = {row["properties"]["adm1_srcid"]: make_valid(shape(row["geometry"])) for row in layer}
+    return {row["properties"]["adm1_srcid"]: make_valid(shape(row["geometry"])) for row in layer}
+
+
+def integrate_jihat(admin, localities, governorate_areas, reviews):
+    from shapely.geometry import Point
 
     def actual_governorate(lat, lon):
         point = Point(lon, lat)
-        matches = [code for code, area in provinces.items() if area.covers(point)]
+        matches = [code for code, area in governorate_areas.items() if area.covers(point)]
         return matches[0] if len(matches) == 1 else None
 
     evidence = read("osm-place-evidence")
@@ -423,11 +430,13 @@ def integrate_jihat(admin, localities, boundary_path, reviews):
             district.update(lat=converted["lat"], lon=converted["lon"])
 
     by_code = {row["code"]: row for row in localities if row.get("code")}
+    by_reference = {}
     existing_by_name = {}
     by_governorate = {}
     governorate_codes = {row["id"]: row["code"] for row in admin if row["type"] == "governorate"}
 
     def index(row):
+        by_reference[row.get("code") or row["id"]] = row
         by_governorate.setdefault(governorate_codes.get(row.get("g")), []).append(row)
         for label in {clean(row.get("ar")), clean(row.get("en"))} - {""}:
             existing_by_name.setdefault((row.get("g"), label), []).append(row)
@@ -436,6 +445,7 @@ def integrate_jihat(admin, localities, boundary_path, reviews):
         index(row)
     verified = Counter()
     pending_review = Counter()
+    resolved_matches = []
     records = sorted(source["settlements"], key=lambda row: row["status"] != "confirmed_ocha")
     for item in records:
         code = item.get("location_pcode")
@@ -452,6 +462,7 @@ def integrate_jihat(admin, localities, boundary_path, reviews):
             nahiya = None
         record = by_code.get(code)
         route = None
+        distinct_review = reviews.get("distinct", {}).get(item["id"])
         if not record:
             candidates = [
                 *existing_by_name.get((governorate["id"], clean(item.get("name_ar"))), []),
@@ -467,15 +478,21 @@ def integrate_jihat(admin, localities, boundary_path, reviews):
                     verified["outside_confirmed"] += 1
                     continue
                 if item["id"] in reviews["existing"]:
-                    assert reviews["existing"][item["id"]] in by_code
+                    resolved_matches.append((item["id"], reviews["existing"][item["id"]]))
                     verified["candidate_duplicate"] += 1
                     continue
+                if item["id"] in reviews.get("historical", {}):
+                    verified["historical_confirmed"] += 1
+                    continue
                 status, route = candidate_review(item, evidence["places"], by_governorate,
-                                                 actual_governorate, reviews["coastal"])
+                                                 actual_governorate, reviews["coastal"],
+                                                 distinct=distinct_review is not None)
                 if status == "candidate_duplicate":
                     verified[status] += 1
                     continue
                 if not route:
+                    if distinct_review:
+                        raise ValueError(f"Reviewed distinct settlement could not be mapped: {item['id']}")
                     pending_review[status] += 1
                     verified["awaits_review"] += 1
                     continue
@@ -488,6 +505,9 @@ def integrate_jihat(admin, localities, boundary_path, reviews):
                 if status == "mapped_coastal":
                     record["approximateCoordinates"] = True
                     verified[status] += 1
+                if distinct_review:
+                    record["sources"].extend(distinct_review["sources"])
+                    verified["distinct_confirmed"] += 1
             else:
                 verified["added"] += 1
             if code:
@@ -516,6 +536,20 @@ def integrate_jihat(admin, localities, boundary_path, reviews):
         record["sources"] = list(dict.fromkeys([*record.get("sources", []), "jihat"]))
         if code not in by_code:
             index(record)
+    for item_id, match in resolved_matches:
+        row = by_reference[match if isinstance(match, str) else match["ref"]]
+        if isinstance(match, str):
+            continue
+        label = match["alias"]
+        if label != row.get("ar") and label not in row.get("aliases", []):
+            row.setdefault("aliases", []).append(label)
+        source = match.get("source", "odbl")
+        default_url = "https://www.openstreetmap.org/" + item_id.removeprefix("SY-OSM-").replace("-", "/", 1)
+        row.setdefault("events", []).append({
+            "label": f"يرد هذا الموضع أيضًا باسم «{label}»",
+            "source": source, "url": match.get("url", default_url),
+        })
+        row["sources"] = list(dict.fromkeys([*row["sources"], source]))
     return verified, pending_review, evidence["snapshots"]
 
 
@@ -558,15 +592,13 @@ def boundaries(path, admin):
             write(f"adm{level}.json", layer)
 
 
-def historical_geonames(admin, localities, curated):
-    from shapely.geometry import Point, shape
+def historical_geonames(admin, localities, curated, governorate_areas):
+    from shapely.geometry import Point
     from shapely.strtree import STRtree
-    from shapely.validation import make_valid
 
-    boundary = json.loads((DATA / "adm1.json").read_text(encoding="utf-8"))
-    features = [row for row in boundary["features"] if row["properties"].get("id")]
-    tree = STRtree([make_valid(shape(row["geometry"])) for row in features])
-    unit_ids = {row["id"] for row in admin}
+    provinces = {row["code"]: row["id"] for row in admin if row["type"] == "governorate"}
+    codes = [code for code in governorate_areas if code in provinces]
+    tree = STRtree([governorate_areas[code] for code in codes])
     catalogue = {}
     for row in localities + curated:
         for label in [row.get("ar"), row.get("en")]:
@@ -590,9 +622,7 @@ def historical_geonames(admin, localities, curated):
                 candidates = tree.query(Point(lon, lat), predicate="within")
                 if not len(candidates):
                     continue
-                gov = features[int(candidates[0])]["properties"]["id"]
-                if gov not in unit_ids:
-                    continue
+                gov = provinces[codes[int(candidates[0])]]
                 labels = [word for word in fields[3].split(",") if word and not any("א" <= c <= "ת" for c in word)]
                 ar = next((word for word in labels if any("ا" <= c <= "ي" for c in word)), None)
                 matched = []
@@ -655,12 +685,13 @@ def audit_ocha_codes(localities, locations, neighbourhoods):
     return audit
 
 
-def add_census_counts(units, rows, locations, neighbourhoods, reviewed):
+def add_census_counts(units, rows, locations, neighbourhoods, reviewed, supplemental):
     matched, audit, _ = matching_counts(INPUT / "population-statistics-census-2004.htm",
-                                        locations, neighbourhoods, units, rows, reviewed)
+                                        locations, neighbourhoods, units, rows, reviewed,
+                                        supplemental=supplemental)
     replaced = 0
     for row in rows:
-        place = matched.get(row.get("code"))
+        place = matched.get(row.get("code") or row["id"])
         if place is None:
             continue
         previous = row.get("population")
@@ -888,14 +919,15 @@ def main():
         admin.extend(convert(row, name) for row in read(name + "s"))
     localities = [convert(row) for row in read("localities")]
     editorial = json.loads((ROOT / "scripts" / "places.json").read_text(encoding="utf-8"))
-    comparison, pending_review, snapshots = integrate_jihat(admin, localities, args.boundaries,
-                                                            editorial["mappedReview"])
+    mapped_review = editorial["mappedReview"]
+    governorate_areas = read_governorate_boundaries(args.boundaries)
+    comparison, pending_review, snapshots = integrate_jihat(admin, localities, governorate_areas, mapped_review)
     afrin_references = json.loads((ROOT / "scripts" / "afrin-references.json").read_text(encoding="utf-8"))
     afrin_reference_count = add_afrin_references(localities, admin, afrin_references)
     add_editorial_details(localities, editorial["enrichment"])
     add_administrative_history(localities, editorial["administrativeHistory"])
     boundaries(args.boundaries, admin)
-    historical_geonames(admin, localities, editorial["historical"])
+    historical_geonames(admin, localities, editorial["historical"], governorate_areas)
     add_editorial_details(editorial["historical"], editorial["enrichment"])
     historical_ids = {row["id"] for row in editorial["historical"]}
     localities.extend(editorial["historical"])
@@ -903,6 +935,9 @@ def main():
         record = next(row for row in localities if row["id"] == redundant)
         assert not record.get("code") and historical in historical_ids
         localities.remove(record)
+    assert set(mapped_review.get("historical", {}).values()) <= {
+        row["id"] for row in localities if row["type"] == "historical"
+    }
     add_golan_documentation(localities, editorial["golanDocumentation"])
     gazetteer_1945 = json.loads((ROOT / "scripts" / "gazetteer-1945.json").read_text(encoding="utf-8"))
     gazetteer_1945_population_count = add_1945_gazetteer(localities, gazetteer_1945)
@@ -934,7 +969,10 @@ def main():
     missing_names = Counter(row["g"] for row in localities if not row.get("ar"))
     locations, neighbourhoods = ocha_rows(INPUT / "ocha-settlements.xlsx")
     ocha = audit_ocha_codes(localities, locations, neighbourhoods)
-    census_audit = add_census_counts(admin, localities, locations, neighbourhoods, editorial["censusReviewedNames"])
+    supplemental_census = {ref.lower(): entry["censusName"] for ref, entry in mapped_review.get("distinct", {}).items()
+                           if entry.get("censusName")}
+    census_audit = add_census_counts(admin, localities, locations, neighbourhoods, editorial["censusReviewedNames"],
+                                    supplemental_census)
     administrative_references = json.loads((ROOT / "scripts" / "administrative-references-1952.json").read_text(encoding="utf-8"))
     add_administrative_history(localities, administrative_references)
     administrative_decisions = json.loads((ROOT / "scripts" / "administrative-decisions-1952.json").read_text(encoding="utf-8"))
@@ -965,14 +1003,14 @@ def main():
         "missingArabic": sum(not row.get("ar") for row in localities),
         "comparison": comparison,
         "pendingReview": pending_review,
-        "reviewSources": sorted(set(editorial["mappedReview"]["outside"].values())),
+        "reviewSources": sorted(set(mapped_review["outside"].values())),
         "mapSnapshots": snapshots,
         "ochaAudit": ocha,
         "censusAudit": census_audit,
         "notes": [
             "قورنت رموز الدليل الجغرافي OpenSyria 0.1.5 مع دليل جهات سورية (٢٢ كانون الأول ٢٠٢٦). تختلف فئات السجلات بين مدينة أو بلدة أو حيّ أو موضع عام، وقد تتضمن مواضع غير مأهولة حاليًا.",
             "بعض الأماكن موثّقة على OpenStreetMap. أُدرجت بعد مطابقة الاسم والإحداثيات والمحافظة وفحص التكرار. تظهر في بطاقاتها جهة التوثيق ورابط السجل الخرائطي.",
-            "تشمل مراجعة الحدود مواضع تسندها مراجع مستقلة إلى الأردن والعراق ولبنان. ثُبّت موضعان في اللاذقية بالجمع بين دليل التقسيمات الإدارية السوري لعام ١٩٥٢ وإحداثيات OpenStreetMap.",
+            "تشمل مراجعة الحدود مواضع تسندها مراجع مستقلة إلى الأردن والعراق ولبنان وتركيا. استُخدمت حدود أوتشا الأصلية لفحص تبعية المواضع التاريخية القريبة من الحدود.",
             "يتضمّن الدليل الأتارب ودير حافر وخان شيخون، وتبقى طبقات الحدود المؤرّخة ظاهرة بمصدرها. قاعدة الأماكن المشتقة متاحة بموجب ODbL 1.0 مع نسب كل مصدر.",
             "تستند الطبقة التاريخية الأولية إلى تصنيفات GeoNames وإلى حالات ذات مراجع مستقلة. التصنيف الجغرافي لا يثبت سبب الإخلاء أو تاريخ الحدث أو حالة السكن الراهنة.",
             "تضم طبقة المعالم مواقع من اليونسكو وPleiades وiDAI.gazetteer. تشير النقاط إلى المواقع المرجعية للمعالم، وتُفصل هذه الطبقة عن إحصاء القرى والتجمعات.",

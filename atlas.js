@@ -628,6 +628,12 @@ function renderCoverage() {
     const {localities, neighbourhoods, unmatched} = metadata.censusAudit;
     extras.push(`طوبقت أرقام تعداد ٢٠٠٤ مع ${number.format(localities)} من سجلات المدن والبلدات والقرى والمواضع، و${number.format(neighbourhoods)} من سجلات الأحياء. بقي ${number.format(unmatched)} صفًا من جداول التعداد دون مطابقة فريدة.`);
   }
+  if (metadata.comparison?.distinct_confirmed) {
+    extras.push(`تجمّعات أُدرجت بعد التحقق من استقلالها عن مواضع قريبة: ${number.format(metadata.comparison.distinct_confirmed)}.`);
+  }
+  if (metadata.comparison?.historical_confirmed) {
+    extras.push(`مواضع أُحيلت إلى الطبقة التاريخية بعد مقارنة المصادر: ${number.format(metadata.comparison.historical_confirmed)}.`);
+  }
   if (metadata.comparison?.awaits_review) extras.push(`سجلات المقارنة التي بقيت للمراجعة قبل إدراجها: ${number.format(metadata.comparison.awaits_review)}.`);
   if (metadata.comparison?.outside_confirmed && metadata.reviewSources?.length) {
     const reviewed = element('details');
