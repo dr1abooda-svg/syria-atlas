@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / ".inputs"
 DATA = ROOT / "data"
 NATIONAL_GAZETTEER_VOLUMES = {"2": "الثاني", "3": "الثالث", "4": "الرابع", "5": "الخامس"}
+ADMINISTRATIVE_SOURCE = "syria-admin-1952"
+ADMINISTRATIVE_SCAN = "https://mc.dlib.nyu.edu/files/books/aub_aco004070/aub_aco004070_lo.pdf"
+ARABIC_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 LINKS = {
     "opensyria": ["OpenSyria، إصدار 0.1.5 (تموز ٢٠٢٦)، CC BY 4.0", "https://opensyria.org/datasets/geography"],
@@ -60,6 +63,9 @@ LINKS = {
     "great-karatin-archaeology": ["صحيفة الثورة، كراتين الكبير والمدينة الأثرية شرقي المعرة", "https://thawra.sy/local/تاروتين-إمبوريوم-عنبر-للتجارة/"],
     "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
     "golan-encyclopedia": ["الموسوعة العربية، الجولان السوري المحتل", "https://arabica.dohainstitute.org/Pages/the-occupied-syrian-golan.aspx"],
+    "golan-village-history": ["دراسة مستوطنات الجولان في أواخر العهد العثماني، وفيها الصرمان والمدارية", "https://ngsba.org/wp-content/uploads/2025/01/Excavations-at-Naaran-and-Farj_978-0-87820-241-6.pdf#page=53"],
+    "marsad-buffer-settlements": ["المرصد، التجمعات السكنية في المنطقة العازلة، موقع القحطانية", "https://golan-marsad.org/wp-content/uploads/2025/10/The-Israeli-Occupation-The-residential-communities-in-the-buffer-zone.pdf#page=3"],
+    "ayn-al-arab-history": ["بي بي سي عربي، بدايات التجمّع ومحطة سكة الحديد في كوباني / عين العرب", "https://www.bbc.com/arabic/articles/c8j9pj0xjkdo"],
     "golan-settlements": ["الموسوعة العربية، الجولان", "https://arab-ency.com.sy/details/9925"],
     "ezks-displacement": ["سيامند حاجو وإيفا سافيلسبرغ، دراسة مقارنة للسكان والنزوح بين ٢٠١٠ و٢٠٢٣", "https://power-sharing-syria.ezks.org/wp-content/uploads/2024/07/All_AR.pdf"],
     "hasakah-amuda-1971": ["تبديل أسماء قرى في عامودا والقامشلي، الجريدة الرسمية السورية، العدد ٥٠ لعام ١٩٧١، في نسخة وثائقية", "https://www.kurdipedia.org/files/books/2018/174013.PDF?ver=132031480370000000#page=182"],
@@ -84,7 +90,7 @@ LINKS = {
     "geonames-tall-al-hajar": ["Mapcarta / GeoNames، تل الحجر تحتاني وأسماؤها البديلة", "https://mapcarta.com/ar/12672342"],
     "osm-al-raqbah": ["OpenStreetMap، عرقوبة (الرقبة)", "https://www.openstreetmap.org/way/349109458"],
     "osm-kharayih": ["OpenStreetMap، خرايح دحم", "https://www.openstreetmap.org/node/572541487"],
-    "syria-admin-1952": ["مديرية الإحصاء السورية، التقسيمات الإدارية في الجمهورية السورية (١٩٥٢)", "https://sites.dlib.nyu.edu/viewer/api/embed/aub_aco004070"],
+    ADMINISTRATIVE_SOURCE: ["مديرية الإحصاء السورية، التقسيمات الإدارية في الجمهورية السورية (١٩٥٢)", "https://sites.dlib.nyu.edu/viewer/api/embed/aub_aco004070"],
     "ibn-hani-memory": ["الذاكرة السورية، أحداث ١٨ آب ٢٠١٣ في ريف اللاذقية", "https://syrianmemory.org/daily-events/event/6314dc91678e1e0001044b18"],
     "arab-al-mulk-sana": ["سانا، زراعة القمح في سهل جبلة (٢٠٢٦)", "https://sana.sy/economy/syrian-economy/2498954/"],
     "paltos-study": ["Karen Radner وAlexander Vacek، دراسة عن الساحل السوري القديم (٢٠٢٣)", "https://epub.ub.uni-muenchen.de/96053/7/96053.pdf#page=27"],
@@ -628,19 +634,59 @@ def add_census_counts(units, rows, locations, neighbourhoods, reviewed):
 
 def add_administrative_history(rows, pages):
     by_reference = {row.get("code") or row["id"]: row for row in rows}
-    pdf = "https://mc.dlib.nyu.edu/files/books/aub_aco004070/aub_aco004070_lo.pdf"
     for page in pages:
+        if "page" in page:
+            citation = {"page": page["page"], "url": f"{ADMINISTRATIVE_SCAN}#page={page['page'] + 6}"}
+        else:
+            citation = {"documentPage": page["documentPage"], "url": f"{ADMINISTRATIVE_SCAN}#page={page['documentPage']}"}
         for reference, entry in page["places"].items():
             row = by_reference[reference]
             record = {
                 **entry, "year": 1952, "district": page["district"], "subdistrict": page["subdistrict"],
-                "page": page["page"], "url": f"{pdf}#page={page['page'] + 6}",
+                **citation,
             }
             if page.get("governorate"):
                 record["governorate"] = page["governorate"]
             row.setdefault("administrativeHistory", []).append(record)
-            if "syria-admin-1952" not in row["sources"]:
-                row["sources"].append("syria-admin-1952")
+            row["sources"] = list(dict.fromkeys([*row["sources"], ADMINISTRATIVE_SOURCE]))
+            if "documentPage" in page:
+                names = [entry["name"], *entry.get("otherNames", [])]
+                known_names = candidate_names(row)
+                aliases = [name for name in names if clean(name) not in known_names]
+                if aliases:
+                    row["aliases"] = list(dict.fromkeys([*row.get("aliases", []), *aliases]))
+
+
+def add_administrative_decisions(rows, decisions):
+    by_reference = {row["id"]: row for row in rows}
+    by_reference.update((row["code"], row) for row in rows if row.get("code"))
+    documented = set()
+    for decision in decisions:
+        page = decision["documentPage"]
+        number = str(decision["decision"]).translate(ARABIC_DIGITS)
+        labels = decision.get("statements", {}).copy()
+        for reference, (old_names, new_names) in decision.get("renames", {}).items():
+            row = by_reference[reference]
+            former = " و".join(f"«{name}»" for name in old_names)
+            adopted = " و".join(f"«{name}»" for name in new_names)
+            labels[reference] = f"أقرّ قرار وزارة الداخلية رقم {number} تسمية {adopted} بدل {former}"
+            row["aliases"] = list(dict.fromkeys([
+                *row.get("aliases", []), *(name for name in old_names + new_names if name != row["ar"]),
+            ]))
+        for reference, label in labels.items():
+            row = by_reference[reference]
+            if reference in decision.get("statements", {}):
+                label = f"{label} بموجب القرار رقم {number}"
+            row.setdefault("events", []).append({
+                "label": label,
+                "date": decision["date"],
+                "source": ADMINISTRATIVE_SOURCE,
+                "documentPage": page,
+                "url": f"{ADMINISTRATIVE_SCAN}#page={page}",
+            })
+            row["sources"] = list(dict.fromkeys([*row["sources"], ADMINISTRATIVE_SOURCE]))
+            documented.add(reference)
+    return len(documented)
 
 
 def add_golan_documentation(rows, entries):
@@ -765,6 +811,10 @@ def main():
     locations, neighbourhoods = ocha_rows(INPUT / "ocha-settlements.xlsx")
     ocha = audit_ocha_codes(localities, locations, neighbourhoods)
     census_audit = add_census_counts(admin, localities, locations, neighbourhoods, editorial["censusReviewedNames"])
+    administrative_references = json.loads((ROOT / "scripts" / "administrative-references-1952.json").read_text(encoding="utf-8"))
+    add_administrative_history(localities, administrative_references)
+    administrative_decisions = json.loads((ROOT / "scripts" / "administrative-decisions-1952.json").read_text(encoding="utf-8"))
+    administrative_decision_count = add_administrative_decisions(all_rows, administrative_decisions)
     write("directory.json", {"units": admin, "places": localities})
     write("metadata.json", {
         "sources": LINKS,
@@ -778,6 +828,7 @@ def main():
         "historicalCount": sum(row["type"] == "historical" for row in localities),
         "historyStatusCounts": dict(Counter(status for row in localities for status in row.get("historyStatus", ()))),
         "administrativeHistoryCount": sum(bool(row.get("administrativeHistory")) for row in localities),
+        "administrativeDecisionCount": administrative_decision_count,
         "golanDocumentationCount": len(editorial["golanDocumentation"]),
         "gazetteer1945Count": len(editorial["gazetteer1945"]),
         "syriacNameReferenceCount": len(syriac_name_references),

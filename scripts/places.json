@@ -77,6 +77,7 @@
     "historic-geonames-173898": {"page": 5, "population": 224},
     "historic-geonames-8450067": {"page": 5, "population": 52},
     "C6296": {"page": 7},
+    "historical-qahtaniyya-old": {"page": 7, "population": 301},
     "historic-geonames-172008": {"page": 8, "population": 250},
     "historic-geonames-171012": {"page": 9, "population": 648},
     "historic-geonames-174263": {"page": 9, "population": 200},
@@ -88,6 +89,7 @@
     "historic-geonames-167758": {"page": 11, "population": 202},
     "historic-geonames-172937": {"page": 14, "population": 536},
     "historic-geonames-1740": {"page": 15, "population": 305},
+    "historic-geonames-8200019": {"page": 15, "population": 1637},
     "historic-geonames-163391": {"page": 16, "population": 959},
     "historic-geonames-1743": {"page": 16, "population": 150},
     "historic-geonames-162590": {"page": 16, "population": 429},
@@ -388,6 +390,15 @@
     "C1888": {
       "summary": "قرية في ناحية الخفسة بمنطقة منبج. يربط المعجم الجغرافي عمرانها بمشروع سد الفرات، إذ انتقل السكان إلى هذا الموضع بعد غمر قريتهم السابقة عام ١٩٧٢. ويقع التجمع الجديد على أرض متموجة تنحدر باتجاه الجنوب الشرقي.",
       "sources": ["national-gazetteer-3"]
+    },
+    "C1946": {
+      "summary": "تقع عين العرب، المعروفة أيضًا بكوباني، على الحدود السورية التركية شرقي الفرات. نما تجمعها العمراني جنوبي محطة أنشئت عام ١٩١٢ على خط حديد بغداد. مرّ خط الحدود الذي رسمه اتفاق أنقرة عام ١٩٢١ بمحاذاة السكة، وتوسّع التجمع على الجانب السوري في العقود التالية.",
+      "events": [
+        {"label": "أُنشئت محطة سكة حديد بغداد التي ارتبط بها نمو التجمع", "year": 1912, "source": "ayn-al-arab-history"},
+        {"label": "طال الدمار أجزاء من المدينة ونزح سكان منها أثناء الحصار والمعارك في ٢٠١٤ و٢٠١٥", "source": "ayn-al-arab-history"}
+      ],
+      "historyStatus": ["destroyed", "displaced"],
+      "sources": ["ayn-al-arab-history"]
     },
     "C1933": {
       "summary": "تقع مسكنة الحالية، المعروفة أيضًا بعنيزة، في سهل على طريق حلب–الرقة جنوبي منبج. استقبلت سكان مسكنة القديمة وتجمعات مجاورة بعد غمرها. ويصف المعجم الجغرافي توسّع البناء على الطريق العام ونشاط سوقها الزراعي الأسبوعي عند إعداد المدخل.",
@@ -742,6 +753,14 @@
       "landmarks": ["معبدا عتيل الرومانيان"],
       "sources": ["suwayda-encyclopedia"]
     },
+    "C6270": {
+      "summary": "تقع القحطانية الحالية في ريف القنيطرة قرب سد المنطرة. يحدد توثيق المرصد موضع القرية القديمة على مقربة من التجمع الحالي.",
+      "sources": ["marsad-buffer-settlements", "marsad-communities-en"]
+    },
+    "historic-geonames-8200019": {
+      "summary": "الصرمان قرية شركسية تاريخية في الجولان قرب القنيطرة. أُقرّ لها اسم العدنانية في كانون الأول ١٩٥٢. يصف كتيّب المرصد عمرانها القديم بثلاث مجموعات سكنية، ويوثّق دمارها بعد احتلال الجولان عام ١٩٦٧.",
+      "sources": ["golan-village-history"]
+    },
     "historic-geonames-174485": {
       "ar": "تل أبو هريرة الأثري", "en": "Tell Abu Hureyra", "aliases": ["تل أبي هريرة"],
       "d": "sy-raqqa-al-thawrah", "n": "sy-raqqa-al-thawrah-mansura", "lat": 35.866, "lon": 38.4,
@@ -957,6 +976,13 @@
     }
   },
   "historical": [
+    {
+      "id": "historical-qahtaniyya-old", "ar": "القحطانية القديمة", "en": "Old Al-Qahtaniyya",
+      "type": "historical", "g": "sy-quneitra", "d": "sy-quneitra-quneitra",
+      "lat": 33.109228, "lon": 35.837078, "approximateCoordinates": true,
+      "summary": "موضع قرية عين الصرمان في الجولان، التي سُمّيت القحطانية عام ١٩٥٢. يجمع كتيّب المرصد بين القحطانية والمدارية في مدخل يصف مجموعتين من المساكن، ويذكر اختلاف المصادر في اعتبارهما تجمعًا واحدًا أو تجمعين. ويحدد الكتيّب إحداثيات الموضع القديم قرب القرية الحالية.",
+      "sources": ["marsad-communities-en", "marsad-buffer-settlements"]
+    },
     {
       "id": "historical-saanah-settlement", "ar": "سعنا الأثرية (سونثا)", "en": "Ancient Sa‘na (Sontha)", "aliases": ["السعنا الأثرية", "سونثا"],
       "type": "historical", "g": "sy-as-suwayda", "d": "sy-as-suwayda-as-suwayda", "n": "sy-as-suwayda-as-suwayda-mashnaf",

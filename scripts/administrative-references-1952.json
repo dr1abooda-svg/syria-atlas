@@ -1,0 +1,2078 @@
+[
+  {
+    "documentPage": 14,
+    "governorate": "دمشق",
+    "district": "الجولان",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C6268": {"name": "القنيطرة", "role": "مركز القضاء"},
+      "C6276": {"name": "حلس"},
+      "C6296": {"name": "الرفيد"},
+      "historic-geonames-171831": {"name": "بانياس"}
+    }
+  },
+  {
+    "documentPage": 15,
+    "governorate": "دمشق",
+    "district": "الجولان",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "historical-qahtaniyya-old": {"name": "عين الصرمان"},
+      "historic-geonames-8200019": {"name": "صرمان"},
+      "historic-geonames-162590": {"name": "زعرتا"},
+      "historic-geonames-172437": {"name": "السنديانة"},
+      "historic-geonames-172102": {"name": "عين زيوان"},
+      "historic-geonames-172140": {"name": "عين فيت"},
+      "sy-quneitra-quneitra-masaada-ein-kinya": {"name": "عين قنية"}
+    }
+  },
+  {
+    "documentPage": 16,
+    "governorate": "دمشق",
+    "district": "الجولان",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C6299": {"name": "كودنة"},
+      "historic-geonames-166689": {"name": "مومسية"},
+      "historic-geonames-162607": {"name": "اليهودية"},
+      "sy-quneitra-quneitra-masaada-majdal-shams": {"name": "مجدل شمس"},
+      "sy-quneitra-quneitra-masaada-masadah": {"name": "مسعدة"}
+    }
+  },
+  {
+    "documentPage": 17,
+    "governorate": "دمشق",
+    "district": "دوما",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C2350": {
+        "name": "اوتايا"
+      },
+      "C2363": {
+        "name": "بيت نايم"
+      },
+      "C2332": {
+        "name": "حوش الضواهرة"
+      }
+    }
+  },
+  {
+    "documentPage": 20,
+    "governorate": "دمشق",
+    "district": "الزبداني",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C2452": {
+        "name": "عين حور"
+      }
+    }
+  },
+  {
+    "documentPage": 21,
+    "governorate": "دمشق",
+    "district": "القطيفة",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C2390": {
+        "name": "عين التينة"
+      }
+    }
+  },
+  {
+    "documentPage": 23,
+    "governorate": "دمشق",
+    "district": "القلمون",
+    "subdistrict": "يبرود",
+    "places": {
+      "C2415": {
+        "name": "رأس العين"
+      }
+    }
+  },
+  {
+    "documentPage": 29,
+    "governorate": "حوران",
+    "district": "إزرع",
+    "subdistrict": "الصنمين",
+    "places": {
+      "C6051": {
+        "name": "الصنمين",
+        "role": "مركز الناحية"
+      },
+      "C6048": {
+        "name": "الحارة"
+      }
+    }
+  },
+  {
+    "documentPage": 32,
+    "governorate": "حوران",
+    "district": "إزرع",
+    "subdistrict": "اللجاة الشمالي",
+    "places": {
+      "C6066": {
+        "name": "ام القصور"
+      }
+    }
+  },
+  {
+    "documentPage": 38,
+    "governorate": "السويداء",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C6147": {
+        "name": "السويداء",
+        "role": "مركز المحافظة"
+      }
+    }
+  },
+  {
+    "documentPage": 40,
+    "governorate": "السويداء",
+    "district": "مركز المحافظة",
+    "subdistrict": "المجدل",
+    "places": {
+      "C6164": {
+        "name": "المزرعة"
+      }
+    }
+  },
+  {
+    "documentPage": 41,
+    "governorate": "السويداء",
+    "district": "الشهباء",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C6227": {
+        "name": "ام الزيتون"
+      }
+    }
+  },
+  {
+    "documentPage": 44,
+    "governorate": "السويداء",
+    "district": "الشهباء",
+    "subdistrict": "لاهثة",
+    "places": {
+      "C6256": {
+        "name": "الخالدية"
+      },
+      "C6259": {
+        "name": "الصورة الصغيرة"
+      }
+    }
+  },
+  {
+    "documentPage": 45,
+    "governorate": "السويداء",
+    "district": "صلخد",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C6207": {
+        "name": "ام الرمان"
+      },
+      "C6203": {
+        "name": "خربة عواد"
+      },
+      "C6188": {
+        "name": "صما البردان"
+      }
+    }
+  },
+  {
+    "documentPage": 47,
+    "governorate": "السويداء",
+    "district": "صلخد",
+    "subdistrict": "ملح",
+    "places": {
+      "C6219": {
+        "name": "ملح",
+        "role": "مركز الناحية"
+      }
+    }
+  },
+  {
+    "documentPage": 50,
+    "governorate": "حمص",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C2516": {
+        "name": "تل الشور",
+        "otherNames": [
+          "قره أوشر"
+        ]
+      },
+      "C2529": {
+        "name": "تل الناقة"
+      },
+      "C2654": {
+        "name": "الروضة"
+      },
+      "C2515": {
+        "name": "تل احمر"
+      }
+    }
+  },
+  {
+    "documentPage": 51,
+    "governorate": "حمص",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C2538": {
+        "name": "كفر عايا"
+      }
+    }
+  },
+  {
+    "documentPage": 52,
+    "governorate": "حمص",
+    "district": "مركز المحافظة",
+    "subdistrict": "تارين",
+    "places": {
+      "C2570": {
+        "name": "خربة الحمام"
+      }
+    }
+  },
+  {
+    "documentPage": 54,
+    "governorate": "حمص",
+    "district": "مركز المحافظة",
+    "subdistrict": "تدمر",
+    "places": {
+      "C7769": {
+        "name": "ابو الفوارس"
+      }
+    }
+  },
+  {
+    "documentPage": 55,
+    "governorate": "حمص",
+    "district": "مركز المحافظة",
+    "subdistrict": "جب الجراح",
+    "places": {
+      "C2905": {
+        "name": "ابو العلايا"
+      }
+    }
+  },
+  {
+    "documentPage": 56,
+    "governorate": "حمص",
+    "district": "مركز المحافظة",
+    "subdistrict": "جب الجراح",
+    "places": {
+      "C2936": {
+        "name": "رسم الطويل"
+      }
+    }
+  },
+  {
+    "documentPage": 58,
+    "governorate": "حمص",
+    "district": "مركز المحافظة",
+    "subdistrict": "حسيا",
+    "places": {
+      "C2673": {
+        "name": "جب الصدى"
+      }
+    }
+  },
+  {
+    "documentPage": 62,
+    "governorate": "حمص",
+    "district": "مركز المحافظة",
+    "subdistrict": "القصير",
+    "places": {
+      "C2733": {
+        "name": "القصير",
+        "role": "مركز الناحية"
+      },
+      "C2706": {
+        "name": "دمينة الشرقية"
+      }
+    }
+  },
+  {
+    "documentPage": 66,
+    "governorate": "حماة",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C3079": {
+        "name": "ام زهمك"
+      },
+      "C3078": {
+        "name": "رسم الورد"
+      },
+      "C2995": {
+        "name": "تل قرطل ٍ"
+      }
+    }
+  },
+  {
+    "documentPage": 67,
+    "governorate": "حماة",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C6559": {
+        "name": "قلعة الحوايس"
+      },
+      "C2999": {
+        "name": "الخالدية"
+      },
+      "C2959": {
+        "name": "الخلا"
+      }
+    }
+  },
+  {
+    "documentPage": 68,
+    "governorate": "حماة",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C3067": {
+        "name": "رأس العين"
+      },
+      "C3000": {
+        "name": "السمرة"
+      }
+    }
+  },
+  {
+    "documentPage": 70,
+    "governorate": "حماة",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C3029": {
+        "name": "مورك ٍ"
+      },
+      "C6577": {
+        "name": "تل محصر"
+      }
+    }
+  },
+  {
+    "documentPage": 71,
+    "governorate": "حماة",
+    "district": "مركز المحافظة",
+    "subdistrict": "الحميري",
+    "places": {
+      "C3049": {
+        "name": "عقرب"
+      }
+    }
+  },
+  {
+    "documentPage": 73,
+    "governorate": "حماة",
+    "district": "مركز المحافظة",
+    "subdistrict": "طار العلا",
+    "places": {
+      "C3465": {
+        "name": "المغير"
+      }
+    }
+  },
+  {
+    "documentPage": 74,
+    "governorate": "حماة",
+    "district": "السلمية",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C3265": {
+        "name": "تل التوت"
+      },
+      "C3249": {
+        "name": "تل حسن باشا"
+      },
+      "C3239": {
+        "name": "تل خزنة"
+      },
+      "C3212": {
+        "name": "تل ذهب"
+      }
+    }
+  },
+  {
+    "documentPage": 75,
+    "governorate": "حماة",
+    "district": "السلمية",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "sy-osm-node-571185660": {
+        "name": "الدوسة"
+      },
+      "C3213": {
+        "name": "سباع"
+      },
+      "C3227": {
+        "name": "السمنة"
+      },
+      "C3300": {
+        "name": "عقارب"
+      },
+      "C3243": {
+        "name": "علي كاسون",
+        "otherNames": [
+          "الشيخ علي"
+        ]
+      }
+    }
+  },
+  {
+    "documentPage": 76,
+    "governorate": "حماة",
+    "district": "السلمية",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C3251": {
+        "name": "مرج مطر"
+      }
+    }
+  },
+  {
+    "documentPage": 77,
+    "governorate": "حماة",
+    "district": "السلمية",
+    "subdistrict": "السعن",
+    "places": {
+      "C7865": {
+        "name": "ابو لفة"
+      },
+      "C3286": {
+        "name": "جب خسارة"
+      },
+      "C3290": {
+        "name": "عنيق باجرة"
+      }
+    }
+  },
+  {
+    "documentPage": 79,
+    "governorate": "حماة",
+    "district": "السلمية",
+    "subdistrict": "عقيربات",
+    "places": {
+      "C3315": {
+        "name": "عقيربات",
+        "role": "مركز الناحية"
+      },
+      "C7844": {
+        "name": "ام حارتين"
+      }
+    }
+  },
+  {
+    "documentPage": 86,
+    "governorate": "اللاذقية",
+    "district": "بانياس",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C5363": {
+        "name": "رأس الوطي"
+      },
+      "historical-marqab": {
+        "name": "قلعة المرقب"
+      }
+    }
+  },
+  {
+    "documentPage": 88,
+    "governorate": "اللاذقية",
+    "district": "بانياس",
+    "subdistrict": "القدموس",
+    "places": {
+      "C5404": {
+        "name": "القدموس",
+        "role": "مركز الناحية"
+      },
+      "C5430": {
+        "name": "حمام واصل"
+      }
+    }
+  },
+  {
+    "documentPage": 89,
+    "governorate": "اللاذقية",
+    "district": "بانياس",
+    "subdistrict": "القدموس",
+    "places": {
+      "C5384": {
+        "name": "الدردارة"
+      },
+      "C5426": {
+        "name": "كاف الجاع"
+      }
+    }
+  },
+  {
+    "documentPage": 91,
+    "governorate": "اللاذقية",
+    "district": "تلكلخ",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C2766": {
+        "name": "تل حوش"
+      },
+      "C2781": {
+        "name": "تل سارين"
+      },
+      "C2774": {
+        "name": "جعفريات"
+      },
+      "C2777": {
+        "name": "الزارة"
+      }
+    }
+  },
+  {
+    "documentPage": 94,
+    "governorate": "اللاذقية",
+    "district": "تلكلخ",
+    "subdistrict": "وادي النصارى",
+    "places": {
+      "C2826": {
+        "name": "تنورين"
+      },
+      "C2823": {
+        "name": "جوار العفص"
+      },
+      "C2821": {
+        "name": "حارة محفوض"
+      },
+      "C2842": {
+        "name": "الحواش"
+      },
+      "C2843": {
+        "name": "عش الشوحة"
+      },
+      "C2833": {
+        "name": "عين الراهب"
+      },
+      "C2837": {
+        "name": "قرب علي"
+      }
+    }
+  },
+  {
+    "documentPage": 95,
+    "governorate": "اللاذقية",
+    "district": "تلكلخ",
+    "subdistrict": "الوعر",
+    "places": {
+      "C2798": {
+        "name": "ام جامع"
+      },
+      "C2575": {
+        "name": "ام حارتين"
+      },
+      "C2815": {
+        "name": "ام الدوالي"
+      }
+    }
+  },
+  {
+    "documentPage": 105,
+    "governorate": "اللاذقية",
+    "district": "جبلة",
+    "subdistrict": "بيت قلي",
+    "places": {
+      "C3649": {
+        "name": "حرف الساري"
+      },
+      "C3617": {
+        "name": "خرايب سالم"
+      }
+    }
+  },
+  {
+    "documentPage": 113,
+    "governorate": "اللاذقية",
+    "district": "الحفة",
+    "subdistrict": "بيت الشلف",
+    "places": {
+      "C3677": {
+        "name": "الحارة"
+      },
+      "C3761": {
+        "name": "رويسة هليل"
+      }
+    }
+  },
+  {
+    "documentPage": 118,
+    "governorate": "اللاذقية",
+    "district": "الحفة",
+    "subdistrict": "دريوس",
+    "places": {
+      "C3684": {
+        "name": "وطي الرامة"
+      }
+    }
+  },
+  {
+    "documentPage": 121,
+    "governorate": "اللاذقية",
+    "district": "صافيتا",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C5560": {
+        "name": "الاسقف"
+      },
+      "C5479": {
+        "name": "ام حوش"
+      },
+      "C5465": {
+        "name": "بيت طيون"
+      },
+      "C5487": {
+        "name": "عين حفاض"
+      }
+    }
+  },
+  {
+    "documentPage": 122,
+    "governorate": "اللاذقية",
+    "district": "صافيتا",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C5550": {
+        "name": "رأس مندو"
+      },
+      "C5551": {
+        "name": "رويسة حمدان"
+      },
+      "C5471": {
+        "name": "سنديانة اوبين"
+      }
+    }
+  },
+  {
+    "documentPage": 123,
+    "governorate": "اللاذقية",
+    "district": "صافيتا",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C5453": {
+        "name": "بيت المرج"
+      }
+    }
+  },
+  {
+    "documentPage": 127,
+    "governorate": "اللاذقية",
+    "district": "صافيتا",
+    "subdistrict": "الدريكيش",
+    "places": {
+      "C5577": {
+        "name": "حاموش رسلان"
+      }
+    }
+  },
+  {
+    "documentPage": 129,
+    "governorate": "اللاذقية",
+    "district": "صافيتا",
+    "subdistrict": "الصفصافة",
+    "places": {
+      "C5324": {
+        "name": "الصفصافة",
+        "role": "مركز الناحية"
+      },
+      "C5329": {
+        "name": "بيت شوفان"
+      },
+      "historical-tell-kazel": {
+        "name": "تل كزل"
+      }
+    }
+  },
+  {
+    "documentPage": 131,
+    "governorate": "اللاذقية",
+    "district": "طرطوس",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C5232": {
+        "name": "جديدة البحر"
+      }
+    }
+  },
+  {
+    "documentPage": 134,
+    "governorate": "اللاذقية",
+    "district": "طرطوس",
+    "subdistrict": "الحميدية",
+    "places": {
+      "C5258": {
+        "name": "الخرابة"
+      },
+      "C5264": {
+        "name": "عين الزرقا",
+        "otherNames": [
+          "المنطار"
+        ]
+      }
+    }
+  },
+  {
+    "documentPage": 135,
+    "governorate": "اللاذقية",
+    "district": "طرطوس",
+    "subdistrict": "الخوابي",
+    "places": {
+      "C5299": {
+        "name": "السودا",
+        "role": "مركز الناحية"
+      }
+    }
+  },
+  {
+    "documentPage": 140,
+    "governorate": "اللاذقية",
+    "district": "اللاذقية",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C3564": {
+        "name": "القطرية"
+      },
+      "C3566": {
+        "name": "مزار القطرية"
+      }
+    }
+  },
+  {
+    "documentPage": 141,
+    "governorate": "اللاذقية",
+    "district": "اللاذقية",
+    "subdistrict": "الباير",
+    "places": {
+      "C6650": {
+        "name": "جب طوروس"
+      }
+    }
+  },
+  {
+    "documentPage": 151,
+    "governorate": "اللاذقية",
+    "district": "مصياف",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C3357": {
+        "name": "بقراقة"
+      },
+      "C3371": {
+        "name": "جب رملة"
+      }
+    }
+  },
+  {
+    "documentPage": 152,
+    "governorate": "اللاذقية",
+    "district": "اللاذقية",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C3546": {
+        "name": "السرايا"
+      }
+    }
+  },
+  {
+    "documentPage": 153,
+    "governorate": "اللاذقية",
+    "district": "مصياف",
+    "subdistrict": "حرور (عين حلاقيم)",
+    "places": {
+      "C3411": {
+        "name": "بيت ناطر"
+      },
+      "C3409": {
+        "name": "خربة حزور"
+      },
+      "C3392": {
+        "name": "عوج"
+      }
+    }
+  },
+  {
+    "documentPage": 154,
+    "governorate": "اللاذقية",
+    "district": "مصياف",
+    "subdistrict": "عين الكروم",
+    "places": {
+      "C3146": {
+        "name": "عين الجرن"
+      },
+      "C3149": {
+        "name": "حير المسيل"
+      },
+      "C3113": {
+        "name": "عبر بيت سيف"
+      }
+    }
+  },
+  {
+    "documentPage": 156,
+    "governorate": "اللاذقية",
+    "district": "مصياف",
+    "subdistrict": "وادي العيون",
+    "places": {
+      "C3432": {
+        "name": "السنديانة"
+      },
+      "C3430": {
+        "name": "عين فراج"
+      }
+    }
+  },
+  {
+    "documentPage": 159,
+    "governorate": "حلب",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C1007": {
+        "name": "حلب",
+        "role": "مركز المحافظة"
+      }
+    }
+  },
+  {
+    "documentPage": 165,
+    "governorate": "حلب",
+    "district": "إدلب",
+    "subdistrict": "سراقب",
+    "places": {
+      "C3915": {
+        "name": "سان"
+      },
+      "C3913": {
+        "name": "سلامين"
+      },
+      "C3929": {
+        "name": "لوف"
+      }
+    }
+  },
+  {
+    "documentPage": 167,
+    "governorate": "حلب",
+    "district": "إعزاز",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C1570": {
+        "name": "مرعناز"
+      }
+    }
+  },
+  {
+    "documentPage": 168,
+    "governorate": "حلب",
+    "district": "إعزاز",
+    "subdistrict": "أخترين",
+    "places": {
+      "C1591": {
+        "name": "دوديان"
+      }
+    }
+  },
+  {
+    "documentPage": 169,
+    "governorate": "حلب",
+    "district": "إعزاز",
+    "subdistrict": "أخترين",
+    "places": {
+      "C1587": {
+        "name": "عويلين"
+      }
+    }
+  },
+  {
+    "documentPage": 170,
+    "governorate": "حلب",
+    "district": "إعزاز",
+    "subdistrict": "تل رفعت",
+    "places": {
+      "C1621": {
+        "name": "تل رفعت",
+        "role": "مركز الناحية"
+      },
+      "C1653": {
+        "name": "معرسة الخان"
+      }
+    }
+  },
+  {
+    "documentPage": 171,
+    "governorate": "حلب",
+    "district": "الباب",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C1341": {
+        "name": "ام شكيف"
+      },
+      "C1348": {
+        "name": "تفريعة كبيرة"
+      },
+      "C1201": {
+        "name": "ام العمد"
+      },
+      "C1337": {
+        "name": "جب نعسان"
+      }
+    }
+  },
+  {
+    "documentPage": 172,
+    "governorate": "حلب",
+    "district": "الباب",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C7466": {
+        "name": "الازرق"
+      },
+      "C1229": {
+        "name": "شيخ دن"
+      },
+      "C1196": {
+        "name": "شيخ علوان"
+      }
+    }
+  },
+  {
+    "documentPage": 173,
+    "governorate": "حلب",
+    "district": "الباب",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C1330": {
+        "name": "الكريدية"
+      },
+      "C1203": {
+        "name": "سرجة كبيرة"
+      },
+      "C8194": {
+        "name": "شيخ ناصر"
+      }
+    }
+  },
+  {
+    "documentPage": 174,
+    "governorate": "حلب",
+    "district": "الباب",
+    "subdistrict": "دير حافر",
+    "places": {
+      "C1302": {
+        "name": "تل السوس"
+      },
+      "C1238": {
+        "name": "تل ايوب"
+      }
+    }
+  },
+  {
+    "documentPage": 177,
+    "governorate": "حلب",
+    "district": "جبل الأكراد",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "sy-osm-node-4511262924": {
+        "name": "استارو"
+      },
+      "C6333": {
+        "name": "تل طويل"
+      },
+      "C1501": {
+        "name": "حلوبي صغير"
+      },
+      "C1504": {
+        "name": "حلوبي كبير"
+      },
+      "sy-osm-node-567062287": {
+        "name": "حملورك"
+      },
+      "C1538": {
+        "name": "حمو راجو"
+      }
+    }
+  },
+  {
+    "documentPage": 179,
+    "governorate": "حلب",
+    "district": "جبل الأكراد",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C1384": {
+        "name": "معراتة"
+      }
+    }
+  },
+  {
+    "documentPage": 180,
+    "governorate": "حلب",
+    "district": "جبل الأكراد",
+    "subdistrict": "بلبل",
+    "places": {
+      "C8289": {
+        "name": "حفتارو"
+      }
+    }
+  },
+  {
+    "documentPage": 181,
+    "governorate": "حلب",
+    "district": "جبل الأكراد",
+    "subdistrict": "بلبل",
+    "places": {
+      "C1523": {
+        "name": "مرساوا"
+      }
+    }
+  },
+  {
+    "documentPage": 182,
+    "governorate": "حلب",
+    "district": "جبل الأكراد",
+    "subdistrict": "الحمام",
+    "places": {
+      "C1437": {
+        "name": "اشكان غربي"
+      },
+      "C1433": {
+        "name": "تل سلور"
+      },
+      "C1430": {
+        "name": "تل حمو"
+      }
+    }
+  },
+  {
+    "documentPage": 184,
+    "governorate": "حلب",
+    "district": "جبل الأكراد",
+    "subdistrict": "راجو",
+    "places": {
+      "C1484": {
+        "name": "راجو",
+        "role": "مركز الناحية"
+      },
+      "C1455": {
+        "name": "حاج خليل"
+      }
+    }
+  },
+  {
+    "documentPage": 189,
+    "governorate": "حلب",
+    "district": "جبل سمعان",
+    "subdistrict": "السفيرة",
+    "places": {
+      "C2154": {
+        "name": "السفيرة",
+        "role": "مركز الناحية"
+      },
+      "C6415": {
+        "name": "تل نعام"
+      },
+      "C2148": {
+        "name": "أم عامود"
+      }
+    }
+  },
+  {
+    "documentPage": 190,
+    "governorate": "حلب",
+    "district": "جبل سمعان",
+    "subdistrict": "السفيرة",
+    "places": {
+      "C2129": {
+        "name": "بلاط"
+      },
+      "C2125": {
+        "name": "تل حاصل"
+      }
+    }
+  },
+  {
+    "documentPage": 191,
+    "governorate": "حلب",
+    "district": "جبل سمعان",
+    "subdistrict": "السفيرة",
+    "places": {
+      "C2134": {
+        "name": "تل عابور"
+      },
+      "C2165": {
+        "name": "جب جاسم"
+      },
+      "C8713": {
+        "name": "رسم العيش"
+      }
+    }
+  },
+  {
+    "documentPage": 193,
+    "governorate": "حلب",
+    "district": "جبل سمعان",
+    "subdistrict": "السفيرة",
+    "places": {
+      "C7262": {
+        "name": "المزرعة"
+      },
+      "C7269": {
+        "name": "رسم شوكان"
+      },
+      "C6324": {
+        "name": "رسم عسان",
+        "otherNames": [
+          "رسم بكرو"
+        ]
+      },
+      "C6344": {
+        "name": "سرج فارع"
+      }
+    }
+  },
+  {
+    "documentPage": 195,
+    "governorate": "حلب",
+    "district": "جبل سمعان",
+    "subdistrict": "السفيرة",
+    "places": {
+      "C2163": {
+        "name": "قصير الورد"
+      }
+    }
+  },
+  {
+    "documentPage": 197,
+    "governorate": "حلب",
+    "district": "جبل سمعان",
+    "subdistrict": "عندان",
+    "places": {
+      "C1130": {
+        "name": "حريتان",
+        "role": "مركز الناحية"
+      }
+    }
+  },
+  {
+    "documentPage": 199,
+    "governorate": "حلب",
+    "district": "جرابلس",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C2227": {
+        "name": "جرابلس",
+        "role": "مركز القضاء"
+      },
+      "C2223": {
+        "name": "ام روثة تحتاني"
+      },
+      "C2228": {
+        "name": "ام سوسة"
+      },
+      "C2230": {
+        "name": "صريصات"
+      },
+      "C2256": {
+        "name": "عرب حسن صغير"
+      }
+    }
+  },
+  {
+    "documentPage": 200,
+    "governorate": "حلب",
+    "district": "جرابلس",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C2236": {
+        "name": "يوسف بك"
+      }
+    }
+  },
+  {
+    "documentPage": 201,
+    "governorate": "حلب",
+    "district": "جرابلس",
+    "subdistrict": "جوبان بك",
+    "places": {
+      "C1253": {
+        "name": "حاجى كوسة"
+      }
+    }
+  },
+  {
+    "documentPage": 203,
+    "governorate": "حلب",
+    "district": "جسر الشغور",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C4199": {
+        "name": "جسر الشغور",
+        "role": "مركز القضاء"
+      },
+      "C4249": {
+        "name": "الدرية"
+      }
+    }
+  },
+  {
+    "documentPage": 204,
+    "governorate": "حلب",
+    "district": "جسر الشغور",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C7267": {
+        "name": "ارزغان فوقاني"
+      }
+    }
+  },
+  {
+    "documentPage": 206,
+    "governorate": "حلب",
+    "district": "جسر الشغور",
+    "subdistrict": "دركوش",
+    "places": {
+      "C8405": {
+        "name": "الدويسات"
+      },
+      "C6639": {
+        "name": "خراب سلطان"
+      }
+    }
+  },
+  {
+    "documentPage": 207,
+    "governorate": "حلب",
+    "district": "جسر الشغور",
+    "subdistrict": "دركوش",
+    "places": {
+      "C6700": {
+        "name": "الشمرة"
+      }
+    }
+  },
+  {
+    "documentPage": 208,
+    "governorate": "حلب",
+    "district": "حارم",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C4115": {
+        "name": "حارم",
+        "role": "مركز القضاء"
+      },
+      "C8429": {
+        "name": "خربة حسن"
+      },
+      "C4173": {
+        "name": "قلب لوزة"
+      },
+      "C4171": {
+        "name": "معراة الشلف"
+      }
+    }
+  },
+  {
+    "documentPage": 209,
+    "governorate": "حلب",
+    "district": "حارم",
+    "subdistrict": "الدانا",
+    "places": {
+      "C4127": {
+        "name": "عقربات"
+      }
+    }
+  },
+  {
+    "documentPage": 210,
+    "governorate": "حلب",
+    "district": "حارم",
+    "subdistrict": "سلقين",
+    "places": {
+      "C8426": {
+        "name": "المغارة"
+      },
+      "C4135": {
+        "name": "الفوزية"
+      }
+    }
+  },
+  {
+    "documentPage": 217,
+    "governorate": "حلب",
+    "district": "عين العرب",
+    "subdistrict": "صرين",
+    "places": {
+      "C8114": {
+        "name": "جب الصفا"
+      },
+      "C2097": {
+        "name": "نور علي"
+      },
+      "C2001": {
+        "name": "خربة عطو"
+      }
+    }
+  },
+  {
+    "documentPage": 219,
+    "governorate": "حلب",
+    "district": "عين العرب",
+    "subdistrict": "صرين",
+    "places": {
+      "C7539": {
+        "name": "رقاص تحتاني"
+      },
+      "C6408": {
+        "name": "زور مغار"
+      }
+    }
+  },
+  {
+    "documentPage": 223,
+    "governorate": "حلب",
+    "district": "معرة النعمان",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C3975": {
+        "name": "البرسة"
+      }
+    }
+  },
+  {
+    "documentPage": 224,
+    "governorate": "حلب",
+    "district": "معرة النعمان",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C6601": {
+        "name": "ابو طحيجة"
+      }
+    }
+  },
+  {
+    "documentPage": 225,
+    "governorate": "حلب",
+    "district": "المعرة",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C4020": {
+        "name": "المتوسطة"
+      },
+      "C4011": {
+        "name": "الشعرة"
+      },
+      "C8442": {
+        "name": "ام الهلاهيل"
+      },
+      "C8441": {
+        "name": "الصوامع"
+      }
+    }
+  },
+  {
+    "documentPage": 226,
+    "governorate": "حلب",
+    "district": "المعرة",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C6605": {
+        "name": "الفرجة"
+      },
+      "C4042": {
+        "name": "قصر الابيض",
+        "otherNames": [
+          "روضة حواء"
+        ]
+      }
+    }
+  },
+  {
+    "documentPage": 227,
+    "governorate": "حلب",
+    "district": "المعرة",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C4053": {
+        "name": "شورلين"
+      }
+    }
+  },
+  {
+    "documentPage": 229,
+    "governorate": "حلب",
+    "district": "المعرة",
+    "subdistrict": "قلعة المضيق",
+    "places": {
+      "C3197": {
+        "name": "تل هواش"
+      }
+    }
+  },
+  {
+    "documentPage": 230,
+    "governorate": "حلب",
+    "district": "منبج",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C1740": {
+        "name": "ابو منديل"
+      },
+      "C1698": {
+        "name": "ام خرزة"
+      },
+      "C1700": {
+        "name": "ام السطح"
+      },
+      "C6335": {
+        "name": "ام الصفا"
+      },
+      "C1730": {
+        "name": "ام عدسة الفارات"
+      },
+      "C1746": {
+        "name": "ام عظام"
+      },
+      "C1734": {
+        "name": "ام ميال جفتلك"
+      },
+      "C1711": {
+        "name": "تل اخضر"
+      },
+      "C1819": {
+        "name": "جب حسن أغا"
+      },
+      "C1822": {
+        "name": "جب حمزه"
+      }
+    }
+  },
+  {
+    "documentPage": 231,
+    "governorate": "حلب",
+    "district": "منبج",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C1811": {
+        "name": "جب الطويل"
+      },
+      "C1684": {
+        "name": "جب القادر"
+      },
+      "C1804": {
+        "name": "جب الكجلي"
+      },
+      "C1802": {
+        "name": "جب النشامة"
+      },
+      "C1761": {
+        "name": "جرن صغير"
+      },
+      "C1800": {
+        "name": "حالولة"
+      },
+      "C1821": {
+        "name": "خربة خالد"
+      }
+    }
+  },
+  {
+    "documentPage": 232,
+    "governorate": "حلب",
+    "district": "منبج",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C1820": {
+        "name": "خربة زمالة"
+      },
+      "C1680": {
+        "name": "خربة الشياب"
+      },
+      "C1708": {
+        "name": "خربة ماصي"
+      },
+      "C1709": {
+        "name": "خربة نفخ"
+      }
+    }
+  },
+  {
+    "documentPage": 233,
+    "governorate": "حلب",
+    "district": "منبج",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C1729": {
+        "name": "عين النخيل"
+      },
+      "C1679": {
+        "name": "الفارات",
+        "otherNames": [
+          "دالفار"
+        ]
+      },
+      "C1790": {
+        "name": "كابر صغير"
+      }
+    }
+  },
+  {
+    "documentPage": 234,
+    "governorate": "حلب",
+    "district": "منبج",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C1765": {
+        "name": "مغيرات"
+      },
+      "C1794": {
+        "name": "مقطع الحجر صغير"
+      }
+    }
+  },
+  {
+    "documentPage": 235,
+    "governorate": "حلب",
+    "district": "منبج",
+    "subdistrict": "مسكنة",
+    "places": {
+      "C1918": {
+        "name": "تل توتون"
+      }
+    }
+  },
+  {
+    "documentPage": 236,
+    "governorate": "حلب",
+    "district": "منبج",
+    "subdistrict": "مسكنة",
+    "places": {
+      "C1875": {
+        "name": "جب حمد الشلال"
+      },
+      "C1839": {
+        "name": "جب ماضي"
+      }
+    }
+  },
+  {
+    "documentPage": 237,
+    "governorate": "حلب",
+    "district": "منبج",
+    "subdistrict": "مسكنة",
+    "places": {
+      "C1890": {
+        "name": "خربة سلامة"
+      }
+    }
+  },
+  {
+    "documentPage": 238,
+    "governorate": "حلب",
+    "district": "منبج",
+    "subdistrict": "مسكنة",
+    "places": {
+      "C1891": {
+        "name": "تل حسان"
+      }
+    }
+  },
+  {
+    "documentPage": 242,
+    "governorate": "الفرات",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C5141": {
+        "name": "جديدة بكارة"
+      }
+    }
+  },
+  {
+    "documentPage": 243,
+    "governorate": "الفرات",
+    "district": "مركز المحافظة",
+    "subdistrict": "الكسرة",
+    "places": {
+      "C5096": {
+        "name": "الكسرة",
+        "role": "مركز الناحية"
+      },
+      "C5099": {
+        "name": "سفيرة تحتاني"
+      }
+    }
+  },
+  {
+    "documentPage": 244,
+    "governorate": "الفرات",
+    "district": "البوكمال",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C5174": {
+        "name": "ابو حمام"
+      },
+      "C5186": {
+        "name": "السوسة"
+      },
+      "C5179": {
+        "name": "القطعة"
+      }
+    }
+  },
+  {
+    "documentPage": 247,
+    "governorate": "الفرات",
+    "district": "الرقة",
+    "subdistrict": "تل أبيض",
+    "places": {
+      "C5792": {
+        "name": "تل ابيض",
+        "role": "مركز الناحية"
+      },
+      "C5812": {
+        "name": "جنداوي"
+      }
+    }
+  },
+  {
+    "documentPage": 251,
+    "governorate": "الفرات",
+    "district": "الرقة",
+    "subdistrict": "تل أبيض",
+    "places": {
+      "C5899": {
+        "name": "عريضة عجيل"
+      },
+      "C8335": {
+        "name": "خربة كرم"
+      },
+      "C6514": {
+        "name": "عين العروس"
+      },
+      "C5909": {
+        "name": "السرامدة"
+      }
+    }
+  },
+  {
+    "documentPage": 252,
+    "governorate": "الفرات",
+    "district": "الرقة",
+    "subdistrict": "تل أبيض",
+    "places": {
+      "C5799": {
+        "name": "خربة الفرس"
+      },
+      "C5809": {
+        "name": "بنات علي",
+        "otherNames": [
+          "قزعلي"
+        ]
+      }
+    }
+  },
+  {
+    "documentPage": 253,
+    "governorate": "الفرات",
+    "district": "الرقة",
+    "subdistrict": "تل أبيض",
+    "places": {
+      "C7067": {
+        "name": "ام غوير"
+      }
+    }
+  },
+  {
+    "documentPage": 257,
+    "governorate": "الفرات",
+    "district": "الميادين",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C5190": {
+        "name": "بقرص فوقاني"
+      },
+      "C5201": {
+        "name": "الرغيب"
+      },
+      "C5189": {
+        "name": "الزباري"
+      }
+    }
+  },
+  {
+    "documentPage": 258,
+    "governorate": "الفرات",
+    "district": "الميادين",
+    "subdistrict": "البصيرة",
+    "places": {
+      "C5110": {
+        "name": "البصيرة",
+        "role": "مركز الناحية"
+      }
+    }
+  },
+  {
+    "documentPage": 259,
+    "governorate": "الفرات",
+    "district": "الميادين",
+    "subdistrict": "العشارة",
+    "places": {
+      "C5210": {
+        "name": "العشارة",
+        "role": "مركز الناحية"
+      }
+    }
+  },
+  {
+    "documentPage": 263,
+    "governorate": "الحسكة",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C8073": {
+        "name": "تل أحمر"
+      }
+    }
+  },
+  {
+    "documentPage": 264,
+    "governorate": "الحسكة",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C4372": {
+        "name": "تل شعلان"
+      }
+    }
+  },
+  {
+    "documentPage": 266,
+    "governorate": "الحسكة",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C4414": {
+        "name": "باب الفرج"
+      }
+    }
+  },
+  {
+    "documentPage": 267,
+    "governorate": "الحسكة",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C4342": {
+        "name": "الطالعة"
+      }
+    }
+  },
+  {
+    "documentPage": 268,
+    "governorate": "الحسكة",
+    "district": "مركز المحافظة",
+    "subdistrict": "",
+    "places": {
+      "C4378": {
+        "name": "قبر عامر"
+      }
+    }
+  },
+  {
+    "documentPage": 270,
+    "governorate": "الحسكة",
+    "district": "مركز المحافظة",
+    "subdistrict": "الخابور",
+    "places": {
+      "C4431": {
+        "name": "تل جمعة"
+      },
+      "C4392": {
+        "name": "تل سكرة"
+      },
+      "C4430": {
+        "name": "تل شمران"
+      },
+      "C4423": {
+        "name": "تل مساس"
+      },
+      "C4390": {
+        "name": "تل هرمز"
+      }
+    }
+  },
+  {
+    "documentPage": 272,
+    "governorate": "الحسكة",
+    "district": "مركز المحافظة",
+    "subdistrict": "رأس العين",
+    "places": {
+      "C4994": {
+        "name": "ام حرملة"
+      }
+    }
+  },
+  {
+    "documentPage": 273,
+    "governorate": "الحسكة",
+    "district": "مركز المحافظة",
+    "subdistrict": "رأس العين",
+    "places": {
+      "C5016": {
+        "name": "داودية"
+      }
+    }
+  },
+  {
+    "documentPage": 275,
+    "governorate": "الحسكة",
+    "district": "مركز المحافظة",
+    "subdistrict": "رأس العين",
+    "places": {
+      "C5034": {
+        "name": "ابو جرادة"
+      }
+    }
+  },
+  {
+    "documentPage": 278,
+    "governorate": "الحسكة",
+    "district": "الدجلة",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C4813": {
+        "name": "رميلان فوقاني",
+        "otherNames": [
+          "الشيخ رشيد"
+        ]
+      },
+      "C4840": {
+        "name": "سويدية فوقاني"
+      },
+      "C4842": {
+        "name": "عرعور تحتاني"
+      }
+    }
+  },
+  {
+    "documentPage": 280,
+    "governorate": "الحسكة",
+    "district": "الدجلة",
+    "subdistrict": "تل كوجك",
+    "places": {
+      "C4973": {
+        "name": "ام كهيف فوقاني"
+      },
+      "C4951": {
+        "name": "تل مشحن"
+      },
+      "C4955": {
+        "name": "خربة البير تحتاني"
+      }
+    }
+  },
+  {
+    "documentPage": 283,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C4552": {
+        "name": "ابو جلال"
+      },
+      "C4744": {
+        "name": "الاحيمر"
+      },
+      "C4665": {
+        "name": "اسكندرون"
+      }
+    }
+  },
+  {
+    "documentPage": 284,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C4791": {
+        "name": "تل برهم"
+      },
+      "C4559": {
+        "name": "تل الثوم"
+      },
+      "C8459": {
+        "name": "تل سطيح"
+      },
+      "C4533": {
+        "name": "تل طير"
+      }
+    }
+  },
+  {
+    "documentPage": 285,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C4597": {
+        "name": "تل غزال"
+      },
+      "C8471": {
+        "name": "تل اللحم"
+      },
+      "C4632": {
+        "name": "تل معروف"
+      }
+    }
+  },
+  {
+    "documentPage": 286,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C4625": {
+        "name": "خراب عسكر"
+      },
+      "C4630": {
+        "name": "ام غدير"
+      }
+    }
+  },
+  {
+    "documentPage": 287,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C8526": {
+        "name": "تل سعدون"
+      },
+      "C4786": {
+        "name": "زورافا"
+      }
+    }
+  },
+  {
+    "documentPage": 289,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C4572": {
+        "name": "القصير"
+      }
+    }
+  },
+  {
+    "documentPage": 290,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C4576": {
+        "name": "ملوك سراي"
+      }
+    }
+  },
+  {
+    "documentPage": 291,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "مركز القضاء",
+    "places": {
+      "C8321": {
+        "name": "هرم رش"
+      },
+      "C4580": {
+        "name": "وطوطية"
+      }
+    }
+  },
+  {
+    "documentPage": 292,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "الدرباسية",
+    "places": {
+      "C5039": {
+        "name": "تل بقر"
+      },
+      "C5050": {
+        "name": "تل سكر"
+      },
+      "C5067": {
+        "name": "تل غزال فوقاني"
+      }
+    }
+  },
+  {
+    "documentPage": 293,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "الدرباسية",
+    "places": {
+      "C7732": {
+        "name": "حرم رش"
+      }
+    }
+  },
+  {
+    "documentPage": 296,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "الدرباسية",
+    "places": {
+      "C8601": {
+        "name": "ام عظام"
+      },
+      "C8589": {
+        "name": "مشيرفة"
+      },
+      "C5073": {
+        "name": "ملك"
+      }
+    }
+  },
+  {
+    "documentPage": 297,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "عامودة",
+    "places": {
+      "C4730": {
+        "name": "باب الخير"
+      },
+      "C8501": {
+        "name": "بكمزلو"
+      }
+    }
+  },
+  {
+    "documentPage": 298,
+    "governorate": "الحسكة",
+    "district": "القامشلي",
+    "subdistrict": "عامودة",
+    "places": {
+      "C4691": {
+        "name": "حاج بكاري"
+      },
+      "C4725": {
+        "name": "خربة السودة"
+      },
+      "C4715": {
+        "name": "خربة شعيب"
+      }
+    }
+  }
+]

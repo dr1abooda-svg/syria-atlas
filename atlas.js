@@ -1,5 +1,6 @@
 const get = id => document.getElementById(id);
 const number = new Intl.NumberFormat('ar-SY-u-nu-arab');
+const date = new Intl.DateTimeFormat('ar-SY-u-ca-gregory-nu-arab', {dateStyle: 'long', timeZone: 'UTC'});
 const sortArabic = new Intl.Collator('ar');
 const kind = {
   governorate: 'محافظة', district: 'منطقة', subdistrict: 'ناحية',
@@ -214,11 +215,24 @@ function openDetails(row) {
     const history = element('ul');
     for (const entry of row.administrativeHistory) {
       const item = element('li');
-      const parts = [`ورد باسم «${entry.name}»`, entry.seat ? `مركز قضاء ${entry.district}` : `قضاء ${entry.district}`];
-      if (!entry.seat) parts.push(`ناحية ${entry.subdistrict}`);
+      const names = [entry.name, ...(entry.otherNames || [])].map(label => `«${label}»`);
+      const parts = [`ورد باسم ${names.join(' أو ')}`];
+      if (entry.role === 'مركز المحافظة') {
+        parts.push(entry.role);
+      } else if (entry.district) {
+        if (entry.district === 'مركز المحافظة') parts.push(entry.district);
+        else parts.push(entry.seat || entry.role === 'مركز القضاء' ? `مركز قضاء ${entry.district}` : `قضاء ${entry.district}`);
+      }
+      if (!entry.seat && entry.subdistrict) {
+        if (entry.subdistrict !== 'مركز القضاء') {
+          parts.push(entry.role === 'مركز الناحية' ? `مركز ناحية ${entry.subdistrict}` : `ناحية ${entry.subdistrict}`);
+        } else if (entry.role !== 'مركز القضاء') {
+          parts.push(entry.subdistrict);
+        }
+      }
       if (entry.governorate) parts.push(`محافظة ${entry.governorate}`);
       if (entry.parent) parts.push(`تابع لـ${entry.parent}`);
-      const link = element('a', `ص. ${number.format(entry.page)}`);
+      const link = element('a', entry.page ? `ص. ${number.format(entry.page)}` : `صفحة الملف ${number.format(entry.documentPage)}`);
       link.href = entry.url;
       item.append(document.createTextNode(`${parts.join('، ')} (${number.format(entry.year)}). `), link);
       history.append(item);
@@ -230,9 +244,9 @@ function openDetails(row) {
     for (const event of row.events) {
       const item = element('li');
       const source = metadata.sources[event.source];
-      const year = event.year ? ` (${number.format(event.year)})` : '';
+      const eventDate = event.date ? date.format(new Date(event.date)) : event.year && number.format(event.year);
       const page = event.documentPage ? ` · صفحة الملف ${number.format(event.documentPage)}` : '';
-      const label = `${event.label}${year}${page}`;
+      const label = `${event.label}${eventDate ? ` (${eventDate})` : ''}${page}`;
       if (event.url || source) {
         const link = element('a', label);
         link.href = event.url || source[1];
@@ -530,11 +544,13 @@ function renderCoverage() {
     extras.push(cases);
   }
   if (metadata.reviewedOn) {
-    const date = new Intl.DateTimeFormat('ar-SY-u-ca-gregory-nu-arab', {dateStyle: 'long', timeZone: 'UTC'});
     extras.unshift(`آخر مراجعة للدليل في ${date.format(new Date(metadata.reviewedOn))}.`);
   }
   if (metadata.administrativeHistoryCount) {
     extras.push(`تتضمّن ${number.format(metadata.administrativeHistoryCount)} بطاقة أسماءً وتقسيماتٍ إداريةً من دليل عام ١٩٥٢، مع روابط الصفحات الأصلية.`);
+  }
+  if (metadata.administrativeDecisionCount) {
+    extras.push(`تربط ${number.format(metadata.administrativeDecisionCount)} بطاقة بقرارات إحداث القرى وتغيير الأسماء في ملحق دليل عام ١٩٥٢. يمكن البحث بالأسماء السابقة والواردة في القرارات.`);
   }
   if (metadata.golanDocumentationCount) {
     extras.push(`تتضمّن ${number.format(metadata.golanDocumentationCount)} بطاقة روابط لصفحات توثّق تجمعات هُدمت بعد احتلال الجولان عام ١٩٦٧.`);
