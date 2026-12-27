@@ -107,6 +107,7 @@
   },
   "settlementLinks": [
     ["historical-qawas-flooded", "C1934"],
+    ["historical-ras-el-ein-bumane-flooded", "C1931"],
     ["historic-geonames-170165", "C1888"],
     ["historic-geonames-170226", "C5944"],
     ["historic-geonames-170680", "C5939"],
@@ -313,6 +314,20 @@
     }
   ],
   "enrichment": {
+    "C1809": {"aliases": ["قره سكة"]},
+    "C1893": {"aliases": ["جورة إدريس"]},
+    "C1868": {"aliases": ["جب الحمام مستطاحة"]},
+    "C6714": {"aliases": ["الشويم"]},
+    "C1678": {"aliases": ["بلّي"]},
+    "C1702": {"aliases": ["جاموس ويران"]},
+    "C1697": {"aliases": ["العكرش", "جب الثور"]},
+    "C1752": {"aliases": ["كوجك حية"]},
+    "C1794": {"aliases": ["جب الأبيض"]},
+    "C1789": {"aliases": ["أوجاك معصرة"]},
+    "C1776": {"aliases": ["ناحلية"]},
+    "C1710": {"aliases": ["دو نفز مغاز"]},
+    "C1704": {"aliases": ["جات"]},
+    "C1715": {"aliases": ["بوزكييج"]},
     "C6350": {"aliases": ["شادريون"]},
     "C3686": {"aliases": ["القريمانية"]},
     "C6652": {"aliases": ["مورطلي"]},
@@ -1677,6 +1692,14 @@
       "historicalNote": "تُظهر النقطة الموضع التقريبي لقرية قواص قبل الغمر، بالاستناد إلى دليل الأسماء الجغرافية ووصف المعجم.",
       "referenceUrl": "https://www.geonames.org/165897/",
       "historyStatus": ["submerged"], "sources": ["national-gazetteer-4", "geonames-sy"]
+    },
+    {
+      "id": "historical-ras-el-ein-bumane-flooded", "ar": "رأس العين البومانع القديمة", "en": "Old Ras El Ein Bumane",
+      "aliases": ["رأس العين البومانع قبل الغمر"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-manbij", "n": "sy-aleppo-manbij-maskana",
+      "historicalNote": "إحداثيات الموضع الأصلي غير مؤكدة. تحدد بطاقة التجمع المرتبط موقع القرية التي بُنيت بعد الغمر.",
+      "events": [{"label": "غمرت مياه بحيرة الأسد موضع القرية القديم", "year": 1973, "source": "national-gazetteer-3"}],
+      "historyStatus": ["submerged"], "sources": ["national-gazetteer-3"]
     },
     {
       "id": "historical-buhaytsa-flooded", "ar": "البحيصة القديمة", "en": "Old Al-Buhaytsa",
