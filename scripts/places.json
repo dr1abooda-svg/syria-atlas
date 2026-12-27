@@ -175,6 +175,9 @@
     "historic-geonames-165897": "historical-qawas-flooded"
   },
   "settlementLinks": [
+    ["historical-shaara-old", "C6067", ["قرية شعارة الحديثة", "موضع شعارة الأثري"]],
+    ["historical-buraq-castle", "C6072", ["قرية براق المجاورة", "قلعة براق"]],
+    ["historical-saanah-settlement", "C6178", ["قرية سعنا الحالية", "موضع سونثا الأثري"]],
     ["historical-khabur-shamran-fawqani", "C4430", ["تل شمران في الدليل الحديث", "تل شمران الفوقاني في قرار ١٩٤١"]],
     ["historical-khabur-shamran-tahtani", "C4430", ["تل شمران في الدليل الحديث", "تل شمران التحتاني في قرار ١٩٤١"]],
     ["historical-tell-mozan", "C6789", ["قرية تل موزان المجاورة", "تل موزان الأثري"]],
@@ -3163,6 +3166,22 @@
       "summary": "موضع تجمع أثري في أراضي قرية سعنا بناحية المشنف. يذكره المعجم باسم سونثا، ويصف بقايا مساكن بأبواب بازلتية وأقواس داخلية، ومبنى قديمًا رجّح استعماله معبدًا ثم مسجدًا.",
       "historicalNote": "يصف المرجع آثار التجمع السكني قرب القرية الحالية. إحداثيات هذا التجمع قيد التحقق.",
       "historyStatus": ["ruined-settlement"], "sources": ["national-gazetteer-3"]
+    },
+    {
+      "id": "historical-shaara-old", "ar": "شعارة القديمة", "en": "Sha‘ara al-Qadima", "aliases": ["شعارة الأثرية", "الشعارة الأثرية"],
+      "type": "historical", "g": "sy-daraa", "d": "sy-daraa-al-sanamayn", "n": "sy-daraa-al-sanamayn-masmiyyeh",
+      "lat": 33.109586, "lon": 36.345868, "approximateCoordinates": true,
+      "summary": "أطلال قرية بازلتية في الركن الشمالي الغربي من اللجاة، إلى الشمال الشرقي من نقطة القرية الحديثة في الدليل. درس فريق ArScAn الموقع منذ عام ٢٠٠٠. يذكر المعجم معابد وحمّامات ومدافن ومنشآت لتجميع المياه ضمن آثاره. تمثّل النقطة الموضع المرجعي المنشور في مشروع فخاريات بلاد الشام.",
+      "historyStatus": ["ruined-settlement"],
+      "sources": ["shaara-arscan", "shaara-lcp", "national-gazetteer-4"]
+    },
+    {
+      "id": "historical-buraq-castle", "ar": "قلعة براق", "en": "Qal‘at Buraq",
+      "type": "historical", "g": "sy-daraa", "d": "sy-daraa-al-sanamayn", "n": "sy-daraa-al-sanamayn-masmiyyeh",
+      "lat": 33.181780, "lon": 36.492400, "approximateCoordinates": true,
+      "summary": "موقع قلعة شرقي قرية براق على الحافة الشمالية للّجاة. ينسب المعجم الجغرافي بناءها إلى العثمانيين، ويذكر استخدام حجارة من الأبنية القديمة في تشييدها. تحدد النقطة المرجعية موضع القلعة بحسب دليل الأسماء الجغرافية.",
+      "referenceUrl": "https://www.geonames.org/11259879/qal-at-buraq.html",
+      "sources": ["national-gazetteer-2", "geonames-sy"]
     },
     {
       "id": "historical-karatin-al-kabir", "ar": "كراتين الكبير الأثرية", "en": "Ancient Karatin al-Kabir", "aliases": ["تاروتين إمبوريوم", "Taroutia Emporion"],

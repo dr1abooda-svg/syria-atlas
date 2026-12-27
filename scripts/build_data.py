@@ -192,6 +192,8 @@ LINKS = {
     "khabur-wardiyat-monastery": ["نورث برس، دير السيدة العذراء قرب تل ورديات وإيواء الأسر النازحة", "https://npasyria.com/en/55925/"],
     "khabur-fire-2019": ["تلفزيون الخبر، توثيق أضرار الحريق في قرى الخابور في حزيران ٢٠١٩", "https://alkhabar-sy.com/archives/57776"],
     "ambashi-encyclopedia": ["موسوعة الآثار في سورية، خربة الأمباشي", "https://arab-ency.com.sy/archeology/details/166183"],
+    "shaara-arscan": ["مختبر آثار العالم القديم ArScAn، مسح شعارة الأثرية في اللجاة", "https://arscan.parisnanterre.fr/shaara-2/"],
+    "shaara-lcp": ["مشروع فخاريات بلاد الشام، سجل موقع شعارة القديمة", "https://www.levantineceramics.org/sites/2076-sa-ara-al-qadima-saara-sharah"],
     "ambashi-administration": ["اكتشف سورية، التبعية الإدارية لخربة الأمباشي", "https://www.discover-syria.com/bank/3329"],
     "upper-jazira-history": ["المركز الكردي للدراسات، التحولات الحدودية ونشأة مدن الجزيرة العليا في عشرينيات القرن العشرين", "https://nlka.net/eng/the-blurred-syrian-turkish-borders-in-upper-jazira-1920-1929/"],
     "syria-cities-encyclopedia": ["الموسوعة العربية، شبكة المدن السورية", "https://arab-ency.com.sy/details/160732"],
