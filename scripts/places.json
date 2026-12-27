@@ -181,6 +181,13 @@
     "historic-geonames-165897": "historical-qawas-flooded"
   },
   "settlementLinks": [
+    ["historical-aleppo-sarrin-tombs", "C2074", ["بلدة صرّين اليوم", "مدافن صرّين البرجية شرق البلدة"]],
+    ["historical-aleppo-qara-qozak", "C2070", ["تجمّع جولان (قره قوزاق) اليوم", "تل قره قوزاق الذي كشفت تنقيباته طبقات من العصر البرونزي"]],
+    ["historical-aleppo-old-qara-qozak", "C2070", ["تجمّع جولان (قره قوزاق) اليوم", "قرية قره قوزاق السابقة للغمر"]],
+    ["historical-aleppo-hadidi", "C1840", ["قرية حديدي الحالية في الدليل", "تل حديدي الأثري، مدينة آزو القديمة"]],
+    ["historical-aleppo-old-hadidi", "C1840", ["قرية حديدي الحالية غرب البحيرة", "موضع حديدي قبل الغمر"]],
+    ["historical-aleppo-deir-saliba", "C1061", ["قرية دير صليبة الحالية", "الدير البيزنطي الذي نُسب إليه اسم القرية"]],
+    ["historical-aleppo-jaade", "C8259", ["قرية جعدة المغارة في ناحية صرين", "تل جعدة المغارة الأثري قرب الفرات"]],
     ["historical-qahtaniyya-old", "C6270", ["القحطانية الحالية", "القحطانية القديمة قرب التجمع الحالي"]],
     ["historic-geonames-172259", "C6292", ["العشّة الحالية التي أعاد الأهالي بناءها قرب الموقع القديم", "العشّة القديمة قبل التهجير والدمار"]],
     ["historic-geonames-172102", "C7746", ["عين زيوان في الخشنية، تجمع آخر يحمل الاسم", "عين زيوان التاريخية قرب القنيطرة القديمة، موضع آخر يحمل الاسم"]],
@@ -533,6 +540,15 @@
     }
   ],
   "enrichment": {
+    "C1894": {
+      "summary": "تقع الخفسة على الضفة الغربية لبحيرة الأسد جنوب منبج. أُعيد إحداث بلديتها بقرار نُشر عام ١٩٧٠ بعد فصلها عن مسكنة. وتوثّق مفوضية اللاجئين عودة عائلات إلى البلدة ومحيطها بعد سنوات الحرب، وأعمال تأهيل الخدمات في ٢٠١٨.",
+      "historyStatus": ["displaced"],
+      "events": [
+        {"label": "نُشر قرار إعادة إحداث بلدية الخفسة بعد فصلها عن بلدية مسكنة", "year": 1970, "source": "aleppo-khafsa-1970", "documentPage": 29},
+        {"label": "وثّقت مفوضية اللاجئين عودة عائلات واستئناف خدمات في الخفسة ومحيطها", "year": 2018, "source": "aleppo-khafsa-unhcr", "documentPage": 45}
+      ],
+      "sources": ["aleppo-khafsa-1970", "aleppo-khafsa-unhcr"]
+    },
     "C6275": {
       "ar": "مدينة السلام", "type": "city",
       "aliases": ["السلام", "البعث", "مدينة البعث", "قرية البعث"],
@@ -2707,6 +2723,112 @@
     }
   },
   "historical": [
+    {
+      "id": "historical-aleppo-qara-qozak", "ar": "تل قره قوزاق الأثري", "en": "Tell Qara Qûzâq",
+      "aliases": ["تل قره قوزاق", "تل قرة قوزاق", "تل قره قوزاك"],
+      "type": "historical", "g": "sy-aleppo", "lat": 36.632722, "lon": 38.2147, "approximateCoordinates": true,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "تل على الفرات قرب قره قوزاق. كشفت حفريات ١٩٨٩–١٩٩٩ بيوتًا لبنية وصوامع من العصر البرونزي، وتابعت آثار عودة السكن في العهد الروماني. أحاطت مياه خزان تشرين بالتل وحولته إلى جزيرة وقت ارتفاع المياه عام ١٩٩٩.",
+      "historicalNote": "النقطة من إحداثيات الدراسة الأثرية بعد تحويلها إلى درجات عشرية واعتماد اتجاه الشرق المطابق لخريطة الدراسة.",
+      "sources": ["aleppo-qara-khamis", "aleppo-qara-excavations"]
+    },
+    {
+      "id": "historical-aleppo-old-qara-qozak", "ar": "قره قوزاق القديمة قبل الغمر", "en": "Old Qara Qozak village",
+      "aliases": ["قره قوزاق قبل الغمر", "جولان القديمة", "قرة قوزاق القديمة"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-ayn-al-arab", "n": "sy-aleppo-ayn-al-arab-sarin",
+      "historyStatus": ["submerged"],
+      "summary": "قرية وُثّق غمرها عند ارتفاع مياه خزان تشرين سنة ١٩٩٩. وصف المعجم القرية التي وردت أيضًا باسم جولان في سهل الفرات، حيث عرف الأهالي الزراعة المروية والبعلية. ويقع تل قره قوزاق الأثري في جوار القرية السابقة.",
+      "historicalNote": "يثبت تقرير الحفريات غمر القرية. وتخص نقطة الحفريات المنشورة التل، فتبقى إحداثيات القرية السابقة قيد المطابقة.",
+      "events": [{"label": "ارتفعت مياه خزان تشرين وغمرت قرية قره قوزاق وفق توثيق بعثة الحفريات", "year": 1999, "source": "aleppo-qara-khamis"}],
+      "sources": ["aleppo-qara-khamis", "national-gazetteer-2"]
+    },
+    {
+      "id": "historical-aleppo-tell-khamis", "ar": "تل خميس الأثري على الفرات", "en": "Tell Khamîs",
+      "aliases": ["تل خميس الفرات", "تل خميس الأثري", "Tell Khamis Euphrates"],
+      "type": "historical", "g": "sy-aleppo", "lat": 36.732322, "lon": 38.119392, "approximateCoordinates": true,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "تل صغير في سهل الفرات الأعلى شرقي النهر. كشفت تنقيبات جامعة مرسية مراحل سكن تبدأ في الألف الثالث قبل الميلاد، ولُقى نباتية متفحمة تشمل بذور العنب. واستخدم جزء من الموقع للدفن في العصر الإسلامي بعد انقطاع الاستيطان.",
+      "historicalNote": "حُوّلت نقطة الحفريات إلى درجات عشرية باعتماد اتجاه الشرق المطابق لخريطة الدراسة، ثم طوبقت مع حدود النواحي.",
+      "sources": ["aleppo-qara-khamis"]
+    },
+    {
+      "id": "historical-aleppo-tell-amarnah", "ar": "تل العمارنة الأثري قرب جرابلس", "en": "Tell al-ʿAmārna",
+      "aliases": ["تل العمارنة", "تل عمارنة", "تل العمارنة الفرات"],
+      "type": "historical", "g": "sy-aleppo", "lat": 36.743333, "lon": 38.011111, "approximateCoordinates": true,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "تل على الضفة الغربية للفرات جنوب جرابلس. كشفت حفريات الإنقاذ طبقات تتصل بثقافة حلف وما تلاها. وعُثر قرب التل على كنيسة بيزنطية ذات أرضية فسيفسائية، درستها بعثات سورية وبلجيكية وبولندية.",
+      "sources": ["aleppo-amarnah-excavations", "aleppo-amarnah-mosaic"]
+    },
+    {
+      "id": "historical-aleppo-tell-qitar", "ar": "تل القطار الأثري", "en": "Tell al-Qitar",
+      "aliases": ["تل القطار", "تل قيطار", "تل أبنو", "Til Abnu"],
+      "type": "historical", "g": "sy-aleppo", "lat": 36.383542, "lon": 38.180288, "approximateCoordinates": true,
+      "historyStatus": ["destroyed"],
+      "summary": "موقع محصّن من العصر البرونزي المتأخر على مرتفع يشرف على مضيق في وادي الفرات. درس المنقّبون بقايا عمران أعلى المرتفع وعلى سفحه، وربطت بينهما درجات منحوتة في الصخر. وتعرّضت أجزاء من الموقع، منها المنطقة القريبة من بوابة النهر، لأعمال تجريف مرتبطة ببناء سد تشرين.",
+      "events": [{"label": "وثّقت بعثة التنقيب أعمال التجريف خلال إعداد موقع سد تشرين", "year": 1987, "source": "aleppo-qitar-excavations", "documentPage": 38}],
+      "historicalNote": "اقتُرحت مطابقة التل مع اسم تل أبنو القديم في بعض الأبحاث. وتدل النقطة التقريبية على موقع التل المنشور.",
+      "sources": ["aleppo-qitar-excavations", "aleppo-qitar-harvard", "aleppo-qitar-position"]
+    },
+    {
+      "id": "historical-aleppo-hadidi", "ar": "تل حديدي الأثري (آزو)", "en": "Tell Hadidi / Azu",
+      "aliases": ["تل حديدي", "آزو", "تل الحديدي"],
+      "type": "historical", "g": "sy-aleppo", "lat": 36.263683, "lon": 38.150893, "approximateCoordinates": true,
+      "historyStatus": ["ruined-settlement", "partly-submerged"],
+      "summary": "تل كان يقوم على الضفة اليمنى للفرات. كشفت حفريات الإنقاذ فيه طبقات من العصر البرونزي، ومن لُقاه ألواح طينية ترد فيها تسمية آزو. ودُرست أجزاء من الموقع قبل وصول مياه بحيرة الأسد إلى القسم المنخفض منه.",
+      "sources": ["aleppo-hadidi-encyclopedia", "aleppo-hadidi-position", "aleppo-hadidi-salvage"]
+    },
+    {
+      "id": "historical-aleppo-old-hadidi", "ar": "حديدي القديمة قبل الغمر", "en": "Old Hadidi village",
+      "aliases": ["حديدي القديمة", "حديدي قبل الغمر"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-manbij", "n": "sy-aleppo-manbij-al-khafsa",
+      "historyStatus": ["submerged"],
+      "summary": "قرية سابقة في وادي الفرات. يذكر المعجم أن مياه بحيرة الأسد غمرت موضعها، وانتقل سكانها إلى حديدي الحالية غرب البحيرة. ويفرد الأطلس سجلًا للقرية السابقة وبطاقة أخرى لتل حديدي الأثري القريب.",
+      "historicalNote": "يُوثّق المرجع انتقال السكان وغمر القرية. وتبقى إحداثيات موضع المساكن قبل الغمر قيد التحقق.",
+      "sources": ["national-gazetteer-3"]
+    },
+    {
+      "id": "historical-aleppo-sarrin-tombs", "ar": "مدافن صرّين البرجية", "en": "Tower tombs of Sarrin",
+      "aliases": ["مدفن صرين الروماني", "برج صرين الروماني", "مدافن صرين القديمة"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-ayn-al-arab", "n": "sy-aleppo-ayn-al-arab-sarin",
+      "summary": "بقايا مدافن برجية على مرتفع شرق صرّين. وثّقت غرترود بيل مدفنين في مطلع القرن العشرين ورسمت بعض تفاصيلهما المعمارية. ويؤرخ نقش على أحدهما بناءه إلى عام ٧٤ للميلاد.",
+      "historicalNote": "تحدد الوثائق المرتفع بصورة عامة. نقطة كل مدفن في الخرائط الحديثة قيد التحقق.",
+      "sources": ["aleppo-sarrin-bell", "aleppo-sarrin-tomb-photo"]
+    },
+    {
+      "id": "historical-aleppo-deir-saliba", "ar": "دير صليبة البيزنطي المندثر", "en": "Former Byzantine monastery of Deir Saliba",
+      "aliases": ["دير صليبة الأثري", "الدير القديم في دير صليبة"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-mount-simeon", "n": "sy-aleppo-mount-simeon-tall-ed-daman",
+      "summary": "دير ينسب إليه المعجم اسم قرية دير صليبة عند جبل الأحص. ويصفه بأنه من العهد البيزنطي، وأنه اندثر وبقيت كتل بازلتية كبيرة كانت من مواد بنائه.",
+      "historicalNote": "يسند المعجم الدير إلى قرية دير صليبة. موضع بنائه الدقيق داخل القرية قيد التثبت.",
+      "sources": ["national-gazetteer-3"]
+    },
+    {
+      "id": "historical-aleppo-jaade", "ar": "تل جعدة المغارة الأثري", "en": "Dja’de el-Mughara archaeological site",
+      "aliases": ["تل جعدة المغارة", "جعدة المغارة الأثرية", "تل الجعدة"],
+      "type": "historical", "g": "sy-aleppo",
+      "historyStatus": ["ruined-settlement"],
+      "summary": "تلّ على المصطبة الشرقية للفرات قرب جسر قره قوزاق. كشفت تنقيبات إريك كوكينيو عن مراحل طويلة لقرية من العصر الحجري الحديث، وفيها مبنى ذو رسوم جدارية هندسية حمراء وسوداء، ومدافن وُضعت تحت أرضيات بعض الأبنية.",
+      "historicalNote": "تختلف الإحداثيات المفهرسة بين الأدلة، ويشير وصف الحفريات إلى المصطبة شرقي النهر. موضع التل الدقيق قيد المطابقة مع خرائط البعثة.",
+      "sources": ["tishrin-jaada-encyclopedia", "aleppo-jaade-lyon", "aleppo-jaade-field"]
+    },
+    {
+      "id": "historical-aleppo-kosak", "ar": "تل قوساق شمالي الأثري", "en": "Tell Kosak Shamali",
+      "aliases": ["تل كوسك شمالي", "تل قوساق الشمالي", "تل كوساك شمالي"],
+      "type": "historical", "g": "sy-aleppo",
+      "historyStatus": ["ruined-settlement"],
+      "summary": "تلّ على مصطبة في وادي الفرات قرب مجرى صرّين. نقّبت فيه جامعة طوكيو بين ١٩٩٤ و١٩٩٧ ضمن أعمال الإنقاذ قبل اكتمال سد تشرين، وكشفت طبقات سكن وورش فخار من عصر العبيد والفترات اللاحقة له.",
+      "historicalNote": "تُراجع مطابقة خريطة بعثة التنقيب مع الشاطئ القديم للفرات قبل تحديد موقع تقريبي على خريطة الأطلس.",
+      "sources": ["aleppo-kosak-tokyo"]
+    },
+    {
+      "id": "historical-aleppo-tell-hajj", "ar": "تل الحاج المغمور", "en": "Tell al-Hajj",
+      "aliases": ["تل الحاج", "تل الحاج الأثري"],
+      "type": "historical", "g": "sy-aleppo", "d": "sy-aleppo-manbij", "n": "sy-aleppo-manbij-al-khafsa",
+      "historyStatus": ["submerged"],
+      "summary": "تل كان يقوم على الضفة الغربية للفرات قرب عارودة. كشفت حفرياته آثارًا من مراحل قديمة، منها بقايا مبانٍ رومانية حملت رسومًا ونقوشًا. وتدرجه موسوعة الآثار في نطاق الأراضي التي غمرتها بحيرة الأسد.",
+      "historicalNote": "تختلف النقاط المنشورة باسم تل الحاج والموضع القديم المقترح لإراجيزا. موقع الحفريات قيد المطابقة مع خريطة البعثة.",
+      "sources": ["aleppo-hajj-encyclopedia"]
+    },
     {
       "id": "historical-golan-fajer", "ar": "الفاجر القديمة", "en": "Al-Fajir",
       "aliases": ["الفاجر", "الفجر", "قرية الفجر"],
