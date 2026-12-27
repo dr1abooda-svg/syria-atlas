@@ -114,6 +114,9 @@
     "historic-geonames-165897": "historical-qawas-flooded"
   },
   "settlementLinks": [
+    ["historical-tell-mozan", "C6789", ["قرية تل موزان المجاورة", "تل موزان الأثري"]],
+    ["historical-tell-arbid", "C4695", ["قرية تل عربيد المجاورة", "تل عربيد الأثري"]],
+    ["historic-geonames-8449936", "C4796", ["قرية ليلان كبير المجاورة", "تل ليلان الأثري"]],
     ["historical-hamoukar-tell-hamoukar","C4961",["التجمّع الحالي قرب الموقع الأثري","تل حموكار الأثري"]],
     ["historical-hamoukar-tell-duwaym","C4960",["التجمّع الحالي قرب الموقع الأثري","تل دويم الأثري"]],
     ["historical-hamoukar-umm-al-idham","C4941",["التجمّع الحالي قرب الموقع الأثري","تل أم العظام الأثري"]],
@@ -334,6 +337,19 @@
     }
   ],
   "enrichment": {
+    "C4751": {
+      "aliases": ["قبور البيض", "قبور بيض", "تربة سبي", "تربة سبيي", "تربه سبي", "Tirbespî"]
+    },
+    "C4796": {
+      "summary": "تقع قرية ليلان كبير في سهل الخابور ضمن ناحية القحطانية، بجوار تل ليلان الأثري. يضع مسح جامعة ييل المدينة القديمة عند التقاء وادي الجراح بوادي قطراني في منطقة زراعة الحبوب البعلية.",
+      "events": [{"label": "مسح إقليم تل ليلان ووادي الجراح", "source": "tell-leilan-expedition"}],
+      "sources": ["tell-leilan-expedition"]
+    },
+    "C4695": {
+      "summary": "تقع قرية تل عربيد في ريف عامودا ضمن حوض الخابور الأعلى، بجوار الموقع الأثري المعروف بالاسم نفسه. وثّقت البعثة السورية البولندية امتداد الموقع الأثري وأحياءه السكنية في حفريات أُجريت بين ١٩٩٦ و٢٠١٠.",
+      "events": [{"label": "تقرير أعمال التنقيب في تل عربيد بين ١٩٩٦ و٢٠١٠", "source": "tell-arbid-survey"}],
+      "sources": ["tell-arbid-survey"]
+    },
     "C4881": {
       "summary": "تقع مدينة المالكية، المعروفة أيضًا بديريك، في أرض تلالية من حوض دجلة. يمر مجرى مائي في المدينة نحو خزان أُنشئ للري. أصبحت ديريك مركزًا لقضاء دجلة في عهد الانتداب بعد عين ديوار، وأُقرّ اسم المالكية رسميًا سنة ١٩٥٧.",
       "aliases": ["ديريك", "ديرك", "ديركا حمكو", "Dêrîk", "Derik"],
@@ -1547,8 +1563,9 @@
     },
     "C6789": {
       "aliases": ["أوركيش", "أوركش", "Urkesh"],
-      "summary": "يقع تل موزان في موضع أوركيش القديمة، أحد مراكز الحوريين في شمال الجزيرة السورية. كشفت بعثة التنقيب عن آثار قصر ومنشآت دينية تعود إلى الألف الثالث قبل الميلاد.",
-      "sources": ["urkesh-excavations"]
+      "summary": "يقع تجمع تل موزان في سهل الخابور جنوب شرقي عامودا، بجوار تل أوركيش الأثري. يُظهر دليل البعثة امتداد المدينة القديمة بين التل المرتفع وأطلال المدينة الخارجية.",
+      "events": [{"label": "دليل موقع أوركيش وخريطة التل والمدينة الخارجية", "source": "urkesh-field-guide"}],
+      "sources": ["urkesh-excavations", "urkesh-field-guide"]
     },
     "C1551": {"aliases": ["الجزرونية فوقاني", "كوكان فوقاني"], "summary": "الجزرونية الفوقانية، المعروفة أيضًا بكوكان فوقاني، قرية على السفح الجنوبي لجبل هواري في ناحية معبطلي. تقع كوكان تحتاني أسفل المرتفع.", "sources": ["afrin-archive", "tirej-kokane"]},
     "C8220": {"aliases": ["الظاهرة التحتانية", "الظاهرة الدنيا", "كوركان تحتاني"], "sources": ["afrin-archive"]},
@@ -1736,10 +1753,20 @@
       "sources": ["marsad"]
     },
     "historic-geonames-8449936": {
-      "ar": "تل ليلان",
-      "summary": "تل أثري في سهل الخابور جنوب شرقي القامشلي. كشفت أعمال التنقيب فيه عن مراحل سكن من عصور متعددة، وعن بقايا معبد من الألف الثاني قبل الميلاد.",
+      "ar": "تل ليلان الأثري",
+      "d": "sy-al-hasakah-al-qamishli",
+      "n": "sy-al-hasakah-al-qamishli-qahtaniyyeh",
+      "aliases": ["تل ليلان", "شوبات إنليل", "شخنا", "Šubat-Enlil", "Shekhna"],
+      "summary": "تل أثري بجوار قرية ليلان كبير عند التقاء وادي الجراح ووادي قطراني. تُعرف المدينة القديمة باسم شخنا، واتخذها شمشي أدد الأول مقرًا له في أوائل الألف الثاني قبل الميلاد واشتهرت باسم شوبات إنليل. تتوزع بقايا المدينة بين التل المرتفع والمدينة السفلى التي وثّقتها حفريات جامعة ييل.",
+      "approximateCoordinates": true,
+      "historyStatus": ["ruined-settlement"],
       "landmarks": ["التل الأثري", "بقايا المعبد"],
-      "sources": ["leilan-ar", "pleiades"]
+      "relatedPlaces": [{"id": "historical-tell-mohammed-diyab", "label": "موضع أثري ضمن إقليم تل ليلان"}],
+      "events": [
+        {"label": "تاريخ شوبات إنليل ونشوء المدينة وتحصيناتها", "source": "shubat-enlil-history"},
+        {"label": "مشروع المسح الإقليمي لمدينة ليلان ومحيطها", "source": "tell-leilan-expedition"}
+      ],
+      "sources": ["leilan-ar", "pleiades", "shubat-enlil-history", "tell-leilan-expedition"]
     },
     "historic-geonames-9203823": {
       "ar": "قرقبيزة",
@@ -1751,6 +1778,71 @@
     }
   },
   "historical": [
+    {
+      "id": "historical-tell-mozan", "ar": "تل موزان الأثري (أوركيش)", "en": "Tell Mozan (Urkesh)",
+      "aliases": ["تل موزان", "أوركيش", "أوركش", "Urkesh"],
+      "type": "historical", "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "lat": 37.0572, "lon": 40.9975, "approximateCoordinates": true,
+      "summary": "يضم تل موزان أطلال أوركيش، إحدى حواضر الحوريين في شمال الجزيرة السورية. دلّت مكتشفات القصر الملكي الكتابية على اسم المدينة القديمة. تكشف الحفريات عن منشآت دينية وسكنية، ويعرض دليل البعثة امتداد المدينة الخارجية إلى جوار التل.",
+      "historyStatus": ["ruined-settlement"],
+      "events": [
+        {"label": "دليل البعثة بالعربية وتوثيق هوية أوركيش عام ١٩٩٥", "source": "urkesh-field-guide"},
+        {"label": "سجل أوركيش وإحداثيات تل موزان في دليل النصوص المسمارية", "source": "urkesh-cdli"}
+      ],
+      "sources": ["urkesh-field-guide", "urkesh-cdli"]
+    },
+    {
+      "id": "historical-tell-arbid", "ar": "تل عربيد الأثري", "en": "Tell Arbid",
+      "aliases": ["تل عربيد", "تل أربيد", "Tell Arbid"],
+      "type": "historical", "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "lat": 36.87278, "lon": 41.02167, "approximateCoordinates": true,
+      "summary": "تجمّع أثري في حوض الخابور الأعلى تشغل تلوله نحو أربعين هكتارًا بحسب تقرير البعثة. كشفت حفريات البعثة السورية البولندية عن أحياء تعود إلى مرحلة فخار نينوى الخامسة في أوائل الألف الثالث قبل الميلاد، وعن بقايا عمران أحدث.",
+      "historyStatus": ["ruined-settlement"],
+      "relatedPlaces": [{"id": "historical-tell-arbid-abyad", "label": "تل عربيد الأبيض إلى الشرق"}],
+      "events": [{"label": "تقرير الحفريات وإحداثيات الموقع الأثري", "source": "tell-arbid-survey"}],
+      "sources": ["tell-arbid-survey"]
+    },
+    {
+      "id": "historical-tell-arbid-abyad", "ar": "تل عربيد الأبيض الأثري", "en": "Tell Arbid Abyad",
+      "aliases": ["تل عربيد الأبيض", "تل أربيد الأبيض"],
+      "type": "historical", "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "lat": 36.87253, "lon": 41.03210, "approximateCoordinates": true,
+      "summary": "موضع استيطان من أواخر العصر الحجري الحديث إلى الشرق من تل عربيد. وجد فريق التنقيب التشيكي فيه بقايا مبانٍ وفخارًا وأدوات حجرية وقطعًا تحمل آثار أختام.",
+      "historyStatus": ["ruined-settlement"],
+      "relatedPlaces": [{"id": "historical-tell-arbid", "label": "تل عربيد إلى الغرب"}],
+      "events": [
+        {"label": "نتائج البحث الأولي في بقايا الاستيطان", "source": "tell-arbid-abyad-report"},
+        {"label": "إحداثيات موضع تل عربيد الأبيض", "source": "tell-arbid-abyad-location"}
+      ],
+      "sources": ["tell-arbid-abyad-report", "tell-arbid-abyad-location"]
+    },
+    {
+      "id": "historical-chagar-bazar", "ar": "تل شاغر بازار الأثري", "en": "Chagar Bazar",
+      "aliases": ["شاغر بازار", "شاغربازار", "أشناكم", "Ašnakkum"],
+      "type": "historical", "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-amuda",
+      "lat": 36.875, "lon": 40.898, "approximateCoordinates": true,
+      "summary": "تل أثري في حوض الخابور الأعلى. كشفت الحفريات فيه عن تسلسل لفخار حلف وتجمّع من العصر البرونزي المبكر. تربط دراسة الرُّقم المسمارية بين الموقع ومدينة أشناكم القديمة.",
+      "historyStatus": ["ruined-settlement"],
+      "events": [
+        {"label": "تسلسل فخار حلف وحملات التنقيب في التل", "source": "chagar-bazar-fieldwork"},
+        {"label": "سجل نصوص أشناكم وموضع شاغر بازار", "source": "chagar-bazar-cdli"}
+      ],
+      "sources": ["chagar-bazar-fieldwork", "chagar-bazar-cdli"]
+    },
+    {
+      "id": "historical-tell-mohammed-diyab", "ar": "تل محمد دياب الأثري", "en": "Tell Mohammed Diyab",
+      "aliases": ["تل محمد دياب", "Tall Muhammad Diyab"],
+      "type": "historical", "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-qamishli", "n": "sy-al-hasakah-al-qamishli-qahtaniyyeh",
+      "lat": 36.92447, "lon": 41.56430, "approximateCoordinates": true,
+      "summary": "موضع استيطان قديم جنوب شرقي تل ليلان. كشفت البعثة الفرنسية السورية عن عمران من أواخر مرحلة فخار نينوى الخامسة شُيّد فوق مصاطب ترابية. وعثرت أيضًا على مبانٍ من مراحل لاحقة تعود إلى الألف الثاني قبل الميلاد.",
+      "historyStatus": ["ruined-settlement"],
+      "relatedPlaces": [{"id": "historic-geonames-8449936", "label": "تل ليلان إلى الشمال الغربي"}],
+      "events": [
+        {"label": "نتائج بعثة تل محمد دياب الأثرية في طبقات الاستيطان", "source": "tell-mohammed-diyab"},
+        {"label": "وصف موضع التل وإحداثياته جنوب شرقي ليلان", "source": "tell-mohammed-diyab-location"}
+      ],
+      "sources": ["tell-mohammed-diyab", "tell-mohammed-diyab-location"]
+    },
     {
       "id": "historical-hamoukar-tell-hamoukar",
       "ar": "تل حموكار الأثري",
