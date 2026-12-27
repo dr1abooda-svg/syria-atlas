@@ -44,7 +44,8 @@ function normalize(input) {
 }
 
 function hierarchy(record) {
-  return [record.g, record.d, record.n].map(id => name(byId.get(id))).filter(Boolean);
+  const administrativeNames = [record.g, record.d, record.n].map(id => name(byId.get(id)));
+  return [...administrativeNames, record.urbanArea].filter(Boolean);
 }
 
 function hasPoint(record) {
@@ -78,6 +79,11 @@ function adminOptions() {
   refreshOptions('district', units.filter(row => row.type === 'district' && row.g === governorate));
   const district = get('district').value;
   refreshOptions('subdistrict', units.filter(row => row.type === 'subdistrict' && row.d === district));
+  const subdistrict = get('subdistrict').value;
+  const areas = new Set(places.filter(row => row.g === governorate && row.urbanArea &&
+    (!district || row.d === district) && (!subdistrict || row.n === subdistrict)).map(row => row.urbanArea));
+  refreshOptions('urban-area', [...areas].sort(sortArabic.compare).map(area => ({id: area, ar: area})));
+  get('urban-area-field').hidden = !areas.size;
 }
 
 function searchable(record) {
@@ -88,6 +94,7 @@ function applySearch() {
   const g = get('governorate').value;
   const d = get('district').value;
   const n = get('subdistrict').value;
+  const urbanArea = get('urban-area').value;
   const category = get('category').value;
   const historyStatus = category.startsWith('history:') ? category.slice('history:'.length) : '';
   const query = normalize(get('query').value);
@@ -96,7 +103,7 @@ function applySearch() {
   state.query = query;
   state.matches = records.filter(row => {
     if ((g && (row.g || row.id) !== g) || (d && (row.d || row.id) !== d) ||
-        (n && (row.n || row.id) !== n) ||
+        (n && (row.n || row.id) !== n) || (urbanArea && row.urbanArea !== urbanArea) ||
         (category && (historyStatus ? !row.historyStatus?.includes(historyStatus) : row.type !== category))) return false;
     if (!query) return true;
     const parts = row.search;
@@ -200,6 +207,7 @@ function openDetails(row) {
   const description = [
     ['المحافظة', name(byId.get(row.g))], ['المنطقة', name(byId.get(row.d))],
     ['الناحية', name(byId.get(row.n))],
+    ['نطاق الحي', row.urbanArea],
     [row.approximateCoordinates ? 'الإحداثيات التقريبية' : 'الإحداثيات',
       hasPoint(row) ? `${row.lat.toFixed(coordinateDigits)} شمالًا، ${row.lon.toFixed(coordinateDigits)} شرقًا` : 'قيد التوثيق'],
     [censusOnly ? 'السكان في تعداد ٢٠٠٤' : 'عدد السكان', censusOnly ? number.format(population.value) : datedPopulation],
@@ -390,6 +398,7 @@ function renderMapNames() {
   const bounds = map.getBounds();
   const candidates = [];
   const selected = state.selected;
+  const urbanArea = get('urban-area').value;
 
   function addCandidate(text, position, style, priority, population = 0) {
     if (text && bounds.contains(position)) candidates.push({text, position, style, priority, population});
@@ -405,7 +414,8 @@ function renderMapNames() {
     }
   }
   for (const row of visiblePlaces) {
-    if (row === selected || (zoom < (placeNameZoom[row.type] ?? 11) && !state.query)) continue;
+    const minZoom = urbanArea && row.type === 'neighbourhood' ? 10 : placeNameZoom[row.type] ?? 11;
+    if (row === selected || (zoom < minZoom && !state.query)) continue;
     const priority = (placeNamePriority[row.type] ?? 35) + (state.query ? 45 : 0);
     const style = row.type === 'city' || row.type === 'town' ? 'city' : row.type === 'historical' ? 'historic' : 'place';
     addCandidate(name(row), [row.lat, row.lon], style, priority, row.population?.value);
@@ -935,6 +945,7 @@ async function start() {
       row.path = hierarchy(row).map(normalize);
     }
     refreshOptions('governorate', units.filter(row => row.type === 'governorate'));
+    adminOptions();
     const search = get('search');
     search.addEventListener('submit', event => {
       event.preventDefault();
@@ -942,14 +953,25 @@ async function start() {
       get('directory').scrollIntoView({block:'start'});
     });
     get('query').addEventListener('search', () => { if (!get('query').value) applySearch(); });
-    for (const id of ['governorate', 'district', 'subdistrict', 'category']) {
+    for (const id of ['governorate', 'district', 'subdistrict', 'urban-area', 'category']) {
       get(id).addEventListener('change', () => {
         adminOptions();
         const category = get('category').value;
         if (id === 'category' && (category === 'historical' || category.startsWith('history:')) && controls.has('historical')) {
           controls.get('historical').checked = true;
         }
+        const urbanArea = get('urban-area').value;
+        if (urbanArea && state.selected && state.selected.urbanArea !== urbanArea) {
+          state.selected = null;
+          selectedPin?.remove();
+          get('map-selection').hidden = true;
+        }
         applySearch();
+        if (urbanArea && map) {
+          const coordinates = state.matches.filter(hasPoint).map(row => [row.lat, row.lon]);
+          if (coordinates.length) map.fitBounds(coordinates, {padding:[32,32], maxZoom:14, animate:false});
+          return;
+        }
         const unit = byId.get(get('subdistrict').value || get('district').value || get('governorate').value);
         if (unit && map && hasPoint(unit)) {
           map.setView([unit.lat, unit.lon], unit.type === 'subdistrict' ? 10 : 8, {animate:false});

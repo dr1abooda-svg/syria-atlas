@@ -156,6 +156,44 @@ LINKS = {
     "halluz-sana": ["سانا، زيارة أهالي حللوز لقريتهم بعد النزوح", "https://sana.sy/locals/2402590/"],
     "unesco": ["اليونسكو، قائمة التراث العالمي في سوريا", "https://whc.unesco.org/en/statesparties/sy"],
     "unesco-damascus": ["اليونسكو، مدينة دمشق القديمة", "https://whc.unesco.org/en/list/20/"],
+    "damascus-unesco-survey": ["اليونسكو وإيكوموس، تقرير بعثة دمشق القديمة والأحياء خارج السور، ٢٠٠٨", "https://whc.unesco.org/document/100687#page=9"],
+    "damascus-unesco-report": ["اليونسكو، تقرير الحفاظ على دمشق القديمة، مشروع ترميم السور وأعمال حي الجورة", "https://whc.unesco.org/document/191557#page=43"],
+    "damascus-urban-growth": ["المعهد الفرنسي للشرق الأدنى، دراسة التوسع العمراني لدمشق", "https://www.ifporient.org/sites/default/files/Damas_la_tentaculaire_version_PDF.pdf#page=2"],
+    "damascus-faubourgs": ["المعهد الفرنسي للشرق الأدنى، أطلس أحياء دمشق التاريخية خارج السور", "https://www.ifporient.org/978-2-35159-164-2/"],
+    "damascus-urban-map": ["أوتشا، خريطة مدينة دمشق المرجعية للأحياء، ٢٠١٧", "https://humanitarianatlas.org/syria/atlasmaps/ocharosyr-atlas2017-damascus-city-satellite.pdf"],
+    "damascus-historical-dict-1": ["قتيبة الشهابي، معجم دمشق التاريخي، الجزء الأول", "https://lib.rafed.net/view.php?b_id=2777&type=c_fbook"],
+    "damascus-historical-dict-2": ["قتيبة الشهابي، معجم دمشق التاريخي، الجزء الثاني", "https://lib.rafed.net/view.php?b_id=2778&type=c_fbook"],
+    "damascus-sidi-amoud-un": ["أنس سوفان، دراسة آثار قصف حي سيدي عامود سنة ١٩٢٥، وثائق اليونسكو", "https://whc.unesco.org/document/139964#page=10"],
+    "damascus-sidi-amoud-icomos": ["إيكوموس، تاريخ حي سيدي عامود وإعادة عمرانه باسم الحريقة", "https://civvih.icomos.org/wp-content/uploads/2022/06/CIVVIH-Newsletter-No-21.pdf#page=22"],
+    "damascus-umayyad-mosque": ["موسوعة الآثار في سورية، الجامع الأموي بدمشق", "https://www.arab-ency.com.sy/archeology/details/166106"],
+    "damascus-citadel": ["موسوعة الآثار في سورية، قلعة دمشق", "https://www.arab-ency.com.sy/archeology/details/167065"],
+    "damascus-khan-asad": ["موسوعة الآثار في سورية، خان أسعد باشا", "https://arab-ency.com.sy/archeology/details/166638"],
+    "damascus-azm-palace": ["الموسوعة العربية، قصر العظم", "https://arab-ency.com.sy/details/161955"],
+    "damascus-hejaz-station": ["موسوعة الآثار في سورية، مبنى محطة الحجاز", "https://arab-ency.com.sy/archeology/details/166798"],
+    "damascus-takiyya": ["الموسوعة العربية، التكية السليمانية", "https://www.arab-ency.com.sy/details/10492"],
+    "damascus-bimaristan": ["موسوعة الآثار في سورية، البيمارستانات", "https://www.arab-ency.com.sy/archeology/details/166421"],
+    "damascus-aqqad-house": ["مؤسسة ديفيد، التوثيق المعماري وترميم بيت العقاد", "https://legacy.davidmus.dk/en/exhibitions/previous/bayt_al-aqqad_-_et_hus_i_damaskus/exhibition/rebuilding-and-renovation"],
+    "damascus-straight-street": ["دليل معالم دمشق القديمة، الشارع المستقيم", "https://www.lovedamascus.com/en/what-to-see/tourist-attractions/shaghour-jowani/004ta015/straight-street"],
+    "damascus-bab-sharqi": ["دليل معالم دمشق القديمة، الباب الشرقي", "https://www.lovedamascus.com/en/what-to-see/tourist-attractions/bab-touma/001ta002/bab-sharqi"],
+    "damascus-bab-sharqi-position": ["المعهد الألماني للآثار، موقع الباب الشرقي", "https://gazetteer.dainst.org/place/2321577"],
+    "damascus-bab-kisan": ["دليل معالم دمشق القديمة، باب كيسان وكنيسة القديس بولس", "https://www.lovedamascus.com/ar/what-to-see/tourist-attractions/bab-touma/001ta010/bab-kissan-and-saint-paul-chapel"],
+    "damascus-saladin-tomb": ["دليل معالم دمشق القديمة، ضريح صلاح الدين", "https://lovedamascus.com/ar/what-to-see/tourist-attractions/al-hamidiya/007ta025/salah-eddines-mausoleum"],
+    "damascus-tayruzi-mosque": ["موسوعة الآثار في سورية، جامع التوريزي", "https://www.arab-ency.com.sy/archeology/details/166547"],
+    "damascus-maktab-anbar": ["موسوعة الآثار في سورية، الزخارف العثمانية في مكتب عنبر", "https://arab-ency.com.sy/archeology/details/170535/2026"],
+    "damascus-maktab-anbar-history": ["فينيكس، قصر يوسف أفندي عنبر في محلة الخراب", "https://www.feneks.net/society/heritage/79974-2025-07-12-09-19-21"],
+    "damascus-jobar-synagogue-position": ["ويكي بيانات، الموضع المرجعي لكنيس جوبر", "https://www.wikidata.org/wiki/Q6206772"],
+    "damascus-sidi-amoud-position": ["المعهد الألماني للآثار، حي الحريقة ومحلة سيدي عامود السابقة", "https://gazetteer.dainst.org/place/2349931"],
+    "damascus-straight-street-position": ["المعهد الألماني للآثار، نقطة مرجعية للشارع المستقيم", "https://gazetteer.dainst.org/place/2331806"],
+    "damascus-yarmouk-unrwa": ["الأونروا، نبذة عن مخيم اليرموك ومراحل النزوح والعودة", "https://www.unrwa.org/where-we-work/our-locations/syria/yarmouk-camp"],
+    "damascus-yarmouk-2015": ["الأونروا، توثيق نزوح اللاجئين والمدنيين من اليرموك في ٢٠١٥", "https://www.unrwa.org/crisis-in-yarmouk"],
+    "damascus-jobar-damage": ["مبادرة REACH وبرنامج UNOSAT، أطلس الأضرار في المدن السورية، جوبر", "https://www.humanitarianlibrary.org/sites/default/files/2020/10/reach_thematic_assessment_syrian_cities_damage_atlas_march_2019_reduced_file_size_1.pdf#page=13"],
+    "damascus-jobar-displacement": ["منظمة اليوم التالي، دراسة النزوح والعمران في حي جوبر", "https://tda-sy.org/wp-content/uploads/A-Familiar-Yet-A-New-Step-by-the-Syrian-Regime-Towards-Seizing-the-Properties-of-the-Displaced.pdf#page=3"],
+    "damascus-jobar-synagogue": ["أسوشيتد برس، تقرير عن كنيس جوبر التاريخي وأضرار الحرب", "https://apnews.com/article/5ce2e3900c62792072836274b3aaf75e"],
+    "damascus-demolitions-hrw": ["هيومن رايتس ووتش، توثيق هدم منازل في أحياء دمشق، ٢٠١٢–٢٠١٣", "https://www.hrw.org/report/2014/01/30/razed-ground/syrias-unlawful-neighborhood-demolitions-2012-2013"],
+    "damascus-access-hrw": ["هيومن رايتس ووتش، توثيق النزوح والهدم والعوائق أمام العودة، ٢٠١٨", "https://www.hrw.org/news/2018/10/16/syria-residents-blocked-returning"],
+    "damascus-housing-history": ["سيريا ريبورت، تاريخ نشوء مناطق السكن غير المنظّم في دمشق", "https://hlp.syria-report.com/hlp/explained-informal-housing-areas-in-damascus/"],
+    "damascus-basateen-urban-plan": ["سيريا ريبورت، التحول العمراني في المزة وكفر سوسة بموجب المرسوم ٦٦", "https://hlp.syria-report.com/hlp/thirteen-years-since-decree-no-66-damascus-residents-still-feel-the-ripple-effects/"],
+    "damascus-sarouja-fire": ["الجزيرة، توثيق أضرار حريق ساروجا، تموز ٢٠٢٣", "https://www.aljazeera.net/culture/2023/7/18/%D8%AD%D8%B1%D9%8A%D9%82-%D9%8A%D8%AF%D9%85%D9%91%D8%B1-%D9%85%D9%86%D8%B2%D9%84%D8%A7%D9%8B-%D8%AA%D8%B1%D8%A7%D8%AB%D9%8A%D8%A7%D9%8B-%D9%88%D8%B3%D8%B7-%D8%AF%D9%85%D8%B4%D9%82"],
     "unesco-aleppo": ["اليونسكو، مدينة حلب القديمة", "https://whc.unesco.org/en/list/21/"],
     "unesco-palmyra": ["اليونسكو، موقع تدمر", "https://whc.unesco.org/en/list/23/"],
     "unesco-mari-dura": ["اليونسكو، ماري ودورا أوروبوس في القائمة التمهيدية", "https://whc.unesco.org/en/tentativelists/5702/"],
@@ -894,6 +932,27 @@ def audit_ocha_codes(localities, locations, neighbourhoods):
     return audit
 
 
+def add_urban_areas(localities, neighbourhoods):
+    source = "hdx-syr-populated-places"
+    by_code = {row["code"]: row for row in localities if row.get("code")}
+    for entry in neighbourhoods:
+        if entry["admin1Pcode"] != "SY01":
+            continue
+        row = by_code[entry["Neighbourhood_Pcode"]]
+        if row["type"] != "neighbourhood" or row["g"] != "sy-damascus":
+            raise ValueError(f"Unexpected Damascus neighbourhood: {row['id']}")
+        if entry["admin4Pcode"] == "C1002":
+            row["urbanArea"] = "اليرموك"
+        elif entry["areaPcode"] and entry["areaName_ar"]:
+            row["urbanArea"] = entry["areaName_ar"]
+        else:
+            continue
+        row["sources"] = list(dict.fromkeys([*row.get("sources", []), source]))
+    yarmouk = by_code["C1002"]
+    yarmouk["urbanArea"] = "اليرموك"
+    yarmouk["sources"] = list(dict.fromkeys([*yarmouk.get("sources", []), source]))
+
+
 def add_census_counts(units, rows, locations, neighbourhoods, reviewed, supplemental, verified_map_links):
     census_path = INPUT / "population-statistics-census-2004.htm"
     matched, audit, unresolved = matching_counts(census_path, locations, neighbourhoods, units, rows, reviewed,
@@ -1244,6 +1303,7 @@ def main():
     historic_counts = Counter(row["g"] for row in localities if row["type"] == "historical")
     missing_names = Counter(row["g"] for row in localities if not row.get("ar"))
     locations, neighbourhoods = ocha_rows(INPUT / "ocha-settlements.xlsx")
+    add_urban_areas(localities, neighbourhoods)
     ocha = audit_ocha_codes(localities, locations, neighbourhoods)
     supplemental_census = {ref.lower(): entry["censusName"] for ref, entry in mapped_review.get("distinct", {}).items()
                            if entry.get("censusName")}
@@ -1302,6 +1362,7 @@ def main():
             "تستند الطبقة التاريخية الأولية إلى تصنيفات GeoNames وإلى حالات ذات مراجع مستقلة. التصنيف الجغرافي لا يثبت سبب الإخلاء أو تاريخ الحدث أو حالة السكن الراهنة.",
             "تضم طبقة المعالم مواقع من اليونسكو وPleiades وiDAI.gazetteer. تشير النقاط إلى المواقع المرجعية للمعالم، وتُفصل هذه الطبقة عن إحصاء القرى والتجمعات.",
             "أرقام تعداد ٢٠٠٤ تاريخية. طوبقت أسماء التجمعات ضمن نواحيها والأحياء ضمن مدنها. تظهر أرقام السنوات الأخرى بتاريخها ومصدرها.",
+            "تعرض تصفية أحياء دمشق النطاقات المحلية في جدول تجمعات أوتشا المؤرّخ. جُمعت الأحياء الثلاثة التابعة لتجمع اليرموك تحت اسمه، وتبقى بيانات النواحي والمناطق الإدارية متاحة في عوامل التصفية الأخرى.",
         ],
     })
     update_vendor()
