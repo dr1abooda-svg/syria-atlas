@@ -1,5 +1,7 @@
 {
   "references": {
+    "sy-osm-node-4511262959": ["Gobelê.html", "Gobelê"],
+    "sy-osm-node-4497655107": ["Baziya.html", "Baziya"],
     "C1351": ["Bablîtê.html", "Bablîtê"],
     "C1352": ["Îska.html", "Îska"],
     "C1353": ["Bênê.html", "Bênê"],
@@ -268,6 +270,8 @@
     "sy-osm-node-571214242": ["Cidêdê.html", "Cidêdê"]
   },
   "settlements": [
+    {"id": "sy-osm-node-4511262959", "ar": "كوبله", "type": "hamlet", "n": "sy-aleppo-afrin-afrin", "lat": 36.4777023, "lon": 36.9313619, "map": "node/4511262959", "aliases": ["كوبالة", "جوباللي"]},
+    {"id": "sy-osm-node-4497655107", "ar": "البازية", "type": "hamlet", "n": "sy-aleppo-afrin-jandairis", "lat": 36.4613468, "lon": 36.6340795, "map": "node/4497655107", "aliases": ["بازيانلي", "بازيا", "Baziyê"]},
     {"id": "sy-osm-node-4511262924", "ar": "استارو", "type": "village", "n": "sy-aleppo-afrin-afrin", "lat": 36.553062, "lon": 36.852399, "map": "node/4511262924", "aliases": ["المستورة", "ستێر"]},
     {"id": "sy-osm-node-571214242", "ar": "جديدة - عفرين", "type": "hamlet", "n": "sy-aleppo-afrin-afrin", "lat": 36.489032, "lon": 36.857167, "map": "node/571214242"},
     {"id": "sy-osm-node-4484324390", "ar": "بركشة", "type": "village", "n": "sy-aleppo-afrin-bulbul", "lat": 36.723787, "lon": 36.801195, "map": "node/4484324390"},
