@@ -11,7 +11,7 @@ import unicodedata
 from urllib.parse import quote
 import zipfile
 
-from match_census import CENSUS_SOURCE, matching_counts, ocha_rows
+from match_census import CENSUS_SOURCE, matching_counts, ocha_rows, read_census
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / ".inputs"
@@ -773,14 +773,16 @@ def audit_ocha_codes(localities, locations, neighbourhoods):
 
 
 def add_census_counts(units, rows, locations, neighbourhoods, reviewed, supplemental):
-    matched, audit, _ = matching_counts(INPUT / "population-statistics-census-2004.htm",
-                                        locations, neighbourhoods, units, rows, reviewed,
+    census_path = INPUT / "population-statistics-census-2004.htm"
+    matched, audit, _ = matching_counts(census_path, locations, neighbourhoods, units, rows, reviewed,
                                         supplemental=supplemental)
+    links = {}
     replaced = 0
     for row in rows:
         place = matched.get(row.get("code") or row["id"])
         if place is None:
             continue
+        links[place] = row["id"]
         previous = row.get("population")
         if not previous or previous["year"] == 2004:
             if previous and previous["value"] != place.population:
@@ -790,6 +792,22 @@ def add_census_counts(units, rows, locations, neighbourhoods, reviewed, suppleme
         else:
             row["census2004"] = place.population
     audit["updatedFigures"] = replaced
+    census_directory = []
+    for place in read_census(census_path):
+        entry = {
+            "name": place.name, "province": place.province, "district": place.district,
+            "subdistrict": place.subdistrict, "population": place.population,
+        }
+        if place.city:
+            entry["city"] = place.city
+        if place in links:
+            entry["place"] = links[place]
+        if place.source != CENSUS_SOURCE:
+            entry["source"] = place.source
+        census_directory.append(entry)
+    if sum("place" in entry for entry in census_directory) != len(matched):
+        raise ValueError("The census directory does not preserve all verified matches")
+    write("census-2004.json", census_directory)
     return audit
 
 

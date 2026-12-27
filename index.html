@@ -86,6 +86,27 @@
     </section>
     <section class="wrap sources" id="sources">
       <div class="section-title"><div><h2>المصادر والتغطية</h2><p>تاريخ كل إحصاء وطبقة جزء من قراءة الخريطة.</p></div></div>
+      <details id="census-browser">
+        <summary>البحث في تعداد السكان والمساكن لعام ٢٠٠٤</summary>
+        <p>تعرض الجداول أسماء التجمعات والأحياء وتقسيماتها الإدارية وقت التعداد. <a href="https://pop-stat.mashke.org/syria-census-2004.htm">مرجع جداول التعداد</a></p>
+        <div class="census-filters" id="census-filters" hidden>
+          <label>اسم المكان <input type="search" id="census-query" autocomplete="off"></label>
+          <label><span id="census-province-label">المحافظة</span><select id="census-province" aria-labelledby="census-province-label"></select></label>
+          <label><span id="census-district-label">المنطقة</span><select id="census-district" aria-labelledby="census-district-label"></select></label>
+          <label><span id="census-subdistrict-label">الناحية</span><select id="census-subdistrict" aria-labelledby="census-subdistrict-label"></select></label>
+          <label class="census-pending"><input type="checkbox" id="census-pending"> قيد المطابقة فقط</label>
+        </div>
+        <p id="census-status" role="status"></p>
+        <button id="census-retry" type="button" hidden>إعادة تحميل الجداول</button>
+        <div class="pagination" id="census-pager" hidden>
+          <button type="button" id="census-previous">السابق</button>
+          <button type="button" id="census-next">التالي</button>
+        </div>
+        <table class="coverage-table census-table" id="census-table" hidden>
+          <thead><tr><th scope="col">المكان عام ٢٠٠٤</th><th scope="col">عدد السكان</th><th scope="col">بطاقة الأطلس</th></tr></thead>
+          <tbody id="census-rows"></tbody>
+        </table>
+      </details>
       <div id="coverage"></div>
       <details><summary>المراجع وتراخيص البيانات</summary><ul id="source-list"></ul></details>
     </section>

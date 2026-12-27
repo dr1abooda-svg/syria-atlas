@@ -39,7 +39,7 @@
 
 يتطلب توليد الملفات Python مع shapely وpyshp وPillow وNumPy وopenpyxl. ضع ملفات إصدار OpenSyria `localities.json` و`governorates.json` و`districts.json` و`subdistricts.json` وملف Leaflet 1.9.4 باسم `leaflet.tgz` في `.inputs/`. أضف تنزيل جهات سورية باسم `jihat.zip`، وحزمتَي GeoNames `SY.zip` و`IL.zip` باسمَي `geonames.zip` و`geonames-il.zip`، وجدول [تجمعات أوتشا ٢٠٢٠](https://data.humdata.org/dataset/syrian-arab-republic-pop-places) باسم `ocha-settlements.xlsx`. يقارن برنامج التوليد الرموز المنشورة في جدول أوتشا مع نتائج الدليل ويعرض عدد المطابقات. لا يُضمَّن مجلد التنزيلات في المستودع.
 
-احفظ صفحة جداول تعداد ٢٠٠٤ بترميز UTF-8 باسم `population-statistics-census-2004.htm` في مجلد المدخلات نفسه.
+احفظ صفحة جداول تعداد ٢٠٠٤ بترميز UTF-8 باسم `population-statistics-census-2004.htm` في مجلد المدخلات نفسه. يولّد سكربت البيانات منها `data/census-2004.json` لعرض جميع صفوف التجمعات والأحياء في قسم «المصادر والتغطية»، مع تقسيم عام ٢٠٠٤ وروابط البطاقات حيث ثُبِتت المطابقة.
 
 ```text
 python scripts/review_osm.py

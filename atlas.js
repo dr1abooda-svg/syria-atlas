@@ -798,6 +798,119 @@ function renderCoverage() {
   get('source-list').replaceWith(sourceList(Object.keys(metadata.sources)));
 }
 
+function setupCensusBrowser() {
+  const browser = get('census-browser');
+  const filters = ['province', 'district', 'subdistrict'].map(key => ({key, field: get('census-' + key)}));
+  const query = get('census-query');
+  const pending = get('census-pending');
+  const status = get('census-status');
+  const retry = get('census-retry');
+  const table = get('census-table');
+  const previous = get('census-previous');
+  const next = get('census-next');
+  const limit = 20;
+  let records, loading = false, scoped = [], matches = [], page = 0;
+
+  function updateFilters() {
+    scoped = records;
+    for (const {key, field} of filters) {
+      const names = Array.from(new Set(scoped.map(row => row[key]))).sort(sortArabic.compare);
+      refreshOptions(field.id, names.map(label => ({id: label, ar: label})));
+      if (field.value) scoped = scoped.filter(row => row[key] === field.value);
+    }
+    applyFilters();
+  }
+
+  function renderRow(row) {
+    const item = element('tr');
+    const location = element('th');
+    location.scope = 'row';
+    location.append(element('strong', row.name),
+      element('span', row.path, 'place-path'));
+    const population = element('td', number.format(row.population));
+    if (row.source) {
+      const correction = element('a', number.format(row.population));
+      const [label, url] = metadata.sources[row.source];
+      correction.href = url;
+      correction.setAttribute('aria-label', number.format(row.population) + '، ' + label);
+      population.replaceChildren(correction);
+    }
+    const match = element('td');
+    if (row.target) {
+      const button = element('button', 'فتح البطاقة');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'فتح بطاقة ' + row.name);
+      button.addEventListener('click', () => openDetails(row.target));
+      match.append(button);
+    } else {
+      match.append(element('span', 'قيد المطابقة', 'census-pending-match'));
+    }
+    item.append(location, population, match);
+    return item;
+  }
+
+  function renderPage() {
+    const start = page * limit;
+    const end = Math.min(start + limit, matches.length);
+    status.textContent = matches.length
+      ? `عرض ${number.format(start + 1)} إلى ${number.format(end)} من ${number.format(matches.length)} سجلًا`
+      : 'لا توجد سجلات تطابق البحث.';
+    table.hidden = !matches.length;
+    get('census-pager').hidden = matches.length <= limit;
+    previous.disabled = !page;
+    next.disabled = end === matches.length;
+    get('census-rows').replaceChildren(...matches.slice(start, end).map(renderRow));
+  }
+
+  function applyFilters() {
+    const terms = normalize(query.value).split(' ').filter(Boolean);
+    matches = scoped.filter(row => (!pending.checked || !row.target)
+      && terms.every(term => row.search.includes(term)));
+    page = 0;
+    renderPage();
+  }
+
+  async function load() {
+    if (!browser.open || records || loading) return;
+    loading = true;
+    retry.hidden = true;
+    status.textContent = 'جارٍ تحميل جداول تعداد ٢٠٠٤…';
+    try {
+      const data = await json('data/census-2004.json');
+      records = data.map(row => {
+        const path = [row.province, row.district, row.subdistrict, row.city].filter(Boolean).join(' / ');
+        const target = byId.get(row.place);
+        const search = [normalize(row.name + ' ' + path), ...(target?.search || [])].join(' ');
+        return {...row, path, target, search};
+      });
+      get('census-filters').hidden = false;
+      updateFilters();
+    } catch (error) {
+      records = undefined;
+      get('census-filters').hidden = true;
+      status.textContent = 'تعذّر تحميل جداول التعداد.';
+      retry.hidden = false;
+      console.error(error);
+    } finally {
+      loading = false;
+    }
+  }
+
+  for (const [index, {field}] of filters.entries()) {
+    field.addEventListener('change', () => {
+      for (const child of filters.slice(index + 1)) child.field.value = '';
+      updateFilters();
+    });
+  }
+  query.addEventListener('input', applyFilters);
+  pending.addEventListener('change', applyFilters);
+  previous.addEventListener('click', () => { page--; renderPage(); });
+  next.addEventListener('click', () => { page++; renderPage(); });
+  retry.addEventListener('click', load);
+  browser.addEventListener('toggle', load);
+  load();
+}
+
 async function start() {
   try {
     const [directory, sources] = await Promise.all([json('data/directory.json'), json('data/metadata.json')]);
@@ -838,6 +951,7 @@ async function start() {
     }
     get('place-close').addEventListener('click', () => get('place-dialog').close());
     renderCoverage();
+    setupCensusBrowser();
     applySearch();
     search.querySelector('button[type="submit"]').disabled = false;
     search.setAttribute('aria-busy', 'false');
