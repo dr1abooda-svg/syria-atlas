@@ -336,7 +336,7 @@ const layers = [
   ['districts', 'المناطق', 'adm2', false, 'districts'],
   ['subdistricts', 'النواحي', 'adm3', false, 'subdistricts'],
   ['places', 'المدن والقرى', null, true],
-  ['historical', 'القرى التاريخية', null, false],
+  ['historical', 'المواضع التاريخية', null, false],
   ['terrain', 'التضاريس', null, true, 'terrain'],
   ['mountains', 'الجبال والقمم', 'mountains', false, 'physical'],
   ['rivers', 'الأنهار', 'rivers', false, 'physical'],

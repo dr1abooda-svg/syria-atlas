@@ -42,11 +42,28 @@
     "C8678": "تل عظام", "C8716": "بقجة"
   },
   "gazetteer1945": {
-    "C1154": 18, "C1236": 40, "C1572": 69, "C2130": 6, "C2161": 33, "C2217": 27,
-    "C2302": 104, "C2368": 89, "C2525": 92, "C2726": 27, "C2811": 18, "C3050": 97,
-    "C3155": 6, "C3264": 7, "C3376": 6, "C3569": 28, "C3701": 6, "C3705": 12,
-    "C3826": 81, "C3915": 87, "C4075": 88, "C4155": 41, "C5407": 18, "C6175": 94,
-    "C6191": 5, "C6271": 101, "C6423": 28, "C7201": 89
+    "C1072": 14, "C1090": 7, "C1154": 18, "C1165": 94, "C1236": 40, "C1248": 89,
+    "C1278": 24, "C1319": 63, "C1345": 94, "C1351": 12, "C1423": 80, "C1473": 12,
+    "C1572": 69, "C1577": 13, "C1603": 85, "C1640": 32, "C1704": 95, "C1800": 37,
+    "C1858": 24, "C1977": 106, "C2130": 6, "C2150": 44, "C2161": 33, "C2217": 27,
+    "C2297": 13, "C2299": 76, "C2300": 12, "C2302": 104, "C2314": 89, "C2368": 89,
+    "C2387": 44, "C2393": 60, "C2397": 37, "C2402": 13, "C2408": 60, "C2513": 94,
+    "C2525": 92, "C2542": 36, "C2632": 14, "C2665": 36, "C2683": 25, "C2726": 27,
+    "C2728": 32, "C2739": 106, "C2756": 66, "C2786": 5, "C2811": 18, "C2847": 5,
+    "C2873": 100, "C2878": 28, "C2969": 46, "C2979": 106, "C3050": 97, "C3052": 20,
+    "C3155": 6, "C3264": 7, "C3278": 5, "C3295": 23, "C3376": 6, "C3384": 61,
+    "C3413": 29, "C3457": 61, "C3494": 5, "C3526": 57, "C3537": 13, "C3569": 28,
+    "C3641": 15, "C3673": 12, "C3701": 6, "C3705": 12, "C3792": 84, "C3794": 91,
+    "C3826": 81, "C3915": 87, "C4015": 24, "C4061": 21, "C4070": 32, "C4075": 88,
+    "C4155": 41, "C4196": 67, "C4201": 17, "C4245": 5, "C4278": 31, "C4302": 17,
+    "C4315": 92, "C4530": 30, "C4555": 99, "C4688": 5, "C4820": 37, "C4844": 35,
+    "C4913": 13, "C4936": 60, "C5184": 14, "C5246": 24, "C5267": 105, "C5284": 30,
+    "C5327": 28, "C5374": 65, "C5391": 22, "C5395": 21, "C5407": 18, "C5439": 100,
+    "C5586": 30, "C5638": 24, "C5915": 44, "C6096": 44, "C6175": 94, "C6191": 5,
+    "C6215": 40, "C6217": 23, "C6220": 21, "C6226": 23, "C6237": 14, "C6263": 59,
+    "C6271": 101, "C6287": 69, "C6299": 57, "C6399": 65, "C6422": 40, "C6423": 28,
+    "C6672": 40, "C6732": 13, "C6790": 5, "C6795": 14, "C7191": 106, "C7201": 89,
+    "C7933": 82, "C8132": 85, "C8325": 59, "C8532": 14, "C8734": 21
   },
   "golanDocumentation": {
     "historical-fiq": {"page": 14, "population": 2819, "edition": "ar", "populationNote": "تقدير كتيّب المرصد، ويذكر الكتيّب تقديرًا آخر قدره ٢٬١٢٠ نسمة"},
@@ -182,6 +199,11 @@
     }
   ],
   "enrichment": {
+    "C6789": {
+      "aliases": ["أوركيش", "أوركش", "Urkesh"],
+      "summary": "يقع تل موزان في موضع أوركيش القديمة، أحد مراكز الحوريين في شمال الجزيرة السورية. كشفت بعثة التنقيب عن آثار قصر ومنشآت دينية تعود إلى الألف الثالث قبل الميلاد.",
+      "sources": ["urkesh-excavations"]
+    },
     "C1551": {"aliases": ["الجزرونية فوقاني", "كوكان فوقاني"], "summary": "الجزرونية الفوقانية، المعروفة أيضًا بكوكان فوقاني، قرية على السفح الجنوبي لجبل هواري في ناحية معبطلي. تقع كوكان تحتاني أسفل المرتفع.", "sources": ["afrin-archive", "tirej-kokane"]},
     "C8220": {"aliases": ["الظاهرة التحتانية", "الظاهرة الدنيا", "كوركان تحتاني"], "sources": ["afrin-archive"]},
     "C8116": {"summary": "تقع قاطورة في نطاق متنزه جبل سمعان الأول. يشير تقييم إيكوموس إلى شواهد من مرحلة سبقت الحكم الروماني، وإلى بقايا أبنية مرتبطة بالعبادات القديمة.", "sources": ["unesco-villages-eval-3"]},
@@ -382,6 +404,115 @@
     }
   },
   "historical": [
+    {
+      "id": "historical-dura-europos", "ar": "دورا أوروبوس", "en": "Dura-Europos", "aliases": ["دورا أوروبس", "الصالحية الأثرية"],
+      "type": "historical", "g": "sy-deir-ez-zor", "d": "sy-deir-ez-zor-mayadin", "n": "sy-deir-ez-zor-mayadin-ashara",
+      "lat": 34.747885, "lon": 40.729854,
+      "summary": "مدينة أثرية على الفرات قرب الصالحية. تعاقبت عليها عهود هلنستية وفرثية ورومانية. كشفت حفرياتها عن كنيس ذي رسوم جدارية ومبنى استخدمه المسيحيون الأوائل للعبادة ومعابد أخرى.",
+      "sources": ["dura-yale", "unesco-mari-dura", "pleiades"]
+    },
+    {
+      "id": "historical-mari", "ar": "ماري (تل الحريري)", "en": "Mari (Tell Hariri)", "aliases": ["تل حريري", "تل الحريري"],
+      "type": "historical", "g": "sy-deir-ez-zor", "d": "sy-deir-ez-zor-abu-kamal", "n": "sy-deir-ez-zor-abu-kamal-abu-kamal",
+      "lat": 34.550322, "lon": 40.888634,
+      "summary": "عاصمة مملكة قديمة على الفرات. ترك قصر زمري ليم رسومًا جدارية وأرشيفًا من الألواح المسمارية يضيء شؤون الحكم والحياة اليومية في الألف الثاني قبل الميلاد.",
+      "landmarks": ["القصر الملكي"],
+      "sources": ["unesco-mari-dura", "pleiades"]
+    },
+    {
+      "id": "historical-tell-buqras", "ar": "تل بقرص", "en": "Tell Buqras", "aliases": ["بقرص الأثرية"],
+      "type": "historical", "g": "sy-deir-ez-zor", "d": "sy-deir-ez-zor-mayadin", "n": "sy-deir-ez-zor-mayadin-al-mayadin",
+      "lat": 35.085412, "lon": 40.396943,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "أطلال قرية من العصر الحجري الحديث في وادي الفرات. تكشف طبقات التل عن مراحل سكن سبقت صناعة الفخار وأخرى مع بداياتها. وتوزعت منازل المرحلة الأخيرة على جانبي شوارع.",
+      "sources": ["buqras-encyclopedia", "pleiades"]
+    },
+    {
+      "id": "historical-halabiya", "ar": "حلبية الأثرية (زنوبيا)", "en": "Halabiya (Zenobia)", "aliases": ["قلعة حلبية", "زنوبيا"],
+      "type": "historical", "g": "sy-deir-ez-zor", "d": "sy-deir-ez-zor-deir-ez-zor", "n": "sy-deir-ez-zor-deir-ez-zor-tabni",
+      "lat": 35.689304, "lon": 39.821577,
+      "summary": "أطلال مدينة مسوّرة على الضفة اليمنى للفرات مقابل زلبية. توثّق دراسة الموقع سور المدينة وقلعتها، إلى جانب بقايا كنائس وحمّامات ومدافن من مراحلها القديمة.",
+      "sources": ["halabiya-encyclopedia", "pleiades"]
+    },
+    {
+      "id": "historical-zalabiya", "ar": "زلبية الأثرية", "en": "Zalabiyeh", "aliases": ["قلعة زلبية", "زلبية"],
+      "type": "historical", "g": "sy-deir-ez-zor", "d": "sy-deir-ez-zor-deir-ez-zor", "n": "sy-deir-ez-zor-deir-ez-zor-kisreh",
+      "lat": 35.6685, "lon": 39.8425,
+      "summary": "موقع قلعة قديمة على الضفة اليسرى للفرات، قبالة مدينة حلبية. توثّق حفريات عام ٢٠١٠ آثار إشغال من العهد البيزنطي إلى بدايات العهد الإسلامي.",
+      "sources": ["zalabiya-excavations", "halabiya-encyclopedia"]
+    },
+    {
+      "id": "historical-amrit", "ar": "عمريت", "en": "Amrit (Marathos)", "aliases": ["ماراتوس", "ماراتُس"],
+      "type": "historical", "g": "sy-tartus", "d": "sy-tartus-tartus", "n": "sy-tartus-tartus-tartous",
+      "lat": 34.838775, "lon": 35.906994,
+      "summary": "موضع مدينة فينيقية على الساحل جنوب طرطوس. تشمل آثارها معبدًا تتوسطه مقصورة حجرية، ومدافن برجية، وملعبًا منحوتًا في الصخر.",
+      "sources": ["amrit-encyclopedia", "pleiades"]
+    },
+    {
+      "id": "historical-tell-kazel", "ar": "تل كزل", "en": "Tell Kazel", "aliases": ["تل كَزَل"],
+      "type": "historical", "g": "sy-tartus", "d": "sy-tartus-tartus", "n": "sy-tartus-tartus-safsafa",
+      "lat": 34.708483, "lon": 35.986221,
+      "summary": "موضع استيطان قديم قرب الساحل الجنوبي السوري. أظهرت حفريات الجامعة الأمريكية في بيروت طبقات سكن من العصر البرونزي حتى العصور الوسطى. يرجّح فريق البحث مطابقته مع مدينة صُمُر القديمة.",
+      "sources": ["kazel-aub", "pleiades"]
+    },
+    {
+      "id": "historical-apamea", "ar": "أفاميا الأثرية", "en": "Apamea", "aliases": ["أفامية", "أفاميا"],
+      "type": "historical", "g": "sy-hama", "d": "sy-hama-al-suqaylabiyah", "n": "sy-hama-al-suqaylabiyah-madiq-castle",
+      "lat": 35.421377, "lon": 36.402413,
+      "summary": "مدينة أثرية تشرف على سهل الغاب قرب قلعة المضيق. كانت مركزًا إداريًا في العهد السلوقي، ويشهد شارعها المعمّد على عمران المدينة في العهد الروماني.",
+      "sources": ["apamea-encyclopedia", "pleiades"]
+    },
+    {
+      "id": "historical-tell-qarqur", "ar": "تل قرقور الأثري", "en": "Tell Qarqur", "aliases": ["تل قرقور"],
+      "type": "historical", "g": "sy-hama", "d": "sy-hama-al-suqaylabiyah", "n": "sy-hama-al-suqaylabiyah-ziyara",
+      "lat": 35.742052, "lon": 36.3308,
+      "summary": "تل أثري قرب قرية قرقور في سهل الغاب. تكشف حفرياته عن سجل سكن طويل من العصر الحجري الحديث إلى العهد المملوكي. يرجّح باحثون أنه موضع مدينة قرقر المذكورة في نصوص العصر الحديدي.",
+      "sources": ["qarqur-harvard", "pleiades"]
+    },
+    {
+      "id": "historical-palmyra", "ar": "تدمر الأثرية", "en": "Ancient Palmyra", "aliases": ["مدينة تدمر القديمة", "بالميرا"],
+      "type": "historical", "g": "sy-homs", "d": "sy-homs-tadmur", "n": "sy-homs-tadmur-tadmor",
+      "lat": 34.554167, "lon": 38.266667,
+      "summary": "مدينة قديمة عند واحة في البادية السورية. ازدهرت بتجارة القوافل وامتزجت في عمارتها تقاليد محلية ويونانية ورومانية وفارسية. أُدرج الموقع على قائمة التراث العالمي عام ١٩٨٠.",
+      "landmarks": ["الشارع المعمّد", "المدافن البرجية"],
+      "sources": ["unesco-palmyra"]
+    },
+    {
+      "id": "historical-qatna", "ar": "قطنة الأثرية (تل المشرفة)", "en": "Qatna (Tell Mishrifeh)", "aliases": ["قطنا الأثرية", "تل المشرفة"],
+      "type": "historical", "g": "sy-homs", "d": "sy-homs-homs", "n": "sy-homs-homs-ein-elniser",
+      "lat": 34.834671, "lon": 36.866305,
+      "summary": "مدينة من العصر البرونزي قرب بلدة المشرفة في ريف حمص. كان قصرها الملكي مركز الحكم في الألف الثاني قبل الميلاد، وتوزعت حوله أبنية عامة للإدارة والاقتصاد.",
+      "sources": ["qatna-encyclopedia", "pleiades"]
+    },
+    {
+      "id": "historical-tell-aswad", "ar": "تل أسود الأثري", "en": "Tell Aswad", "aliases": ["تل أسود"],
+      "type": "historical", "g": "sy-rif-dimashq", "d": "sy-rif-dimashq-douma", "n": "sy-rif-dimashq-douma-haran-al-awameed",
+      "lat": 33.403889, "lon": 36.55,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "أطلال قرية زراعية من العصر الحجري الحديث قرب جديدة الخاص، شرقي دمشق. عُثر فيها على بقايا مبانٍ من اللبن وأدوات حجرية وعظمية، وعلى شواهد للزراعة وتربية الحيوانات.",
+      "sources": ["aswad-harvard", "ramad-maaarefa"]
+    },
+    {
+      "id": "historical-tell-ramad", "ar": "تل الرماد الأثري", "en": "Tell Ramad", "aliases": ["تل الرماد", "تل رماد"],
+      "type": "historical", "g": "sy-rif-dimashq",
+      "historyStatus": ["ruined-settlement"],
+      "summary": "موضع قرية من العصر الحجري الحديث قرب قطنا في ريف دمشق. تحفظ مقتنيات المتحف الوطني في دمشق جمجمتين عُثر عليهما في التل.",
+      "sources": ["ramad-maaarefa", "ramad-damascus-museum"]
+    },
+    {
+      "id": "historical-tell-brak", "ar": "تل براك الأثري (نَغَر)", "en": "Tell Brak (Nagar)", "aliases": ["ناغار", "نَغَر"],
+      "type": "historical", "g": "sy-al-hasakah", "d": "sy-al-hasakah-al-hasakah", "n": "sy-al-hasakah-al-hasakah-be-r-al-hulo-al-wardeyyeh",
+      "lat": 36.667158, "lon": 41.058545,
+      "summary": "موضع مدينة قديمة في الجزيرة السورية بلغ حجمها العمراني الكبير في الألف الرابع قبل الميلاد. من آثارها معبد العيون ومبنى تخزين محصّن من عهد الملك الأكدي نارام سين.",
+      "sources": ["brak-cambridge", "pleiades"]
+    },
+    {
+      "id": "historical-khirbet-ambashi", "ar": "خربة الأمباشي", "en": "Khirbet al-Ambashi", "aliases": ["خربة الأنباشي", "الأمباشي"],
+      "type": "historical", "g": "sy-as-suwayda", "d": "sy-as-suwayda-shahba", "n": "sy-as-suwayda-shahba-little-sura",
+      "summary": "موضع تجمعات سكنية قديمة في البادية البازلتية. كشفت الحفريات عن بقايا بيوت ومنشآت مائية ومدافن، وأثبتت سكن الموقع في العصر البرونزي ووجود شواهد لاحقة من العصر الروماني.",
+      "historicalNote": "تتبّع البطاقة المرجع الذي يضع الخربة في ناحية الصورة الصغيرة. تتباين الإحداثيات المنشورة عند مقارنتها بطبقة الحدود الإدارية.",
+      "sources": ["ambashi-encyclopedia", "ambashi-administration"]
+    },
     {
       "id": "historical-refade", "ar": "رفادة", "en": "Refade", "aliases": ["الرفادة"],
       "type": "historical", "g": "sy-aleppo", "lat": 36.313334, "lon": 36.824582,
