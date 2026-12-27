@@ -1,4 +1,5 @@
 [
+  {"reference":"sy-osm-node-567062234","scope":"sy-aleppo-afrin-jandairis","census":["حلب","مركز عفرين","معبطلي",null,"العطية",181],"node":567062234},
   {"reference":"C6752","scope":"sy-al-hasakah-al-hasakah-areesheh","census":["الحسكة","مركز الحسكة","العريشة",null,"ام ركيبةـشرقية",1753],"node":573545692},
   {"reference":"C6758","scope":"sy-al-hasakah-al-hasakah-areesheh","census":["الحسكة","مركز الحسكة","العريشة",null,"بريج شرقي",4160],"node":573545639},
   {"reference":"C4472","scope":"sy-al-hasakah-al-hasakah-be-r-al-hulo-al-wardeyyeh","census":["الحسكة","مركز الحسكة","بئر الحلو الوردية",null,"العادلة",564],"node":3498595999},
