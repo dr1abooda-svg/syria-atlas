@@ -16,6 +16,7 @@ from match_census import CENSUS_SOURCE, matching_counts, ocha_rows
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / ".inputs"
 DATA = ROOT / "data"
+NATIONAL_GAZETTEER_VOLUMES = {"2": "الثاني", "3": "الثالث", "4": "الرابع", "5": "الخامس"}
 
 LINKS = {
     "opensyria": ["OpenSyria، إصدار 0.1.5 (تموز ٢٠٢٦)، CC BY 4.0", "https://opensyria.org/datasets/geography"],
@@ -36,6 +37,13 @@ LINKS = {
     "marsad-communities-ar": ["المرصد ونزيه بريك، التجمعات السكنية التي هُدمت في الجولان، النسخة العربية", "https://golan-marsad.org/wp-content/uploads/2021/12/map-book-2.pdf"],
     "syria-gazetteer-1945": ["دليل أسماء أماكن سوريا المأهولة، مصلحة الخرائط الفرنسية في المشرق، ١٩٤٥", "https://tpsalomonreinach.mom.fr/files/original/7fe0d2f82ee6a43ce8fff0d629c7b7b731203242.pdf"],
     "ayyub-syriac-names": ["برصوم يوسف أيوب، الأصول السريانية في أسماء المدن والقرى السورية، طبعة ٢٠٠٠", "https://www.syriac-eschool.com/wp-content/uploads/2022/03/4-3.pdf"],
+    **{
+        f"national-gazetteer-{volume}": [
+            f"المعجم الجغرافي للقطر العربي السوري، المجلد {title}",
+            "https://archive.org/details/SYR1992ARAR/" + quote(f"المعجم الجغرافي للقطر العربي السوري - المجلد {title}", safe=""),
+        ] for volume, title in NATIONAL_GAZETTEER_VOLUMES.items()
+    },
+    "habbuba-tell-encyclopedia": ["الموسوعة العربية، تل حبوبة الكبيرة", "https://arab-ency.com.sy/overview/159971"],
     "marsad-suhaita": ["المرصد، الحق في التخطيط والسكن", "https://golan-marsad.org/ar/الحق-في-التخطيط-والسكن-2/"],
     "golan-encyclopedia": ["الموسوعة العربية، الجولان السوري المحتل", "https://arabica.dohainstitute.org/Pages/the-occupied-syrian-golan.aspx"],
     "golan-settlements": ["الموسوعة العربية، الجولان", "https://arab-ency.com.sy/details/9925"],
@@ -638,13 +646,16 @@ def add_golan_documentation(rows, entries):
                                  "note": entry.get("populationNote", "تقدير كتيّب المرصد")}
 
 
-def add_gazetteer_attestations(rows, pages_by_place, source, label, year):
+def add_gazetteer_attestations(rows, pages_by_place, source, label, year=None, page_path="#page={page}"):
     by_reference = {row.get("code") or row["id"]: row for row in rows}
+    event = {"label": label, "source": source}
+    if year is not None:
+        event["year"] = year
     for reference, pages in pages_by_place.items():
         row = by_reference[reference]
         row.setdefault("events", []).extend({
-            "label": label, "year": year, "source": source, "documentPage": page,
-            "url": f"{LINKS[source][1]}#page={page}",
+            **event, "documentPage": page,
+            "url": LINKS[source][1] + page_path.format(page=page, leaf=page - 1),
         } for page in pages)
         row["sources"] = list(dict.fromkeys([*row.get("sources", []), source]))
 
@@ -719,6 +730,11 @@ def main():
     syriac_name_references = json.loads((ROOT / "scripts" / "syriac-name-references.json").read_text(encoding="utf-8"))
     add_gazetteer_attestations(localities, syriac_name_references, "ayyub-syriac-names",
                               "ورد اسم الموضع في كتاب برصوم أيوب", 2000)
+    national_gazetteer = json.loads((ROOT / "scripts" / "national-gazetteer-references.json").read_text(encoding="utf-8"))
+    for volume, references in national_gazetteer.items():
+        add_gazetteer_attestations(localities, references, f"national-gazetteer-{volume}",
+                                  f"ورد الموضع في المعجم الجغرافي السوري، المجلد {NATIONAL_GAZETTEER_VOLUMES[volume]}",
+                                  page_path="/page/n{leaf}/mode/1up")
     displacement_references = json.loads((ROOT / "scripts" / "displacement-references.json").read_text(encoding="utf-8"))
     displacement_count = add_displacement_references(localities, displacement_references)
     all_rows = admin + localities
@@ -750,6 +766,7 @@ def main():
         "golanDocumentationCount": len(editorial["golanDocumentation"]),
         "gazetteer1945Count": len(editorial["gazetteer1945"]),
         "syriacNameReferenceCount": len(syriac_name_references),
+        "nationalGazetteerCount": len({reference for volume in national_gazetteer.values() for reference in volume}),
         "displacementStudyCount": displacement_count,
         "afrinReferenceCount": afrin_reference_count,
         "afrinAddedCount": len(afrin_references["settlements"]),

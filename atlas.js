@@ -533,6 +533,9 @@ function renderCoverage() {
   if (metadata.syriacNameReferenceCount) {
     extras.push(`تحيل ${number.format(metadata.syriacNameReferenceCount)} بطاقة إلى مدخلها في كتاب الأصول السريانية في أسماء المدن والقرى السورية، طبعة ٢٠٠٠.`);
   }
+  if (metadata.nationalGazetteerCount) {
+    extras.push(`تحيل ${number.format(metadata.nationalGazetteerCount)} بطاقة إلى صفحات المعجم الجغرافي للقطر العربي السوري.`);
+  }
   if (metadata.displacementStudyCount) {
     extras.push(`تحيل ${number.format(metadata.displacementStudyCount)} بطاقة إلى دراسة ميدانية عن النزوح واللجوء بين ٢٠١١ و٢٠٢٣، بعد مطابقة اسم المكان وناحيته.`);
   }
