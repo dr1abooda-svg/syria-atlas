@@ -88,6 +88,29 @@ LINKS = {
     "ain-fit-cultural-map": ["اتجاهات، دراسة الموارد الثقافية والذاكرة المحلية لعين فيت", "https://ettijahat.org/uploads/research_booklet_1st_edition__ar_.pdf#page=12"],
     "deir-sras-testimony": ["عنب بلدي، شهادة أحد أهالي دير سراس عن تهجير القرية", "https://www.enabbaladi.net/808604/"],
     "marsad-buffer-settlements": ["المرصد، التجمعات السكنية في المنطقة العازلة، موقع القحطانية", "https://golan-marsad.org/wp-content/uploads/2025/10/The-Israeli-Occupation-The-residential-communities-in-the-buffer-zone.pdf#page=3"],
+    "quneitra-buffer-north": ["نزيه بريك، المرصد، وصف تجمعات شمال القنيطرة، نيسان ٢٠٢٥", "https://golan-marsad.org/wp-content/uploads/2025/10/The-Israeli-Occupation-The-residential-communities-in-the-buffer-zone.pdf#page=2"],
+    "quneitra-buffer-central": ["نزيه بريك، المرصد، وصف تجمعات وسط القنيطرة والرفيد، نيسان ٢٠٢٥", "https://golan-marsad.org/wp-content/uploads/2025/10/The-Israeli-Occupation-The-residential-communities-in-the-buffer-zone.pdf#page=3"],
+    "quneitra-buffer-villages": ["نزيه بريك، المرصد، وصف قرى خان أرنبة وكودنة ومزارعها، نيسان ٢٠٢٥", "https://golan-marsad.org/wp-content/uploads/2025/10/The-Israeli-Occupation-The-residential-communities-in-the-buffer-zone.pdf#page=4"],
+    "quneitra-buffer-south": ["نزيه بريك، المرصد، وصف قرى صيدا الجولان ووادي طعيم، نيسان ٢٠٢٥", "https://golan-marsad.org/wp-content/uploads/2025/10/The-Israeli-Occupation-The-residential-communities-in-the-buffer-zone.pdf#page=5"],
+    "quneitra-salam-decision": ["سانا، قرار وزارة الإدارة المحلية والبيئة بتعديل الاسم العقاري إلى السلام، ٢٠٢٦", "https://sana.sy/locals/2559035/"],
+    "quneitra-administrative-history": ["التاريخ السوري المعاصر، إحداث محافظة القنيطرة وتبعيتها الإدارية", "https://syrmh.com/2022/10/21/%D8%A7%D9%84%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D9%86%D9%8A%D8%B7%D8%B1%D8%A9/"],
+    "quneitra-jabata-forest": ["عنب بلدي، محمية جباتا الخشب وطرنجة، ٢٠٢٢", "https://www.enabbaladi.net/555801/"],
+    "quneitra-jabata-history": ["اكتشف سورية، جباتا الخشب وعمران السفوح الشرقية لجبل الشيخ", "https://www.discover-syria.com/bank/5014"],
+    "quneitra-bir-ajam-history": ["عنب بلدي، تاريخ بئر عجم وعمرانها ومواضعها الطبيعية", "https://www.enabbaladi.net/835629/"],
+    "quneitra-agriculture": ["اكتشف سورية، مديرية زراعة القنيطرة، جغرافية الزراعة في المحافظة", "https://www.discover-syria.com/print/14030"],
+    "quneitra-cave-survey": ["اكتشف سورية، توثيق مغاور حضر وجبا", "https://www.discover-syria.com/print/14033"],
+    "quneitra-khan-arnaba-history": ["المدن، القنيطرة وخانات طريق دمشق، ٢٠٢٦", "https://www.almodon.com/amp/culture/2026/02/02/%D8%A7%D9%84%D9%82%D9%86%D9%8A%D8%B7%D8%B1%D8%A9%D8%B9%D8%A7%D8%B5%D9%85%D8%A9-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%B3%D9%8A"],
+    "quneitra-golan-agriculture": ["المرصد، المحميات الطبيعية وأراضي القرى السورية في الجولان المحتل", "https://golan-marsad.org/wp-content/uploads/2022/01/%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%AC%D9%88%D9%84%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%84.docx.pdf#page=6"],
+    "quneitra-banias-history": ["الموسوعة العربية، بانياس الجولان", "https://arab-ency.com.sy/details/14678"],
+    "quneitra-banias-pleiades": ["دليل Pleiades، بانياس القديمة وقيصرية فيليبس", "https://pleiades.stoa.org/places/678324"],
+    "quneitra-banias-excavations": ["حوليات الحفريات الأثرية، تقرير حرم بانياس بالقرب من المغارة", "https://hadashot.iaa.org.il/report_detail_eng.aspx?id=26675"],
+    "quneitra-subayba-towers": ["موشيه هرتال وآخرون، تقرير حفريات برجي قلعة الصبيبة", "https://publications.iaa.org.il/iaareports/66/"],
+    "quneitra-subayba-position": ["Mapcarta، الموقع المرجعي لقلعة الصبيبة استنادًا إلى OpenStreetMap", "https://mapcarta.com/W165391691"],
+    "quneitra-ram-encyclopedia": ["موسوعة الآثار في سورية، بركة رام", "https://mail.arab-ency.com.sy/archeology/details/166295"],
+    "quneitra-ram-excavations": ["نعمة غورين إنبار، الأدوات الحجرية في موقع بركة رام وإحداثيات التنقيب، ١٩٨٥", "https://www.persee.fr/doc/paleo_0153-9345_1985_num_11_1_4358"],
+    "quneitra-khasfin-history": ["كميل ساري، خسفين، توثيق الشواهد التاريخية والبيزنطية", "https://haifanet.co.il/wp-content/uploads/2018/02/ZHARe00-3.pdf#page=27"],
+    "quneitra-majduliya-history": ["أهلًا، تقرير ميداني عن مجدولية القديمة وينابيعها وعمرانها", "https://ahlan.co.il/full.php?id=87101"],
+    "quneitra-dabura-history": ["آفاق البيئة والتنمية، الدبورة وآثار القرى المجاورة، ٢٠٢٣", "https://www.maan-ctr.org/magazine/article/4014/"],
     "ayn-al-arab-history": ["بي بي سي عربي، بدايات التجمّع ومحطة سكة الحديد في كوباني / عين العرب", "https://www.bbc.com/arabic/articles/c8j9pj0xjkdo"],
     "golan-settlements": ["الموسوعة العربية، الجولان", "https://arab-ency.com.sy/details/9925"],
     "ezks-displacement": ["سيامند حاجو وإيفا سافيلسبرغ، دراسة مقارنة للسكان والنزوح بين ٢٠١٠ و٢٠٢٣", "https://power-sharing-syria.ezks.org/wp-content/uploads/2024/07/All_AR.pdf"],
@@ -1079,7 +1102,7 @@ def add_golan_documentation(rows, entries):
         url = f"{LINKS[source][1]}#page={entry['page']}"
         row.setdefault("events", []).append({
             "label": "أدرجه كتيّب المرصد ضمن التجمعات التي هُدمت بعد احتلال الجولان عام ١٩٦٧",
-            "source": source, "url": url,
+            "source": source, "documentPage": entry["page"], "url": url,
         })
         row["sources"] = list(dict.fromkeys([*row.get("sources", []), source]))
         row["historyStatus"] = list(dict.fromkeys([*row.get("historyStatus", []), "destroyed", "displaced"]))
