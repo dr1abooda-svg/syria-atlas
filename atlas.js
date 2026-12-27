@@ -198,7 +198,8 @@ function openDetails(row) {
     ['السكان في تعداد ٢٠٠٤', Number.isInteger(row.census2004) ? number.format(row.census2004) : ''],
     ['المساحة', row.area?.value ? `${number.format(row.area.value)} كم²` : ''],
     ['الارتفاع التقريبي', Number.isFinite(row.elevation) ? `${number.format(row.elevation)} م${row.elevationModel ? '، تقدير نموذج التضاريس' : ''}` : ''],
-    ['أسماء أخرى', (row.aliases || []).slice(0, 8).join('، ')],
+    ['الاسم المحلي', row.localName || ''],
+    ['أسماء أخرى', (row.aliases || []).filter(alias => alias !== row.localName).slice(0, 8).join('، ')],
     ['الرمز المرجعي', row.code || '']
   ];
   for (const [label, value] of description) {
@@ -258,6 +259,11 @@ function openDetails(row) {
       references.append(item);
     }
     pane.append(element('h3', 'مراجع الأسماء التاريخية'), references);
+  }
+  if (row.localHistoryUrl) {
+    const link = element('a', 'عرض سجلّ المكان في أرشيف عفرين');
+    link.href = row.localHistoryUrl;
+    pane.append(element('h3', 'التوثيق المحلي'), link);
   }
   if (row.habitation || row.type === 'historical') pane.append(element('p', row.habitation || 'حالة السكن الراهنة قيد التوثيق.'));
   if (row.historicalNote) pane.append(element('p', row.historicalNote));
@@ -485,7 +491,7 @@ function renderCoverage() {
   get('place-count').textContent = number.format(metadata.count);
   const table = element('table', undefined, 'coverage-table');
   const head = table.createTHead().insertRow();
-  for (const label of ['المحافظة', 'السجلات الجغرافية', 'منها سجلات خرائطية']) {
+  for (const label of ['المحافظة', 'جغرافية', 'منها خرائطية', 'تاريخية', 'بلا اسم عربي']) {
     const header = element('th', label);
     header.scope = 'col';
     head.append(header);
@@ -493,9 +499,12 @@ function renderCoverage() {
   const body = table.createTBody();
   for (const row of metadata.coverage) {
     const tr = body.insertRow();
-    tr.insertCell().textContent = row.name;
-    tr.insertCell().textContent = number.format(row.count);
-    tr.insertCell().textContent = number.format(row.mapped ?? 0);
+    const header = element('th', row.name);
+    header.scope = 'row';
+    tr.append(header);
+    for (const count of [row.count, row.mapped, row.historical, row.missingArabic]) {
+      tr.insertCell().textContent = number.format(count ?? 0);
+    }
   }
   const stats = element('details');
   stats.append(element('summary', 'عرض التغطية حسب المحافظة'), table);
@@ -503,6 +512,10 @@ function renderCoverage() {
     `القرى والمواضع التاريخية الموثّقة: ${number.format(metadata.historicalCount)}.`,
     `السجلات التي لم تُثبت لها تسمية عربية في بيانات الإصدار: ${number.format(metadata.missingArabic)}.`
   ];
+  if (metadata.reviewedOn) {
+    const date = new Intl.DateTimeFormat('ar-SY-u-ca-gregory-nu-arab', {dateStyle: 'long', timeZone: 'UTC'});
+    extras.unshift(`آخر مراجعة للدليل في ${date.format(new Date(metadata.reviewedOn))}.`);
+  }
   if (metadata.administrativeHistoryCount) {
     extras.push(`تتضمّن ${number.format(metadata.administrativeHistoryCount)} بطاقة أسماءً وتقسيماتٍ إداريةً من دليل عام ١٩٥٢، مع روابط الصفحات الأصلية.`);
   }
@@ -514,6 +527,9 @@ function renderCoverage() {
   }
   if (metadata.displacementStudyCount) {
     extras.push(`تحيل ${number.format(metadata.displacementStudyCount)} بطاقة إلى دراسة ميدانية عن النزوح واللجوء بين ٢٠١١ و٢٠٢٣، بعد مطابقة اسم المكان وناحيته.`);
+  }
+  if (metadata.afrinReferenceCount) {
+    extras.push(`تحيل ${number.format(metadata.afrinReferenceCount)} بطاقة إلى سجلاتها في فهرس قرى عفرين، بينها ${number.format(metadata.afrinAddedCount)} تجمعًا أُضيف بعد مقابلة الفهرس مع OpenStreetMap.`);
   }
   if (metadata.gazetteerLinks) {
     extras.push(`تتضمّن ${number.format(metadata.gazetteerLinks)} بطاقة روابط مباشرة لسجلاتها في الأدلة التاريخية.`);

@@ -30,6 +30,9 @@ def save_geojson(name, features):
 
 
 def heritage():
+    def decimal(parts):
+        return round(parts[0] + parts[1] / 60 + parts[2] / 3600, 6)
+
     sites = [
         ("دمشق القديمة", 20, (33,30,39), (36,18,35)),
         ("حلب القديمة", 21, (36,11,57), (37,9,46)),
@@ -39,22 +42,21 @@ def heritage():
         ("قلعة صلاح الدين", 1229, (35,35,44), (36,3,25)),
     ]
     for title, index, lat, lon in sites:
-        decimal = lambda parts: round(parts[0] + parts[1] / 60 + parts[2] / 3600, 6)
         yield feature({"type":"Point", "coordinates":[decimal(lon), decimal(lat)]},
                       {"name":title, "url":f"https://whc.unesco.org/en/list/{index}/"})
     parks = [
-        ("جبل سمعان، قلعة سمعان", 36.334, 36.844),
-        ("جبل سمعان، كفر نابو", 36.360, 36.908),
-        ("جبل سمعان، سنخار", 36.298, 36.908),
-        ("جبل الزاوية، بعودا", 35.670, 36.569),
-        ("جبل الزاوية، رويحة", 35.738, 36.695),
-        ("جبل الأعلى، قلب لوزة", 36.169, 36.581),
-        ("جبل باريشا، ديرونة", 36.211, 36.660),
-        ("الجبل الوسطاني، كفر عقارب", 36.034, 36.441),
+        ("المتنزه ١، جبل سمعان", (36, 20, 3), (36, 50, 39)),
+        ("المتنزه ٢، جبل سمعان", (36, 21, 36), (36, 54, 29)),
+        ("المتنزه ٣، جبل سمعان", (36, 17, 51), (36, 54, 29)),
+        ("المتنزه ٤، جبل الزاوية", (35, 40, 11), (36, 34, 7)),
+        ("المتنزه ٥، جبل الزاوية", (35, 44, 18), (36, 41, 43)),
+        ("المتنزه ٦، الجبل الأعلى", (36, 10, 9), (36, 34, 51)),
+        ("المتنزه ٧، جبل باريشا", (36, 12, 38), (36, 39, 35)),
+        ("المتنزه ٨، الجبل الوسطاني", (36, 2, 3), (36, 26, 26)),
     ]
     for title, lat, lon in parks:
-        yield feature({"type":"Point", "coordinates":[lon, lat]},
-                      {"name":title, "url":"https://whc.unesco.org/document/217814"})
+        yield feature({"type":"Point", "coordinates":[decimal(lon), decimal(lat)]},
+                      {"name":title, "url":"https://whc.unesco.org/en/list/1348/maps/"})
 
 
 def ancient_sites(bounds, shown):

@@ -1,4 +1,5 @@
 {
+  "reviewedOn": "2026-12-27",
   "mappedReview": {
     "outside": {
       "SY-OSM-way-143615493": "jordan-sarhan",
@@ -20,7 +21,8 @@
       "SY-OSM-way-351100813": "C7091",
       "SY-OSM-node-3583895070": "C7091",
       "SY-OSM-way-349109458": "C6510",
-      "SY-OSM-node-3583900551": "C6510"
+      "SY-OSM-node-3583900551": "C6510",
+      "SY-OSM-node-4503379494": "C1551"
     },
     "coastal": {
       "SY-OSM-node-572530503": "node/572530503",
@@ -180,6 +182,11 @@
     }
   ],
   "enrichment": {
+    "C1551": {"aliases": ["الجزرونية فوقاني", "كوكان فوقاني"], "summary": "الجزرونية الفوقانية، المعروفة أيضًا بكوكان فوقاني، قرية على السفح الجنوبي لجبل هواري في ناحية معبطلي. تقع كوكان تحتاني أسفل المرتفع.", "sources": ["afrin-archive", "tirej-kokane"]},
+    "C8220": {"aliases": ["الظاهرة التحتانية", "الظاهرة الدنيا", "كوركان تحتاني"], "sources": ["afrin-archive"]},
+    "C8116": {"summary": "تقع قاطورة في نطاق متنزه جبل سمعان الأول. يشير تقييم إيكوموس إلى شواهد من مرحلة سبقت الحكم الروماني، وإلى بقايا أبنية مرتبطة بالعبادات القديمة.", "sources": ["unesco-villages-eval-3"]},
+    "C3955": {"summary": "تضم جرادة في جبل الزاوية آثار برج حجري وكنيسة ترجع إلى القرن الخامس الميلادي. وتربط آثار تقسيم الحقول القديمة بين جرادة ورويحة في المتنزه الأثري الخامس.", "sources": ["unesco-villages-eval-4"]},
+    "C6607": {"summary": "رويحة من مواقع المتنزه الأثري الخامس في جبل الزاوية. في القرية القديمة منازل بيزنطية وقبور وكنيسة بيزوس، التي درست بوصفها مثالًا مبكرًا على تدعيم البهو بأضلاع مستعرضة.", "sources": ["unesco-villages-eval-4"]},
     "C4699": {"aliases": ["دوكر"], "events": [{"label": "أقرّ قرار إداري تسمية القرية «تليل» بدل «دوكر»", "year": 1971, "source": "hasakah-amuda-1971"}], "sources": ["hasakah-amuda-1971"]},
     "C5065": {"aliases": ["بابا محمود", "Baba Mihmûd"], "sources": ["darbasiyah-names"]},
     "C6787": {"aliases": ["الحارة", "شويتي", "Şewitî"], "sources": ["qamishli-telhamis-names"]},
@@ -375,6 +382,77 @@
     }
   },
   "historical": [
+    {
+      "id": "historical-refade", "ar": "رفادة", "en": "Refade", "aliases": ["الرفادة"],
+      "type": "historical", "g": "sy-aleppo", "lat": 36.313334, "lon": 36.824582,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "أطلال قرية على هضبة تشرف على سهل قاطورة في جبل سمعان. يُظهر تنوّع مخططات البيوت وكيفية توزيع طوابقها وظائف السكن والتخزين وتربية الماشية في القرية القديمة.",
+      "sources": ["refade-encyclopedia", "unesco-villages-eval-3", "dainst"]
+    },
+    {
+      "id": "historical-sitt-al-rum", "ar": "ستّ الروم", "en": "Sitt al-Rum", "aliases": ["ست الروم"],
+      "type": "historical", "g": "sy-aleppo", "lat": 36.310742, "lon": 36.83028,
+      "summary": "موضع أثري ضمن المتنزه الأول في جبل سمعان، قرب رفادة وقاطورة. يشير تقييم إيكوموس إلى بقايا كنيسة وقبر روماني في الموقع.",
+      "sources": ["unesco-villages-eval-3", "dainst"]
+    },
+    {
+      "id": "historical-kharab-shams", "ar": "خراب شمس", "en": "Kharab Shams",
+      "type": "historical", "g": "sy-aleppo", "lat": 36.314686, "lon": 37.006459,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "قرية أثرية على منحدر في جبل سمعان، شمالي حلب. تشهد آثار المعبد والمنازل والكنيستين على مراحل السكن من العصر الروماني إلى العصر البيزنطي.",
+      "landmarks": ["آثار المعبد الروماني", "كنيستان من القرنين الرابع والخامس"],
+      "sources": ["kharab-shams-encyclopedia", "unesco-villages-eval-3", "dainst"]
+    },
+    {
+      "id": "historical-kalota", "ar": "كالوتة", "en": "Kalota", "aliases": ["كالوطة"],
+      "type": "historical", "g": "sy-aleppo", "lat": 36.35286, "lon": 36.936126,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "أطلال قرية في المتنزه الثاني بجبل سمعان. يسجل تقييم إيكوموس بقايا منازل وكنيستين من العصر البيزنطي.",
+      "sources": ["unesco-villages-eval-3", "dainst"]
+    },
+    {
+      "id": "historical-baouda", "ar": "باعودا", "en": "Ba'uda", "aliases": ["باعودة"],
+      "type": "historical", "g": "sy-idlib", "lat": 35.67043, "lon": 36.56918,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "أطلال قرية قرب سرجيلا في جبل الزاوية. تقع ضمن مجموعة من التجمعات الأثرية التي تضمها حدود المتنزه الرابع من سلسلة قرى شمال سوريا القديمة.",
+      "sources": ["zawiya-park-four", "unesco-villages-eval-3", "dainst"]
+    },
+    {
+      "id": "historical-mujleya", "ar": "مجليا", "en": "Mujleya", "aliases": ["مُجليّا", "مجاليا"],
+      "type": "historical", "g": "sy-idlib", "lat": 35.66936, "lon": 36.52542,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "تجمع أثري كثيف المباني في جبل الزاوية. تشير وثائق تقييم المتنزه الرابع إلى آثار كنيستين وحمّامات ومدافن تدل على تنوّع وظائف المكان في الحقبة البيزنطية.",
+      "sources": ["zawiya-park-four", "unesco-villages-eval-3", "dainst"]
+    },
+    {
+      "id": "historical-bara-ruins", "ar": "البارة الأثرية", "en": "Ancient Al-Bara", "aliases": ["أطلال البارة", "البارة القديمة"],
+      "type": "historical", "g": "sy-idlib", "lat": 35.688914, "lon": 36.530761,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "آثار مستوطنة واسعة إلى الغرب من بلدة البارة الحالية، تتوزع أبنيتها بين بساتين جبل الزاوية. يذكر تقييم إيكوموس مدافن هرمية من القرن السادس وآثار كنائس وأديرة.",
+      "landmarks": ["المدافن الهرمية", "بقايا الكنائس والأديرة"],
+      "sources": ["bara-heritage", "unesco-villages-eval-3", "pleiades"]
+    },
+    {
+      "id": "historical-dar-qita", "ar": "دار قيتا", "en": "Dar Qita", "aliases": ["دير قيتا"],
+      "type": "historical", "g": "sy-idlib", "lat": 36.215123, "lon": 36.665921,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "قرية أثرية في جبل باريشا قرب بابسقا. تضم الكنائس وأبنية المعاصر والمنازل، وتوثّق مبانيها ازدهار التجمع في القرون البيزنطية الأولى.",
+      "landmarks": ["ثلاث كنائس", "معاصر قديمة", "بقايا المنازل"],
+      "sources": ["dar-qita-encyclopedia", "unesco-villages-eval-4", "pleiades"]
+    },
+    {
+      "id": "historical-deiroune", "ar": "ديرونة", "en": "Deiroune", "aliases": ["ديروني"],
+      "type": "historical", "g": "sy-idlib", "lat": 36.211137, "lon": 36.66039,
+      "summary": "موضع أثري في جبل باريشا قرب باقرحا ودار قيتا. تضمّن التقييم الأثري للمتنزه السابع وصفًا لمصلّى الدير وزخارفه المحفوظة.",
+      "sources": ["unesco-villages-eval-4", "dainst"]
+    },
+    {
+      "id": "historical-dehes", "ar": "داحس", "en": "Dehes", "aliases": ["داحس الأثرية", "Dayhis"],
+      "type": "historical", "g": "sy-idlib", "lat": 36.192631, "lon": 36.663794,
+      "historyStatus": ["ruined-settlement"],
+      "summary": "أطلال قرية في جبل باريشا. حفظت القرية شواهد على السكن في العصور القديمة والوسطى، وفيها بقايا كنيستين ودير على مقربة منها.",
+      "sources": ["dehes-archaeology", "pleiades"]
+    },
     {
       "id": "historic-geonames-12208730",
       "ar": "خربة الشريك",

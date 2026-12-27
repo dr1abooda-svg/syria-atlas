@@ -8,6 +8,7 @@ import re
 import shutil
 import tarfile
 import unicodedata
+from urllib.parse import quote
 import zipfile
 
 from match_census import CENSUS_SOURCE, matching_counts, ocha_rows
@@ -42,6 +43,8 @@ LINKS = {
     "darbasiyah-names": ["مركز توثيق الانتهاكات في شمال سوريا، الأسماء السابقة واللاحقة لقرى الدرباسية", "https://vdc-nsy.com/تعريب-أسماء-المدن-والقرى-الكردية-في-شم/تعريب-أسماء-قرى-مركز-وناحية-ـ-دربيسيي-ـ"],
     "qamishli-telhamis-names": ["مركز توثيق الانتهاكات في شمال سوريا، الأسماء السابقة واللاحقة لقرى القامشلي وتل حميس", "https://vdc-nsy.com/تعريب-أسماء-المدن-والقرى-الكردية-في-شم/تعريب-أسماء-قرى-مركز-وناحية-ـ-قامشلو-ـ-ا"],
     "bexce-archive": ["أرشيف عفرين، بخجة وأسماؤها البديلة", "https://www.afrinarchive.com/village_sites/B%C3%AAx%C3%A7e.html"],
+    "afrin-archive": ["أرشيف عفرين، فهرس القرى ومراجع تاريخها المحلي", "https://www.afrinarchive.com/village-directory/village-directory.html"],
+    "tirej-kokane": ["تيريج عفرين، كوكان فوقاني في ناحية معبطلي", "https://www.tirejafrin.com/wordpress/village/kura-afrin-mebetli-kokane-jorin/"],
     "bir-kannah-osm": ["OpenStreetMap، موضع بئر كنة في ريف حلب", "https://www.openstreetmap.org/node/571219888"],
     "fiq-history": ["فيق السورية، مراجع عن البلدة التاريخية", "https://en.wikipedia.org/wiki/Fiq%2C_Syria"],
     "al-aal-history": ["ميكروسيريا، توثيق صالون الجولان لقرية العال (٢٠١٨)", "https://microsyria.com/2018/02/18/صالون-الجولان-يقوم-بمسير-في-الأراضي-ال/"],
@@ -70,6 +73,14 @@ LINKS = {
     "unesco-bosra": ["اليونسكو، بصرى القديمة", "https://whc.unesco.org/en/list/22/"],
     "unesco-fortresses": ["اليونسكو، قلعة الحصن وقلعة صلاح الدين", "https://whc.unesco.org/en/list/1229/"],
     "unesco-villages": ["اليونسكو، قرى شمال سوريا القديمة", "https://whc.unesco.org/en/list/1348/"],
+    "unesco-villages-eval-3": ["إيكوموس، تقييم قرى شمال سوريا القديمة، جبل سمعان وجبل الزاوية", "https://whc.unesco.org/archive/advisory_body_evaluation/1348.pdf#page=3"],
+    "unesco-villages-eval-4": ["إيكوموس، تقييم قرى شمال سوريا القديمة، جبل الزاوية والجبل الأعلى وجبل باريشا", "https://whc.unesco.org/archive/advisory_body_evaluation/1348.pdf#page=4"],
+    "bara-heritage": ["أرشيف التراث السوري، البارة الأثرية في جبل الزاوية", "https://syrian-heritage.org/ar/البارة-في-جبل-الزاوية-أكبر-المستوطن/"],
+    "refade-encyclopedia": ["موسوعة الآثار في سورية، رفادة", "https://arab-ency.com.sy/archeology/details/167160"],
+    "kharab-shams-encyclopedia": ["موسوعة الآثار في سورية، خراب شمس", "https://www.arab-ency.com.sy/archeology/details/166952"],
+    "dar-qita-encyclopedia": ["موسوعة الآثار في سورية، دار قيتا", "https://arab-ency.com.sy/archeology/details/167015"],
+    "dehes-archaeology": ["أوابد سورية، قرية داحس الأثرية", "https://monumentsofsyria.com/places/dayhis-or-dehes-داحس/"],
+    "zawiya-park-four": ["جمعية سوريون من أجل التراث، توثيق قرى متنزه جبل الزاوية الأثري رقم ٤", "https://syriansforheritage.org/?lang=ar&p=4258"],
     "pleiades": ["Pleiades، دليل المواضع القديمة، المساهمون، CC BY 3.0", "https://pleiades.stoa.org/downloads"],
     "dainst": ["iDAI.gazetteer، المعهد الألماني للآثار، CC BY", "https://gazetteer.dainst.org/"],
     "syriaca": ["The Syriac Gazetteer، الدليل السرياني للمواضع، Syriaca.org، CC BY", "https://syriaca.org/geo/about.html"],
@@ -558,6 +569,26 @@ def add_displacement_references(rows, pages):
     return len(seen)
 
 
+def add_afrin_references(rows, units, records):
+    units_by_id = {row["id"]: row for row in units}
+    for entry in records["settlements"]:
+        area = units_by_id[entry["n"]]
+        rows.append({
+            **{key: value for key, value in entry.items() if key != "map"},
+            "g": area["g"], "d": area["d"], "sources": ["odbl", "afrin-archive"],
+            "mapSource": f"https://www.openstreetmap.org/{entry['map']}",
+        })
+    by_reference = {row.get("code") or row["id"]: row for row in rows}
+    for reference, (filename, local_name) in records["references"].items():
+        row = by_reference[reference]
+        if row.get("d") != "sy-aleppo-afrin":
+            raise ValueError(f"Afrin reference outside its district: {reference}")
+        row["aliases"] = list(dict.fromkeys([*row.get("aliases", []), local_name]))
+        row["localName"] = local_name
+        row["localHistoryUrl"] = "https://www.afrinarchive.com/village_sites/" + quote(filename, safe="")
+    return len(records["references"])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("boundaries", type=Path)
@@ -570,6 +601,8 @@ def main():
     editorial = json.loads((ROOT / "scripts" / "places.json").read_text(encoding="utf-8"))
     comparison, pending_review, snapshots = integrate_jihat(admin, localities, args.boundaries,
                                                             editorial["mappedReview"])
+    afrin_references = json.loads((ROOT / "scripts" / "afrin-references.json").read_text(encoding="utf-8"))
+    afrin_reference_count = add_afrin_references(localities, admin, afrin_references)
     add_editorial_details(localities, editorial["enrichment"])
     add_administrative_history(localities, editorial["administrativeHistory"])
     boundaries(args.boundaries, admin)
@@ -592,13 +625,17 @@ def main():
                for parent in ("g", "d", "n") if row.get(parent))
     counts = Counter(row.get("g") for row in localities if row["type"] not in {"historical", "context"})
     map_counts = Counter(row["g"] for row in localities if row.get("mapSource"))
+    historic_counts = Counter(row["g"] for row in localities if row["type"] == "historical")
+    missing_names = Counter(row["g"] for row in localities if not row.get("ar"))
     locations, neighbourhoods = ocha_rows(INPUT / "ocha-settlements.xlsx")
     ocha = audit_ocha_codes(localities, locations, neighbourhoods)
     census_audit = add_census_counts(admin, localities, locations, neighbourhoods, editorial["censusReviewedNames"])
     write("directory.json", {"units": admin, "places": localities})
     write("metadata.json", {
         "sources": LINKS,
-        "coverage": [{"name": row["ar"], "count": counts[row["id"]], "mapped": map_counts[row["id"]]}
+        "reviewedOn": editorial["reviewedOn"],
+        "coverage": [{"name": row["ar"], "count": counts[row["id"]], "mapped": map_counts[row["id"]],
+                      "historical": historic_counts[row["id"]], "missingArabic": missing_names[row["id"]]}
                      for row in admin if row["type"] == "governorate"],
         "count": sum(counts.values()),
         "historicalCount": sum(row["type"] == "historical" for row in localities),
@@ -606,6 +643,8 @@ def main():
         "golanDocumentationCount": len(editorial["golanDocumentation"]),
         "gazetteer1945Count": len(editorial["gazetteer1945"]),
         "displacementStudyCount": displacement_count,
+        "afrinReferenceCount": afrin_reference_count,
+        "afrinAddedCount": len(afrin_references["settlements"]),
         "missingArabic": sum(not row.get("ar") for row in localities),
         "comparison": comparison,
         "pendingReview": pending_review,
